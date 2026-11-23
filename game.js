@@ -1,0 +1,102 @@
+// TestFables: when can you trust a green checkmark? Built on FablesCore: this file supplies the
+// settings, the drawing of each question (the code, its tests, the choices) and the checker.
+
+(function () {
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k === 'onclick') node.addEventListener('click', v);
+      else if (k === 'disabled') node.disabled = true;
+      else node.setAttribute(k, v);
+    }
+    for (const c of children.flat()) if (c != null && c !== false) node.append(c);
+    return node;
+  }
+
+  // tabindex lets keyboard users scroll a long line sideways.
+  const codeBlock = (lines, label, cls = '') => el('pre', { class: `tf-code ${cls}`, 'aria-label': label, tabindex: '0' }, lines.join('\n'));
+
+  // ---------- the code under test and its tests
+
+  function contextFor(puzzle) {
+    const c = puzzle.context;
+    // When the tests themselves are the choices, they are drawn as buttons below, not here.
+    const testsAreChoices = puzzle.choices.some((x) => x.test);
+    const parts = [el('p', { class: 'tf-title' }, c.title), el('h3', { class: 'tf-head' }, 'The code'), codeBlock(c.code, 'The code under test')];
+    if (c.setup && c.setup.length) parts.push(el('h3', { class: 'tf-head' }, 'Shared by the tests'), codeBlock(c.setup, 'State the tests share', 'tf-setup'));
+    if (!testsAreChoices && c.tests.length) {
+      parts.push(el('h3', { class: 'tf-head' }, 'The tests'), el('div', { class: 'tf-tests' }, c.tests.map((t) => codeBlock(t.lines, `Test ${t.name}`, 'tf-test'))));
+    }
+    if (c.green) parts.push(el('p', { class: 'tf-green', role: 'note' }, el('span', { 'aria-hidden': 'true' }, '✓ '), `All ${c.tests.length} tests pass`));
+    return parts;
+  }
+
+  // ---------- the choices
+
+  function choicesFor(puzzle, play) {
+    const tests = Object.fromEntries(puzzle.context.tests.map((t) => [t.name, t]));
+    const mono = ['gap', 'escapes'].includes(puzzle.kind);
+    const items = puzzle.choices.map((c, i) => {
+      const tried = play.answers.includes(i);
+      const reveal = play.done && i === puzzle.answer;
+      const lines = c.lines ?? (c.test ? tests[c.test].lines : null);
+      const content = lines ? el('pre', {}, lines.join('\n')) : el('span', { class: mono ? 'tf-mono' : 'tf-text' }, c.label);
+      return el('li', {}, el('button', {
+        type: 'button',
+        class: `tf-option${lines ? ' is-code' : ''}${reveal ? ' is-answer' : tried ? ' tried' : ''}`,
+        disabled: play.done || tried,
+        'aria-label': `${c.label}${reveal ? ', the answer' : tried ? ', already tried' : ''}`,
+        onclick: () => play.submit(i),
+      }, content));
+    });
+    const two = puzzle.kind === 'trust';
+    return el('ul', { class: `tf-options${two ? ' tf-pair' : ''}`, 'aria-label': 'Choices' }, items);
+  }
+
+  Fables.start({
+    game: {
+      id: 'testfables',
+      name: 'TestFables',
+      tagline: 'When can you trust a green checkmark?',
+      icon: 'icons/icon.svg',
+      color: '#6d28d9',
+      colorDark: '#c4b5fd',
+      year: 2026,
+      maxAttempts: 2,
+      url: 'https://collegeville.github.io/TestFables/',
+      feedbackUrl: 'https://github.com/Collegeville/TestFables/issues/new?title=Puzzle%20{id}%20({serial})',
+      conceptLabels: {
+        expected: 'What a test checks',
+        edges: 'Edge cases',
+        'cannot-fail': 'Tests that cannot fail',
+        independence: 'Order and shared state',
+      },
+      help: `
+        <h2>How to play</h2>
+        <p>Each day brings a small Python function and the tests written for it. The tests pass. Your job is to judge how much that green checkmark is worth:</p>
+        <ul>
+          <li><strong>Gap:</strong> which new test would catch a bug the others miss?</li>
+          <li><strong>Proof:</strong> which test would still pass even if the code were broken?</li>
+          <li><strong>Escape:</strong> which likely bug would slip past every test?</li>
+          <li><strong>Strongest:</strong> which single test catches the most bugs?</li>
+          <li><strong>Trust:</strong> would you trust this run, and why?</li>
+          <li><strong>Order:</strong> which test only passes because another ran first?</li>
+        </ul>
+        <p>Monday is the gentlest; the week climbs to a Sunday capstone with three questions about one suite. Every answer is tap only, and you get two tries.</p>
+        <p>Nothing here is asserted: every test was run against the correct code and against planted bugs, and on its own, to check each answer.</p>
+        <p>TestFables is part of the Fables family of games, which keep people sharp at the skills AI now does quickly, so they can still judge its work.</p>`,
+    },
+
+    bank: window.TESTFABLES_BANK,
+
+    render(puzzle, area, play) {
+      area.append(...contextFor(puzzle), el('p', { class: 'tf-prompt' }, puzzle.prompt), choicesFor(puzzle, play));
+    },
+
+    check(puzzle, answer) {
+      return answer === puzzle.answer ? { correct: true, mark: 'hit' } : { correct: false, mark: 'miss' };
+    },
+  });
+})();
