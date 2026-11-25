@@ -18,6 +18,7 @@ const { writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const Fables = require('../fables-core/fables.js');
 const { SCENARIOS } = require('./scenarios.js');
+const { POOLS } = require('./pools/index.js');
 
 const SEED = 'testfables-v1';
 const FIRST_MONDAY = '2026-11-23';
@@ -194,19 +195,24 @@ const Q = {
       shared: 'A test depends on another test running first',
       strong: 'Nothing: the tests check real answers, including awkward cases',
     };
-    const keys = r.shuffle(Object.keys(REASONS).filter((k) => k !== spec.trust.reason)).slice(0, 3).concat(spec.trust.reason);
+    const others = Object.keys(REASONS).filter((k) => k !== spec.trust.reason);
+    // Pools add reasons of their own, and leave out any other reason that is also true of the suite.
+    const more = { tolerance: 'The tolerances are so wide that wrong answers pass', easy: 'The inputs are too convenient: a wrong formula gives the same answers' };
+    const avoid = [...(more[spec.trust.reason] ? ['edge'] : []), ...(spec.trust.avoid ?? [])];
+    Object.assign(REASONS, more);
+    const keys = r.shuffle(others.filter((k) => !avoid.includes(k))).slice(0, 3).concat(spec.trust.reason);
     const order = r.shuffle(keys);
     return {
       kind: 'reason', label: 'Why', prompt: spec.trust.verdict === 'no' ? 'What is the main reason not to trust it?' : 'What makes this checkmark worth trusting?', context: context(spec, { setup: spec.setup, green: true }),
       choices: order.map((k) => ({ label: REASONS[k] })), answer: order.indexOf(spec.trust.reason),
-      explanation: { 'no-assert': 'A test that only calls the function passes whatever it returns.', edge: 'Every test uses ordinary input, so a bug that only shows on the awkward input slips through.', tautology: 'Comparing a result with itself is always true.', shared: 'The tests share state, so one passes only because another ran before it.', strong: 'The tests pin down real answers and the awkward cases; every planted bug fails one.' }[spec.trust.reason],
+      explanation: { 'no-assert': 'A test that only calls the function passes whatever it returns.', edge: 'Every test uses ordinary input, so a bug that only shows on the awkward input slips through.', tautology: 'Comparing a result with itself is always true.', easy: 'The inputs make a wrong formula agree with the right one, so its mistake never shows.', tolerance: 'The tolerance is wider than the mistake, so a wrong answer still counts as close enough.', shared: 'The tests share state, so one passes only because another ran before it.', strong: 'The tests pin down real answers and the awkward cases; every planted bug fails one.' }[spec.trust.reason],
     };
   },
 };
 
 // ---------- drawing
 
-const byKey = Object.fromEntries(SCENARIOS.map((s) => [s.key, s]));
+const byKey = Object.fromEntries([...SCENARIOS, ...POOLS.filter((p) => !p.ask).flatMap((p) => p.SCENARIOS)].map((s) => [s.key, s]));
 const probe = (s) => s.make(rng('probe'));
 
 function drawQuestions(key, label, kinds, seen) {
@@ -265,6 +271,78 @@ function unlimitedPuzzles(seen) {
   return out;
 }
 
+// ---------- pools: later material, a few weeks each
+// A pool is tools/pools/<name>.js. Its weeks and Unlimited puzzles draw only on its own scenarios,
+// so adding a pool never changes an earlier puzzle. Each question (scenario and kind) is asked once
+// across a pool's weeks, no scenario appears twice in a week, and uses are spread over the scenarios.
+
+const inPool = (pool, q) => ({ ...q, pool: pool.key, ...(pool.review && { review: true }) });
+
+// A pool asks the questions above, or brings its own: { DAY_KINDS, KINDS, has, ask }.
+const apiOf = (pool) => (pool.ask ? {
+  kinds: pool.DAY_KINDS, all: pool.KINDS, has: pool.has,
+  ask: (s, ks, label, options) => pool.ask(s, ks, `${SEED}:${label}`, { runAll, rng }, options),
+} : {
+  kinds: DAY_KINDS, all: ['gap', 'useless', 'escapes', 'strongest', 'trust', 'alone'], has: (s, kind) => has(probe(s), kind),
+  ask: (s, ks, label) => {
+    const { spec, qs } = drawQuestions(s.key, label, ks, new Set());
+    return { qs, moral: spec.moral, size: spec.tests.length, codeLines: spec.impl.length };
+  },
+});
+
+function poolWeeks(pool, firstWeek) {
+  const api = apiOf(pool);
+  for (let attempt = 0; attempt < 4000; attempt++) {
+    const r = rng(`${SEED}:pool:${pool.key}:${attempt}`);
+    const asked = new Set();
+    const uses = new Map();
+    const weeks = [];
+    let ok = true;
+    for (let w = 0; ok && w < pool.weeks; w++) {
+      const used = new Set();
+      const week = {};
+      for (const level of [7, 6, 4, 5, 3, 2, 1]) {
+        const kinds = api.kinds[level];
+        const s = r.shuffle(pool.SCENARIOS.filter((x) => kinds.every((k) => api.has(x, k) && !asked.has(`${x.key}|${k}`)) && !used.has(x.key)))
+          .sort((a, b) => (uses.get(a.key) ?? 0) - (uses.get(b.key) ?? 0))[0];
+        if (!s) { ok = false; break; }
+        used.add(s.key);
+        uses.set(s.key, (uses.get(s.key) ?? 0) + 1);
+        kinds.forEach((k) => asked.add(`${s.key}|${k}`));
+        week[level] = s;
+      }
+      weeks.push(week);
+    }
+    if (!ok) continue;
+    const daily = weeks.flatMap((week, w) => {
+      const days = [1, 2, 3, 4, 5, 6, 7].map((level) => {
+        const s = week[level];
+        const { qs, moral, size, codeLines } = api.ask(s, api.kinds[level], `pool-${pool.key}-w${w}-L${level}`, { full: level === 5 && w % 2 === 1 });
+        const parts = qs.map((q) => inPool(pool, q));
+        parts[parts.length - 1].moral = moral;
+        const inputs = { level: LEVEL_SCORE[level], questions: parts.length, tests: size, codeLines };
+        return { parts, difficulty: Fables.difficultyScore(inputs, { level: 1, questions: 0.1, tests: 0.05, codeLines: 0.02 }), difficultyInputs: inputs, concept: pool.concept, capstone: level === 7 };
+      });
+      return Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * (firstWeek + w))).map((day, i) => ({ ...day, level: i === 6 ? 'capstone' : i + 1 }));
+    });
+    return { daily, asked };
+  }
+  throw new Error(`${pool.key}: could not lay out ${pool.weeks} weeks`);
+}
+
+// A pool's Unlimited puzzles: every question its weeks did not ask.
+function poolUnlimited(pool, asked) {
+  const out = [];
+  const api = apiOf(pool);
+  for (const s of pool.SCENARIOS) for (const kind of api.all) {
+    if (!api.has(s, kind) || asked.has(`${s.key}|${kind}`)) continue;
+    const { qs, moral } = api.ask(s, [kind], `pool-${pool.key}-u-${s.key}-${kind}`);
+    const q = kind === 'trust' ? { ...qs[1], prompt: 'All the tests pass. What does this green checkmark hide, if anything?' } : qs[0];
+    out.push({ ...inPool(pool, q), concept: pool.concept, level: s.level ?? api.all.indexOf(kind) + 1, difficulty: s.level ?? api.all.indexOf(kind) + 1, moral });
+  }
+  return out.sort((a, b) => a.level - b.level);
+}
+
 function build() {
   const plan = rng(`${SEED}:plan`);
   const seen = new Set();
@@ -275,6 +353,14 @@ function build() {
     const days = [...[1, 2, 3, 4, 5, 6].map((level) => dayFor(level, w, seen, rng(`${SEED}:w${w}:L${level}:${plan.int(0, 1e9)}`), weekUsed)), capstone];
     for (const [i, day] of Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * w)).entries()) daily.push({ ...day, level: i === 6 ? 'capstone' : i + 1 });
   }
+  const poolUnlimiteds = [];
+  let week = WEEKS;
+  for (const pool of POOLS) {
+    const { daily: days, asked } = poolWeeks(pool, week);
+    daily.push(...days);
+    poolUnlimiteds.push(...poolUnlimited(pool, asked));
+    week += pool.weeks;
+  }
   const numberedDaily = Fables.assignSerials(daily).map((d) => {
     const id = `tf-d-${String(d.serial).padStart(4, '0')}`;
     // A one-question day is a plain puzzle; the core shows the a, b, c steps only for several.
@@ -282,16 +368,16 @@ function build() {
       const { parts, ...rest } = d;
       return { id, ...rest, maxAttempts: 2, ...parts[0] };
     }
-    return { id, ...d, parts: d.parts.map((p, k) => ({ id: `${id}${'abc'[k]}`, maxAttempts: p.kind === 'trust' ? 1 : 2, ...p })) };
+    return { id, ...d, parts: d.parts.map((p, k) => ({ id: `${id}${'abc'[k]}`, maxAttempts: ['trust', 'ready'].includes(p.kind) ? 1 : 2, ...p })) };
   });
   const order = ['expected', 'edges', 'cannot-fail', 'independence'];
   const unlimited = unlimitedPuzzles(seen).sort((a, b) => order.indexOf(a.concept) - order.indexOf(b.concept) || a.level - b.level);
-  const numberedUnlimited = Fables.assignSerials(unlimited).map((p) => ({ id: `tf-u-${String(p.serial).padStart(4, '0')}`, maxAttempts: 2, ...p }));
+  const numberedUnlimited = Fables.assignSerials([...unlimited, ...poolUnlimiteds]).map((p) => ({ id: `tf-u-${String(p.serial).padStart(4, '0')}`, maxAttempts: 2, ...p }));
   // Explanations are plain text in the game: code in them is set off with quotation marks.
   const quoted = (q) => ({ ...q, explanation: q.explanation.replace(/`([^`]*)`/g, '“$1”') });
   numberedDaily.forEach((d, i) => { numberedDaily[i] = d.parts ? { ...d, parts: d.parts.map(quoted) } : quoted(d); });
   numberedUnlimited.forEach((q, i) => { numberedUnlimited[i] = quoted(q); });
-  const bank = { game: 'TestFables', seed: SEED, generator: 'build-bank.js v1', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
+  const bank = { game: 'TestFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
   Fables.assertBank(bank);
   return bank;
 }
