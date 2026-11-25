@@ -34,6 +34,10 @@ The checks caught two design errors while the bank was being built: a test I mea
 
 `node tools/build-bank.js` (a few seconds) writes `puzzles/bank.js`: four weeks of daily puzzles (28 days, 40 questions) from 2026-11-23, and 60 Unlimited questions across four concepts: what a test checks, edge cases, tests that cannot fail, and order and shared state. No scenario appears twice in a week.
 
+Later material comes in **pools**, one file each in `tools/pools/`. A pool is drawn only from its own scenarios and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Open `review.html` from Finder to read the flagged ones with their answers. Pools so far:
+
+1. **Numerical:** tolerances, rounding, and inputs where arithmetic surprises people. Marked for review.
+
 ## Phases
 
 - **Phase 1 (this version):** unit tests of small functions: assertions, edge cases, tests that cannot fail, test independence.

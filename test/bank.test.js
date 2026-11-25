@@ -10,6 +10,7 @@ const Fables = require('../fables-core/fables.js');
 const { build, runAll } = require('../tools/build-bank.js');
 const { buildSite, loadBank } = require('../tools/build-site.js');
 
+const { POOLS } = require('../tools/pools/index.js');
 const committed = loadBank();
 
 test('the runner tells passing, failing, crashing and order-dependent tests apart', () => {
@@ -35,14 +36,32 @@ test('the runner tells passing, failing, crashing and order-dependent tests apar
   assert.deepEqual(out.c, ['6', 'error:TypeError']);
 });
 
+// Everything published in the first edition must stay exactly as it was, IDs and numbers included.
+test('adding pools never changes a puzzle that already exists', () => {
+  const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
+  assert.deepEqual(committed.daily.slice(0, v1.daily.length), v1.daily);
+  assert.deepEqual(committed.unlimited.slice(0, v1.unlimited.length), v1.unlimited);
+});
+
+test('a pool asks each question once, in whole weeks, and is flagged if it needs review', () => {
+  for (const pool of POOLS) {
+    const days = committed.daily.filter((d) => (d.parts ?? [d])[0].pool === pool.key);
+    assert.equal(days.length, pool.weeks * 7, pool.key);
+    const qs = [...committed.daily, ...committed.unlimited].flatMap((d) => d.parts ?? [d]).filter((q) => q.pool === pool.key);
+    const asked = qs.filter((q) => q.kind !== 'trust').map((q) => `${q.kind}|${q.context.title}`);
+    assert.equal(new Set(asked).size, asked.length, pool.key);
+    if (pool.review) assert.ok(qs.every((q) => q.review), pool.key);
+  }
+});
+
 test('the committed bank is what the builder makes', () => {
   assert.deepEqual(committed, JSON.parse(JSON.stringify(build())));
 });
 
 test('the bank passes the core checks, with a climbing week and a Sunday capstone', () => {
   assert.deepEqual(Fables.validateBank(committed), { ok: true, errors: [] });
-  assert.equal(committed.daily.length, 28);
-  assert.equal(committed.unlimited.length, 60);
+  assert.equal(committed.daily.length, 28 + 7 * POOLS.reduce((n, p) => n + p.weeks, 0));
+  assert.ok(committed.unlimited.length >= 60);
   for (const day of committed.daily) {
     const parts = day.parts ?? [day];
     assert.equal(parts.length, day.capstone ? 3 : parts[0].kind === 'trust' ? 2 : 1, day.id);
@@ -84,7 +103,7 @@ test('the published site holds only daily puzzles through today', () => {
     const sandbox = {};
     new Function('window', readFileSync(join(out, 'puzzles', 'bank.js'), 'utf8'))(sandbox);
     assert.equal(sandbox.TESTFABLES_BANK.daily.length, 3);
-    assert.equal(sandbox.TESTFABLES_BANK.unlimited.length, 60);
+    assert.equal(sandbox.TESTFABLES_BANK.unlimited.length, committed.unlimited.length);
     for (const f of ['index.html', 'game.js', 'game.css', 'icons/icon.svg', 'fables-core/fables.js']) readFileSync(join(out, f));
   } finally {
     rmSync(out, { recursive: true, force: true });

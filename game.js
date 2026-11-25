@@ -72,6 +72,7 @@
         edges: 'Edge cases',
         'cannot-fail': 'Tests that cannot fail',
         independence: 'Order and shared state',
+        numerical: 'Numbers and tolerances',
       },
       help: `
         <h2>How to play</h2>

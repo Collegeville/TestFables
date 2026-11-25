@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TestFables review</title>
+  <style>
+    :root { --ink: #1c1917; --muted: #57534e; --line: #d6d3d1; --paper: #faf7f0; --surface: #fff; --good: #15803d; --accent: #be185d; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #f5f5f4; --muted: #a8a29e; --line: #44403c; --paper: #14181d; --surface: #1c2128; --good: #4ade80; --accent: #f9a8d4; } }
+    body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; }
+    article { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--surface); }
+    h2 { margin: 0 0 4px; font-size: 1rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; }
+    pre { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.85rem/1.45 ui-monospace, Menlo, monospace; }
+    ol { padding-left: 1.4em; }
+    li.answer { color: var(--good); font-weight: 600; }
+    label { display: inline-flex; gap: 6px; align-items: center; margin-right: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>TestFables: puzzles to review</h1>
+  <p>Every puzzle flagged for review, with its answer and explanation. This page is for review on this Mac only; the publish step does not copy it to the site. To change a puzzle, edit its file in <code>tools/pools/</code> and rebuild the bank.</p>
+  <p><label><input type="checkbox" id="all"> Show every puzzle, not only the flagged ones</label></p>
+  <div id="list"></div>
+</main>
+<script src="puzzles/bank.js"></script>
+<script>
+  (function () {
+    const bank = window.TESTFABLES_BANK;
+    const items = [
+      ...bank.daily.flatMap((d) => (d.parts ?? [d]).map((q) => ({ q, where: `${d.date} (${d.level === 'capstone' ? 'Sunday capstone' : `level ${d.level}`})` }))),
+      ...bank.unlimited.map((q) => ({ q, where: 'Unlimited' })),
+    ];
+    const text = (tag, t, cls) => { const n = document.createElement(tag); n.textContent = t; if (cls) n.className = cls; return n; };
+    function draw() {
+      const all = document.getElementById('all').checked;
+      const list = document.getElementById('list');
+      list.replaceChildren();
+      const shown = items.filter(({ q }) => all || q.review);
+      list.append(text('p', `${shown.length} puzzles.`, 'meta'));
+      for (const { q, where } of shown) {
+        const a = document.createElement('article');
+        a.append(text('h2', `${q.id} · ${q.label}`), text('p', `${where} · ${q.context.title}`, 'meta'));
+        a.append(text('pre', [...(q.context.code ?? []), ...(q.context.setup?.length ? ['', ...q.context.setup] : []), ...(q.context.tests ?? []).flatMap((t) => ['', ...t.lines])].join('\n')));
+        a.append(text('p', q.prompt));
+        const ol = document.createElement('ol');
+        q.choices.forEach((c, i) => {
+          const li = document.createElement('li');
+          if (i === q.answer) li.className = 'answer';
+          li.append(text('pre', c.lines ? c.lines.join('\n') : c.label));
+          ol.append(li);
+        });
+        a.append(ol, text('p', q.explanation));
+        if (q.moral) a.append(text('p', `Moral: ${q.moral}`, 'meta'));
+        list.append(a);
+      }
+    }
+    document.getElementById('all').addEventListener('change', draw);
+    draw();
+  })();
+</script>
+</body>
+</html>
