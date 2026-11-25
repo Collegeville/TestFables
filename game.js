@@ -24,7 +24,9 @@
     const c = puzzle.context;
     // When the tests themselves are the choices, they are drawn as buttons below, not here.
     const testsAreChoices = puzzle.choices.some((x) => x.test);
-    const parts = [el('p', { class: 'tf-title' }, c.title), el('h3', { class: 'tf-head' }, 'The code'), codeBlock(c.code, 'The code under test')];
+    const parts = [el('p', { class: 'tf-title' }, c.title)];
+    if (c.requests) parts.push(el('h3', { class: 'tf-head' }, 'What the user asked for'), el('ol', { class: 'tf-requests' }, c.requests.map((t) => el('li', {}, t))));
+    if (c.code.length) parts.push(el('h3', { class: 'tf-head' }, 'The code'), codeBlock(c.code, 'The code under test'));
     if (c.setup && c.setup.length) parts.push(el('h3', { class: 'tf-head' }, 'Shared by the tests'), codeBlock(c.setup, 'State the tests share', 'tf-setup'));
     if (!testsAreChoices && c.tests.length) {
       parts.push(el('h3', { class: 'tf-head' }, 'The tests'), el('div', { class: 'tf-tests' }, c.tests.map((t) => codeBlock(t.lines, `Test ${t.name}`, 'tf-test'))));
@@ -37,7 +39,7 @@
 
   function choicesFor(puzzle, play) {
     const tests = Object.fromEntries(puzzle.context.tests.map((t) => [t.name, t]));
-    const mono = ['gap', 'escapes'].includes(puzzle.kind);
+    const mono = ['gap', 'escapes', 'build'].includes(puzzle.kind);
     const items = puzzle.choices.map((c, i) => {
       const tried = play.answers.includes(i);
       const reveal = play.done && i === puzzle.answer;
@@ -51,7 +53,7 @@
         onclick: () => play.submit(i),
       }, content));
     });
-    const two = puzzle.kind === 'trust';
+    const two = ['trust', 'ready'].includes(puzzle.kind);
     return el('ul', { class: `tf-options${two ? ' tf-pair' : ''}`, 'aria-label': 'Choices' }, items);
   }
 
@@ -73,6 +75,7 @@
         'cannot-fail': 'Tests that cannot fail',
         independence: 'Order and shared state',
         numerical: 'Numbers and tolerances',
+        acceptance: 'What the user asked for',
       },
       help: `
         <h2>How to play</h2>
@@ -83,6 +86,7 @@
           <li><strong>Escape:</strong> which likely bug would slip past every test?</li>
           <li><strong>Strongest:</strong> which single test catches the most bugs?</li>
           <li><strong>Trust:</strong> would you trust this run, and why?</li>
+          <li><strong>Covers, Missing, Add, Unasked, Wrong build, Ready:</strong> do the tests check what the user asked for, all of it, and nothing else?</li>
           <li><strong>Order:</strong> which test only passes because another ran first?</li>
         </ul>
         <p>Monday is the gentlest; the week climbs to a Sunday capstone with three questions about one suite. Every answer is tap only, and you get two tries.</p>

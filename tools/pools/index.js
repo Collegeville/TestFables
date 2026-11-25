@@ -3,5 +3,6 @@
 'use strict';
 const POOLS = [
   require('./numerical.js'),
+  require('./acceptance.js'),
 ];
 module.exports = { POOLS };

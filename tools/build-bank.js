@@ -212,7 +212,7 @@ const Q = {
 
 // ---------- drawing
 
-const byKey = Object.fromEntries([...SCENARIOS, ...POOLS.flatMap((p) => p.SCENARIOS)].map((s) => [s.key, s]));
+const byKey = Object.fromEntries([...SCENARIOS, ...POOLS.filter((p) => !p.ask).flatMap((p) => p.SCENARIOS)].map((s) => [s.key, s]));
 const probe = (s) => s.make(rng('probe'));
 
 function drawQuestions(key, label, kinds, seen) {
@@ -274,11 +274,24 @@ function unlimitedPuzzles(seen) {
 // ---------- pools: later material, a few weeks each
 // A pool is tools/pools/<name>.js. Its weeks and Unlimited puzzles draw only on its own scenarios,
 // so adding a pool never changes an earlier puzzle. Each question (scenario and kind) is asked once
-// across a pool, no scenario appears twice in a week, and uses are spread over the scenarios.
+// across a pool's weeks, no scenario appears twice in a week, and uses are spread over the scenarios.
 
 const inPool = (pool, q) => ({ ...q, pool: pool.key, ...(pool.review && { review: true }) });
 
+// A pool asks the questions above, or brings its own: { DAY_KINDS, KINDS, has, ask }.
+const apiOf = (pool) => (pool.ask ? {
+  kinds: pool.DAY_KINDS, all: pool.KINDS, has: pool.has,
+  ask: (s, ks, label, options) => pool.ask(s, ks, `${SEED}:${label}`, { runAll, rng }, options),
+} : {
+  kinds: DAY_KINDS, all: ['gap', 'useless', 'escapes', 'strongest', 'trust', 'alone'], has: (s, kind) => has(probe(s), kind),
+  ask: (s, ks, label) => {
+    const { spec, qs } = drawQuestions(s.key, label, ks, new Set());
+    return { qs, moral: spec.moral, size: spec.tests.length, codeLines: spec.impl.length };
+  },
+});
+
 function poolWeeks(pool, firstWeek) {
+  const api = apiOf(pool);
   for (let attempt = 0; attempt < 4000; attempt++) {
     const r = rng(`${SEED}:pool:${pool.key}:${attempt}`);
     const asked = new Set();
@@ -289,8 +302,8 @@ function poolWeeks(pool, firstWeek) {
       const used = new Set();
       const week = {};
       for (const level of [7, 6, 4, 5, 3, 2, 1]) {
-        const kinds = DAY_KINDS[level];
-        const s = r.shuffle(pool.SCENARIOS.filter((x) => kinds.every((k) => has(probe(x), k) && !asked.has(`${x.key}|${k}`)) && !used.has(x.key)))
+        const kinds = api.kinds[level];
+        const s = r.shuffle(pool.SCENARIOS.filter((x) => kinds.every((k) => api.has(x, k) && !asked.has(`${x.key}|${k}`)) && !used.has(x.key)))
           .sort((a, b) => (uses.get(a.key) ?? 0) - (uses.get(b.key) ?? 0))[0];
         if (!s) { ok = false; break; }
         used.add(s.key);
@@ -304,10 +317,10 @@ function poolWeeks(pool, firstWeek) {
     const daily = weeks.flatMap((week, w) => {
       const days = [1, 2, 3, 4, 5, 6, 7].map((level) => {
         const s = week[level];
-        const { spec, qs } = drawQuestions(s.key, `pool-${pool.key}-w${w}-L${level}`, DAY_KINDS[level], new Set());
+        const { qs, moral, size, codeLines } = api.ask(s, api.kinds[level], `pool-${pool.key}-w${w}-L${level}`, { full: level === 5 && w % 2 === 1 });
         const parts = qs.map((q) => inPool(pool, q));
-        parts[parts.length - 1].moral = spec.moral;
-        const inputs = { level: LEVEL_SCORE[level], questions: parts.length, tests: spec.tests.length, codeLines: spec.impl.length };
+        parts[parts.length - 1].moral = moral;
+        const inputs = { level: LEVEL_SCORE[level], questions: parts.length, tests: size, codeLines };
         return { parts, difficulty: Fables.difficultyScore(inputs, { level: 1, questions: 0.1, tests: 0.05, codeLines: 0.02 }), difficultyInputs: inputs, concept: pool.concept, capstone: level === 7 };
       });
       return Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * (firstWeek + w))).map((day, i) => ({ ...day, level: i === 6 ? 'capstone' : i + 1 }));
@@ -320,11 +333,12 @@ function poolWeeks(pool, firstWeek) {
 // A pool's Unlimited puzzles: every question its weeks did not ask.
 function poolUnlimited(pool, asked) {
   const out = [];
-  for (const s of pool.SCENARIOS) for (const kind of ['gap', 'useless', 'escapes', 'strongest', 'trust', 'alone']) {
-    if (!has(probe(s), kind) || asked.has(`${s.key}|${kind}`)) continue;
-    const { spec, qs } = drawQuestions(s.key, `pool-${pool.key}-u-${s.key}-${kind}`, [kind], new Set());
+  const api = apiOf(pool);
+  for (const s of pool.SCENARIOS) for (const kind of api.all) {
+    if (!api.has(s, kind) || asked.has(`${s.key}|${kind}`)) continue;
+    const { qs, moral } = api.ask(s, [kind], `pool-${pool.key}-u-${s.key}-${kind}`);
     const q = kind === 'trust' ? { ...qs[1], prompt: 'All the tests pass. What does this green checkmark hide, if anything?' } : qs[0];
-    out.push({ ...inPool(pool, q), concept: pool.concept, level: s.level, difficulty: s.level, moral: spec.moral });
+    out.push({ ...inPool(pool, q), concept: pool.concept, level: s.level ?? api.all.indexOf(kind) + 1, difficulty: s.level ?? api.all.indexOf(kind) + 1, moral });
   }
   return out.sort((a, b) => a.level - b.level);
 }
@@ -354,7 +368,7 @@ function build() {
       const { parts, ...rest } = d;
       return { id, ...rest, maxAttempts: 2, ...parts[0] };
     }
-    return { id, ...d, parts: d.parts.map((p, k) => ({ id: `${id}${'abc'[k]}`, maxAttempts: p.kind === 'trust' ? 1 : 2, ...p })) };
+    return { id, ...d, parts: d.parts.map((p, k) => ({ id: `${id}${'abc'[k]}`, maxAttempts: ['trust', 'ready'].includes(p.kind) ? 1 : 2, ...p })) };
   });
   const order = ['expected', 'edges', 'cannot-fail', 'independence'];
   const unlimited = unlimitedPuzzles(seen).sort((a, b) => order.indexOf(a.concept) - order.indexOf(b.concept) || a.level - b.level);

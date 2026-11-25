@@ -5050,6 +5050,2907 @@ window.TESTFABLES_BANK = {
    "date": "2027-01-17",
    "level": "capstone",
    "serial": 56
+  },
+  {
+   "id": "tf-d-0057",
+   "difficulty": 1.44,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-18",
+   "level": 1,
+   "serial": 57,
+   "maxAttempts": 2,
+   "kind": "covers",
+   "label": "Covers",
+   "prompt": "Which request does test_warm check?",
+   "context": {
+    "title": "An alarm for a freezer.",
+    "requests": [
+     "Warn when the last three readings are all above -15.",
+     "One warm reading alone is no reason to warn.",
+     "Say “no data” when there are no readings.",
+     "Look only at the latest readings, not old ones."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_warm",
+      "lines": [
+       "def test_warm():",
+       "    assert alarm([-10, -10, -10]) == \"too warm\""
+      ]
+     },
+     {
+      "name": "test_single",
+      "lines": [
+       "def test_single():",
+       "    assert alarm([-20, -20, -10]) == \"ok\""
+      ]
+     },
+     {
+      "name": "test_latest",
+      "lines": [
+       "def test_latest():",
+       "    assert alarm([-20, -20, -20, -9, -9, -9]) == \"too warm\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "One warm reading alone is no reason to warn."
+    },
+    {
+     "label": "Warn when the last three readings are all above -15."
+    },
+    {
+     "label": "Look only at the latest readings, not old ones."
+    },
+    {
+     "label": "Say “no data” when there are no readings."
+    }
+   ],
+   "answer": 1,
+   "explanation": "We broke one request at a time. test_warm failed only when “Warn when the last three readings are all above -15.” was broken, with “return \"ok\"” on line 6.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "The silent case is a request too."
+  },
+  {
+   "id": "tf-d-0058",
+   "difficulty": 2.44,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-19",
+   "level": 2,
+   "serial": 58,
+   "maxAttempts": 2,
+   "kind": "asked",
+   "label": "Missing",
+   "prompt": "All these tests pass. Which request does no test check?",
+   "context": {
+    "title": "The total on a receipt.",
+    "requests": [
+     "Add up the prices.",
+     "Members get 10% off.",
+     "Orders of 50 or less pay 5 for delivery.",
+     "An empty order costs nothing."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_sum",
+      "lines": [
+       "def test_sum():",
+       "    assert receipt_total([40, 60], False) == 100"
+      ]
+     },
+     {
+      "name": "test_member",
+      "lines": [
+       "def test_member():",
+       "    assert receipt_total([100], True) == 90"
+      ]
+     },
+     {
+      "name": "test_delivery",
+      "lines": [
+       "def test_delivery():",
+       "    assert receipt_total([20], False) == 25"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Orders of 50 or less pay 5 for delivery."
+    },
+    {
+     "label": "Members get 10% off."
+    },
+    {
+     "label": "Add up the prices."
+    },
+    {
+     "label": "An empty order costs nothing."
+    }
+   ],
+   "answer": 3,
+   "explanation": "We broke “An empty order costs nothing.” (“return total + 5” on line 7), and every test still passed. Breaking any of the others makes a test fail.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "The exceptions are where the user is looking."
+  },
+  {
+   "id": "tf-d-0059",
+   "difficulty": 3.44,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-20",
+   "level": 3,
+   "serial": 59,
+   "maxAttempts": 2,
+   "kind": "add",
+   "label": "Add",
+   "prompt": "One request is not tested yet. Which new test would check it?",
+   "context": {
+    "title": "Tidying phone numbers for a contact list.",
+    "requests": [
+     "Ignore spaces, dots and parentheses.",
+     "Drop a leading 1.",
+     "Give None when the number is not complete.",
+     "Write it as 320-555-0199."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_leading_one",
+      "lines": [
+       "def test_leading_one():",
+       "    assert tidy_phone(\"13205550199\") == \"320-555-0199\""
+      ]
+     },
+     {
+      "name": "test_incomplete",
+      "lines": [
+       "def test_incomplete():",
+       "    assert tidy_phone(\"5550199\") is None"
+      ]
+     },
+     {
+      "name": "test_form",
+      "lines": [
+       "def test_form():",
+       "    assert tidy_phone(\"3205550199\") == \"320-555-0199\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "test_marks",
+     "lines": [
+      "def test_marks():",
+      "    assert tidy_phone(\"(320) 555 0199\") == \"320-555-0199\""
+     ]
+    },
+    {
+     "label": "test_too_long",
+     "lines": [
+      "def test_too_long():",
+      "    assert tidy_phone(\"320555019999\") is None"
+     ]
+    },
+    {
+     "label": "test_another",
+     "lines": [
+      "def test_another():",
+      "    assert tidy_phone(\"6125550123\") == \"612-555-0123\""
+     ]
+    }
+   ],
+   "answer": 0,
+   "explanation": "The untested request is “Ignore spaces, dots and parentheses.” Of the three, only test_marks fails when it is broken; the other two pass either way.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "A suite can pass every day and never try the main thing."
+  },
+  {
+   "id": "tf-d-0060",
+   "difficulty": 4.44,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-21",
+   "level": 4,
+   "serial": 60,
+   "maxAttempts": 2,
+   "kind": "extra",
+   "label": "Unasked",
+   "prompt": "One of these tests demands something nobody asked for. Which one?",
+   "context": {
+    "title": "Whether a library member may borrow another book.",
+    "requests": [
+     "Adults may have up to 10 books.",
+     "Children may have up to 3 books.",
+     "No borrowing while a book is late.",
+     "No one goes over the limit."
+    ],
+    "code": [
+     "def can_borrow(books_out, days_late, is_child):",
+     "    most = 3 if is_child else 10",
+     "    if books_out >= most:",
+     "        return False",
+     "    if days_late > 0:",
+     "        return False",
+     "    return True"
+    ],
+    "tests": [
+     {
+      "name": "test_adult",
+      "lines": [
+       "def test_adult():",
+       "    assert can_borrow(5, 0, False)"
+      ]
+     },
+     {
+      "name": "test_child",
+      "lines": [
+       "def test_child():",
+       "    assert not can_borrow(3, 0, True)"
+      ]
+     },
+     {
+      "name": "test_limit",
+      "lines": [
+       "def test_limit():",
+       "    assert not can_borrow(10, 0, False)"
+      ]
+     },
+     {
+      "name": "test_exact_true",
+      "lines": [
+       "def test_exact_true():",
+       "    assert can_borrow(0, 0, False) is True"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_child",
+     "label": "test_child"
+    },
+    {
+     "test": "test_exact_true",
+     "label": "test_exact_true"
+    },
+    {
+     "test": "test_adult",
+     "label": "test_adult"
+    },
+    {
+     "test": "test_limit",
+     "label": "test_limit"
+    }
+   ],
+   "answer": 1,
+   "explanation": "We wrote another version that meets every request, and test_exact_true rejected it. The other tests accepted it.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Two rules tested and one forgotten is not two thirds safe."
+  },
+  {
+   "id": "tf-d-0061",
+   "parts": [
+    {
+     "id": "tf-d-0061a",
+     "maxAttempts": 1,
+     "kind": "ready",
+     "label": "Ready",
+     "prompt": "All the tests pass. Do they show that every request is met?",
+     "context": {
+      "title": "Shortening headlines for a small screen.",
+      "requests": [
+       "Leave short headlines as they are.",
+       "Show “…” where something was cut.",
+       "Remove spaces at the ends.",
+       "Never cut a word in half."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_short",
+        "lines": [
+         "def test_short():",
+         "    assert shorten(\"Hi all\", 10) == \"Hi all\""
+        ]
+       },
+       {
+        "name": "test_dots",
+        "lines": [
+         "def test_dots():",
+         "    assert shorten(\"one two three\", 9).endswith(\"…\")"
+        ]
+       },
+       {
+        "name": "test_trim",
+        "lines": [
+         "def test_trim():",
+         "    assert shorten(\"  Hi  \", 10) == \"Hi\""
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Yes, every request is tested"
+      },
+      {
+       "label": "No, a request is not tested"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No. With “Never cut a word in half.” broken, every test still passes.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0061b",
+     "maxAttempts": 2,
+     "kind": "covers",
+     "label": "Covers",
+     "prompt": "Which request does test_short check?",
+     "context": {
+      "title": "Shortening headlines for a small screen.",
+      "requests": [
+       "Leave short headlines as they are.",
+       "Show “…” where something was cut.",
+       "Remove spaces at the ends.",
+       "Never cut a word in half."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_short",
+        "lines": [
+         "def test_short():",
+         "    assert shorten(\"Hi all\", 10) == \"Hi all\""
+        ]
+       },
+       {
+        "name": "test_dots",
+        "lines": [
+         "def test_dots():",
+         "    assert shorten(\"one two three\", 9).endswith(\"…\")"
+        ]
+       },
+       {
+        "name": "test_trim",
+        "lines": [
+         "def test_trim():",
+         "    assert shorten(\"  Hi  \", 10) == \"Hi\""
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Leave short headlines as they are."
+      },
+      {
+       "label": "Remove spaces at the ends."
+      },
+      {
+       "label": "Never cut a word in half."
+      },
+      {
+       "label": "Show “…” where something was cut."
+      }
+     ],
+     "answer": 0,
+     "explanation": "We broke one request at a time. test_short failed only when “Leave short headlines as they are.” was broken, with “return text + \"…\"” on line 4.",
+     "pool": "acceptance",
+     "review": true,
+     "moral": "Ask of each request: which test would fail without it?"
+    }
+   ],
+   "difficulty": 5.56,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 4,
+    "codeLines": 8
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-22",
+   "level": 5,
+   "serial": 61
+  },
+  {
+   "id": "tf-d-0062",
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 5
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-23",
+   "level": 6,
+   "serial": 62,
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "A check for new passwords.",
+    "requests": [
+     "At least 8 characters.",
+     "At least one digit.",
+     "No spaces.",
+     "Anything that meets the rules is accepted."
+    ],
+    "code": [
+     "def password_ok(p):",
+     "    long = len(p) >= 8",
+     "    digit = any(c.isdigit() for c in p)",
+     "    solid = \" \" not in p",
+     "    return long and digit and solid"
+    ],
+    "tests": [
+     {
+      "name": "test_short",
+      "lines": [
+       "def test_short():",
+       "    assert not password_ok(\"ab1\")"
+      ]
+     },
+     {
+      "name": "test_no_digit",
+      "lines": [
+       "def test_no_digit():",
+       "    assert not password_ok(\"abcdefgh\")"
+      ]
+     },
+     {
+      "name": "test_good",
+      "lines": [
+       "def test_good():",
+       "    assert password_ok(\"abcdefg1\")"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 5: return False"
+    },
+    {
+     "label": "Line 4: solid = True"
+    },
+    {
+     "label": "Line 2: long = True"
+    },
+    {
+     "label": "Line 3: digit = True"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With “solid = True”, “No spaces.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "A request nobody tests is a request nobody will notice losing."
+  },
+  {
+   "id": "tf-d-0063",
+   "parts": [
+    {
+     "id": "tf-d-0063a",
+     "maxAttempts": 2,
+     "kind": "covers",
+     "label": "Covers",
+     "prompt": "Which request does test_cap check?",
+     "context": {
+      "title": "The fee for parking, by the minute.",
+      "requests": [
+       "The first 15 minutes are free.",
+       "Each hour costs 2.",
+       "A started hour counts as a whole one.",
+       "Never more than 12."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_rate",
+        "lines": [
+         "def test_rate():",
+         "    assert parking_fee(120) == 4"
+        ]
+       },
+       {
+        "name": "test_started",
+        "lines": [
+         "def test_started():",
+         "    assert parking_fee(61) == 4"
+        ]
+       },
+       {
+        "name": "test_cap",
+        "lines": [
+         "def test_cap():",
+         "    assert parking_fee(600) == 12"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "A started hour counts as a whole one."
+      },
+      {
+       "label": "The first 15 minutes are free."
+      },
+      {
+       "label": "Never more than 12."
+      },
+      {
+       "label": "Each hour costs 2."
+      }
+     ],
+     "answer": 2,
+     "explanation": "We broke one request at a time. test_cap failed only when “Never more than 12.” was broken, with “return fee” on line 6.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0063b",
+     "maxAttempts": 2,
+     "kind": "asked",
+     "label": "Missing",
+     "prompt": "All these tests pass. Which request does no test check?",
+     "context": {
+      "title": "The fee for parking, by the minute.",
+      "requests": [
+       "The first 15 minutes are free.",
+       "Each hour costs 2.",
+       "A started hour counts as a whole one.",
+       "Never more than 12."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_rate",
+        "lines": [
+         "def test_rate():",
+         "    assert parking_fee(120) == 4"
+        ]
+       },
+       {
+        "name": "test_started",
+        "lines": [
+         "def test_started():",
+         "    assert parking_fee(61) == 4"
+        ]
+       },
+       {
+        "name": "test_cap",
+        "lines": [
+         "def test_cap():",
+         "    assert parking_fee(600) == 12"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Never more than 12."
+      },
+      {
+       "label": "Each hour costs 2."
+      },
+      {
+       "label": "The first 15 minutes are free."
+      },
+      {
+       "label": "A started hour counts as a whole one."
+      }
+     ],
+     "answer": 2,
+     "explanation": "We broke “The first 15 minutes are free.” (“return 2” on line 3), and every test still passed. Breaking any of the others makes a test fail.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0063c",
+     "maxAttempts": 2,
+     "kind": "add",
+     "label": "Add",
+     "prompt": "One request is not tested yet. Which new test would check it?",
+     "context": {
+      "title": "The fee for parking, by the minute.",
+      "requests": [
+       "The first 15 minutes are free.",
+       "Each hour costs 2.",
+       "A started hour counts as a whole one.",
+       "Never more than 12."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_rate",
+        "lines": [
+         "def test_rate():",
+         "    assert parking_fee(120) == 4"
+        ]
+       },
+       {
+        "name": "test_started",
+        "lines": [
+         "def test_started():",
+         "    assert parking_fee(61) == 4"
+        ]
+       },
+       {
+        "name": "test_cap",
+        "lines": [
+         "def test_cap():",
+         "    assert parking_fee(600) == 12"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "test_free",
+       "lines": [
+        "def test_free():",
+        "    assert parking_fee(10) == 0"
+       ]
+      },
+      {
+       "label": "test_all_day",
+       "lines": [
+        "def test_all_day():",
+        "    assert parking_fee(1440) == 12"
+       ]
+      },
+      {
+       "label": "test_three_hours",
+       "lines": [
+        "def test_three_hours():",
+        "    assert parking_fee(180) == 6"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "The untested request is “The first 15 minutes are free.” Of the three, only test_free fails when it is broken; the other two pass either way.",
+     "pool": "acceptance",
+     "review": true,
+     "moral": "Free is a price. Test it."
+    }
+   ],
+   "difficulty": 8.62,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 4,
+    "codeLines": 6
+   },
+   "concept": "acceptance",
+   "capstone": true,
+   "date": "2027-01-24",
+   "level": "capstone",
+   "serial": 63
+  },
+  {
+   "id": "tf-d-0064",
+   "difficulty": 1.4,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 5
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-25",
+   "level": 1,
+   "serial": 64,
+   "maxAttempts": 2,
+   "kind": "covers",
+   "label": "Covers",
+   "prompt": "Which request does test_no_digit check?",
+   "context": {
+    "title": "A check for new passwords.",
+    "requests": [
+     "At least 8 characters.",
+     "At least one digit.",
+     "No spaces.",
+     "Anything that meets the rules is accepted."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_short",
+      "lines": [
+       "def test_short():",
+       "    assert not password_ok(\"ab1\")"
+      ]
+     },
+     {
+      "name": "test_no_digit",
+      "lines": [
+       "def test_no_digit():",
+       "    assert not password_ok(\"abcdefgh\")"
+      ]
+     },
+     {
+      "name": "test_good",
+      "lines": [
+       "def test_good():",
+       "    assert password_ok(\"abcdefg1\")"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Anything that meets the rules is accepted."
+    },
+    {
+     "label": "At least one digit."
+    },
+    {
+     "label": "No spaces."
+    },
+    {
+     "label": "At least 8 characters."
+    }
+   ],
+   "answer": 1,
+   "explanation": "We broke one request at a time. test_no_digit failed only when “At least one digit.” was broken, with “digit = True” on line 3.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "A request nobody tests is a request nobody will notice losing."
+  },
+  {
+   "id": "tf-d-0065",
+   "difficulty": 2.44,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-26",
+   "level": 2,
+   "serial": 65,
+   "maxAttempts": 2,
+   "kind": "asked",
+   "label": "Missing",
+   "prompt": "All these tests pass. Which request does no test check?",
+   "context": {
+    "title": "Tidying phone numbers for a contact list.",
+    "requests": [
+     "Ignore spaces, dots and parentheses.",
+     "Drop a leading 1.",
+     "Give None when the number is not complete.",
+     "Write it as 320-555-0199."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_leading_one",
+      "lines": [
+       "def test_leading_one():",
+       "    assert tidy_phone(\"13205550199\") == \"320-555-0199\""
+      ]
+     },
+     {
+      "name": "test_incomplete",
+      "lines": [
+       "def test_incomplete():",
+       "    assert tidy_phone(\"5550199\") is None"
+      ]
+     },
+     {
+      "name": "test_form",
+      "lines": [
+       "def test_form():",
+       "    assert tidy_phone(\"3205550199\") == \"320-555-0199\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Give None when the number is not complete."
+    },
+    {
+     "label": "Drop a leading 1."
+    },
+    {
+     "label": "Ignore spaces, dots and parentheses."
+    },
+    {
+     "label": "Write it as 320-555-0199."
+    }
+   ],
+   "answer": 2,
+   "explanation": "We broke “Ignore spaces, dots and parentheses.” (“digits = text” on line 2), and every test still passed. Breaking any of the others makes a test fail.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "A suite can pass every day and never try the main thing."
+  },
+  {
+   "id": "tf-d-0066",
+   "difficulty": 3.42,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 6
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-27",
+   "level": 3,
+   "serial": 66,
+   "maxAttempts": 2,
+   "kind": "add",
+   "label": "Add",
+   "prompt": "One request is not tested yet. Which new test would check it?",
+   "context": {
+    "title": "Search in a list of book titles.",
+    "requests": [
+     "Return every title that contains the word.",
+     "Capital letters do not matter.",
+     "List the results in alphabetical order.",
+     "Leave out titles without the word."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_all_hits",
+      "lines": [
+       "def test_all_hits():",
+       "    assert len(find_titles([\"red ox\", \"red fox\"], \"red\")) == 2"
+      ]
+     },
+     {
+      "name": "test_order",
+      "lines": [
+       "def test_order():",
+       "    assert find_titles([\"b a\", \"a a\"], \"a\") == [\"a a\", \"b a\"]"
+      ]
+     },
+     {
+      "name": "test_leaves_out",
+      "lines": [
+       "def test_leaves_out():",
+       "    assert find_titles([\"sun\", \"moon\"], \"sun\") == [\"sun\"]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "test_capitals",
+     "lines": [
+      "def test_capitals():",
+      "    assert find_titles([\"Red Ox\"], \"red\") == [\"Red Ox\"]"
+     ]
+    },
+    {
+     "label": "test_one_title",
+     "lines": [
+      "def test_one_title():",
+      "    assert find_titles([\"sea\"], \"sea\") == [\"sea\"]"
+     ]
+    },
+    {
+     "label": "test_none",
+     "lines": [
+      "def test_none():",
+      "    assert find_titles([], \"sea\") == []"
+     ]
+    }
+   ],
+   "answer": 0,
+   "explanation": "The untested request is “Capital letters do not matter.” Of the three, only test_capitals fails when it is broken; the other two pass either way.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Users ask in plain words; each one needs a test."
+  },
+  {
+   "id": "tf-d-0067",
+   "difficulty": 4.44,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-28",
+   "level": 4,
+   "serial": 67,
+   "maxAttempts": 2,
+   "kind": "extra",
+   "label": "Unasked",
+   "prompt": "One of these tests demands something nobody asked for. Which one?",
+   "context": {
+    "title": "Splitting a bill, in cents, among friends.",
+    "requests": [
+     "One share for each person.",
+     "The shares add up to the whole bill.",
+     "An even bill is split evenly.",
+     "No share is ever negative."
+    ],
+    "code": [
+     "def split_bill(cents, people):",
+     "    share = cents // people",
+     "    left = cents - share * people",
+     "    shares = [share] * people",
+     "    for i in range(left):",
+     "        shares[i] += 1",
+     "    return shares"
+    ],
+    "tests": [
+     {
+      "name": "test_count",
+      "lines": [
+       "def test_count():",
+       "    assert len(split_bill(900, 3)) == 3"
+      ]
+     },
+     {
+      "name": "test_even",
+      "lines": [
+       "def test_even():",
+       "    assert split_bill(900, 3) == [300, 300, 300]"
+      ]
+     },
+     {
+      "name": "test_not_negative",
+      "lines": [
+       "def test_not_negative():",
+       "    assert min(split_bill(0, 4)) >= 0"
+      ]
+     },
+     {
+      "name": "test_first_pays_more",
+      "lines": [
+       "def test_first_pays_more():",
+       "    assert split_bill(1000, 3)[0] == 334"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_count",
+     "label": "test_count"
+    },
+    {
+     "test": "test_even",
+     "label": "test_even"
+    },
+    {
+     "test": "test_first_pays_more",
+     "label": "test_first_pays_more"
+    },
+    {
+     "test": "test_not_negative",
+     "label": "test_not_negative"
+    }
+   ],
+   "answer": 2,
+   "explanation": "We wrote another version that meets every request, and test_first_pays_more rejected it. The other tests accepted it.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "When money is shared, test that it adds up."
+  },
+  {
+   "id": "tf-d-0068",
+   "parts": [
+    {
+     "id": "tf-d-0068a",
+     "maxAttempts": 1,
+     "kind": "ready",
+     "label": "Ready",
+     "prompt": "All the tests pass. Do they show that every request is met?",
+     "context": {
+      "title": "A username made from a person’s name.",
+      "requests": [
+       "First initial, then the last name.",
+       "All lowercase.",
+       "No spaces.",
+       "If it is taken, add a number, starting with 2."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_initial",
+        "lines": [
+         "def test_initial():",
+         "    assert make_username(\"Ann\", \"Lee\", []) == \"alee\""
+        ]
+       },
+       {
+        "name": "test_lower",
+        "lines": [
+         "def test_lower():",
+         "    assert make_username(\"a\", \"Poe\", []) == \"apoe\""
+        ]
+       },
+       {
+        "name": "test_spaces",
+        "lines": [
+         "def test_spaces():",
+         "    assert make_username(\"A\", \"de la Cruz\", []) == \"adelacruz\""
+        ]
+       },
+       {
+        "name": "test_taken",
+        "lines": [
+         "def test_taken():",
+         "    assert make_username(\"Ann\", \"Lee\", [\"alee\"]) == \"alee2\""
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Yes, every request is tested"
+      },
+      {
+       "label": "No, a request is not tested"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. We broke each request in turn, and each time a test failed.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0068b",
+     "maxAttempts": 2,
+     "kind": "covers",
+     "label": "Covers",
+     "prompt": "Which request does test_lower check?",
+     "context": {
+      "title": "A username made from a person’s name.",
+      "requests": [
+       "First initial, then the last name.",
+       "All lowercase.",
+       "No spaces.",
+       "If it is taken, add a number, starting with 2."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_initial",
+        "lines": [
+         "def test_initial():",
+         "    assert make_username(\"Ann\", \"Lee\", []) == \"alee\""
+        ]
+       },
+       {
+        "name": "test_lower",
+        "lines": [
+         "def test_lower():",
+         "    assert make_username(\"a\", \"Poe\", []) == \"apoe\""
+        ]
+       },
+       {
+        "name": "test_spaces",
+        "lines": [
+         "def test_spaces():",
+         "    assert make_username(\"A\", \"de la Cruz\", []) == \"adelacruz\""
+        ]
+       },
+       {
+        "name": "test_taken",
+        "lines": [
+         "def test_taken():",
+         "    assert make_username(\"Ann\", \"Lee\", [\"alee\"]) == \"alee2\""
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "If it is taken, add a number, starting with 2."
+      },
+      {
+       "label": "No spaces."
+      },
+      {
+       "label": "All lowercase."
+      },
+      {
+       "label": "First initial, then the last name."
+      }
+     ],
+     "answer": 2,
+     "explanation": "We broke one request at a time. test_lower failed only when “All lowercase.” was broken, with “name = name” on line 3.",
+     "pool": "acceptance",
+     "review": true,
+     "moral": "Read the request list with a finger on each line."
+    }
+   ],
+   "difficulty": 5.6,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 4,
+    "codeLines": 10
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-29",
+   "level": 5,
+   "serial": 68
+  },
+  {
+   "id": "tf-d-0069",
+   "difficulty": 6.42,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 6
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-01-30",
+   "level": 6,
+   "serial": 69,
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "Which days to send a reminder before an event.",
+    "requests": [
+     "Remind a week before and a day before.",
+     "Skip a reminder whose day has passed.",
+     "Send nothing after the event.",
+     "On the day itself, remind today."
+    ],
+    "code": [
+     "def days_to_remind(days_left):",
+     "    days = [7, 1]",
+     "    days = [d for d in days if d <= days_left]",
+     "    if days_left < 0:",
+     "        return []",
+     "    return days or [0]"
+    ],
+    "tests": [
+     {
+      "name": "test_skip_past",
+      "lines": [
+       "def test_skip_past():",
+       "    assert days_to_remind(3) == [1]"
+      ]
+     },
+     {
+      "name": "test_after",
+      "lines": [
+       "def test_after():",
+       "    assert days_to_remind(-2) == []"
+      ]
+     },
+     {
+      "name": "test_today",
+      "lines": [
+       "def test_today():",
+       "    assert days_to_remind(0) == [0]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 3: days = [d for d in days]"
+    },
+    {
+     "label": "Line 6: return days"
+    },
+    {
+     "label": "Line 5: return [0]"
+    },
+    {
+     "label": "Line 2: days = [1]"
+    }
+   ],
+   "answer": 3,
+   "explanation": "With “days = [1]”, “Remind a week before and a day before.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Testing everything but the main request still misses the main request."
+  },
+  {
+   "id": "tf-d-0070",
+   "parts": [
+    {
+     "id": "tf-d-0070a",
+     "maxAttempts": 2,
+     "kind": "covers",
+     "label": "Covers",
+     "prompt": "Which request does test_not_played check?",
+     "context": {
+      "title": "A ranking of players by score.",
+      "requests": [
+       "Highest score first.",
+       "Players with the same score are in alphabetical order.",
+       "Show only the top three.",
+       "Leave out players who have not played (None)."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_highest",
+        "lines": [
+         "def test_highest():",
+         "    assert rank_players({\"a\": 1, \"b\": 9}) == [\"b\", \"a\"]"
+        ]
+       },
+       {
+        "name": "test_three",
+        "lines": [
+         "def test_three():",
+         "    assert len(rank_players({\"a\": 4, \"b\": 3, \"c\": 2, \"d\": 1})) == 3"
+        ]
+       },
+       {
+        "name": "test_not_played",
+        "lines": [
+         "def test_not_played():",
+         "    assert rank_players({\"a\": 2, \"b\": None}) == [\"a\"]"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Players with the same score are in alphabetical order."
+      },
+      {
+       "label": "Show only the top three."
+      },
+      {
+       "label": "Highest score first."
+      },
+      {
+       "label": "Leave out players who have not played (None)."
+      }
+     ],
+     "answer": 3,
+     "explanation": "We broke one request at a time. test_not_played failed only when “Leave out players who have not played (None).” was broken, with “names = [n for n in scores]” on line 2.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0070b",
+     "maxAttempts": 2,
+     "kind": "asked",
+     "label": "Missing",
+     "prompt": "All these tests pass. Which request does no test check?",
+     "context": {
+      "title": "A ranking of players by score.",
+      "requests": [
+       "Highest score first.",
+       "Players with the same score are in alphabetical order.",
+       "Show only the top three.",
+       "Leave out players who have not played (None)."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_highest",
+        "lines": [
+         "def test_highest():",
+         "    assert rank_players({\"a\": 1, \"b\": 9}) == [\"b\", \"a\"]"
+        ]
+       },
+       {
+        "name": "test_three",
+        "lines": [
+         "def test_three():",
+         "    assert len(rank_players({\"a\": 4, \"b\": 3, \"c\": 2, \"d\": 1})) == 3"
+        ]
+       },
+       {
+        "name": "test_not_played",
+        "lines": [
+         "def test_not_played():",
+         "    assert rank_players({\"a\": 2, \"b\": None}) == [\"a\"]"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Leave out players who have not played (None)."
+      },
+      {
+       "label": "Players with the same score are in alphabetical order."
+      },
+      {
+       "label": "Highest score first."
+      },
+      {
+       "label": "Show only the top three."
+      }
+     ],
+     "answer": 1,
+     "explanation": "We broke “Players with the same score are in alphabetical order.” (“names.reverse()” on line 3), and every test still passed. Breaking any of the others makes a test fail.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0070c",
+     "maxAttempts": 2,
+     "kind": "add",
+     "label": "Add",
+     "prompt": "One request is not tested yet. Which new test would check it?",
+     "context": {
+      "title": "A ranking of players by score.",
+      "requests": [
+       "Highest score first.",
+       "Players with the same score are in alphabetical order.",
+       "Show only the top three.",
+       "Leave out players who have not played (None)."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_highest",
+        "lines": [
+         "def test_highest():",
+         "    assert rank_players({\"a\": 1, \"b\": 9}) == [\"b\", \"a\"]"
+        ]
+       },
+       {
+        "name": "test_three",
+        "lines": [
+         "def test_three():",
+         "    assert len(rank_players({\"a\": 4, \"b\": 3, \"c\": 2, \"d\": 1})) == 3"
+        ]
+       },
+       {
+        "name": "test_not_played",
+        "lines": [
+         "def test_not_played():",
+         "    assert rank_players({\"a\": 2, \"b\": None}) == [\"a\"]"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "test_ties",
+       "lines": [
+        "def test_ties():",
+        "    assert rank_players({\"amy\": 5, \"zoe\": 5}) == [\"amy\", \"zoe\"]"
+       ]
+      },
+      {
+       "label": "test_no_players",
+       "lines": [
+        "def test_no_players():",
+        "    assert rank_players({}) == []"
+       ]
+      },
+      {
+       "label": "test_single",
+       "lines": [
+        "def test_single():",
+        "    assert rank_players({\"a\": 7}) == [\"a\"]"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "The untested request is “Players with the same score are in alphabetical order.” Of the three, only test_ties fails when it is broken; the other two pass either way.",
+     "pool": "acceptance",
+     "review": true,
+     "moral": "Ties are a request, whether or not anyone tests them."
+    }
+   ],
+   "difficulty": 8.6,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 4,
+    "codeLines": 5
+   },
+   "concept": "acceptance",
+   "capstone": true,
+   "date": "2027-01-31",
+   "level": "capstone",
+   "serial": 70
+  },
+  {
+   "id": "tf-d-0071",
+   "difficulty": 1.42,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 6
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-01",
+   "level": 1,
+   "serial": 71,
+   "maxAttempts": 2,
+   "kind": "covers",
+   "label": "Covers",
+   "prompt": "Which request does test_leaves_out check?",
+   "context": {
+    "title": "Search in a list of book titles.",
+    "requests": [
+     "Return every title that contains the word.",
+     "Capital letters do not matter.",
+     "List the results in alphabetical order.",
+     "Leave out titles without the word."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_all_hits",
+      "lines": [
+       "def test_all_hits():",
+       "    assert len(find_titles([\"red ox\", \"red fox\"], \"red\")) == 2"
+      ]
+     },
+     {
+      "name": "test_order",
+      "lines": [
+       "def test_order():",
+       "    assert find_titles([\"b a\", \"a a\"], \"a\") == [\"a a\", \"b a\"]"
+      ]
+     },
+     {
+      "name": "test_leaves_out",
+      "lines": [
+       "def test_leaves_out():",
+       "    assert find_titles([\"sun\", \"moon\"], \"sun\") == [\"sun\"]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Capital letters do not matter."
+    },
+    {
+     "label": "List the results in alphabetical order."
+    },
+    {
+     "label": "Leave out titles without the word."
+    },
+    {
+     "label": "Return every title that contains the word."
+    }
+   ],
+   "answer": 2,
+   "explanation": "We broke one request at a time. test_leaves_out failed only when “Leave out titles without the word.” was broken, with “if True:” on line 4.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Users ask in plain words; each one needs a test."
+  },
+  {
+   "id": "tf-d-0072",
+   "difficulty": 2.5,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 10
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-02",
+   "level": 2,
+   "serial": 72,
+   "maxAttempts": 2,
+   "kind": "asked",
+   "label": "Missing",
+   "prompt": "All these tests pass. Which request does no test check?",
+   "context": {
+    "title": "A username made from a person’s name.",
+    "requests": [
+     "First initial, then the last name.",
+     "All lowercase.",
+     "No spaces.",
+     "If it is taken, add a number, starting with 2."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_initial",
+      "lines": [
+       "def test_initial():",
+       "    assert make_username(\"Ann\", \"Lee\", []) == \"alee\""
+      ]
+     },
+     {
+      "name": "test_lower",
+      "lines": [
+       "def test_lower():",
+       "    assert make_username(\"a\", \"Poe\", []) == \"apoe\""
+      ]
+     },
+     {
+      "name": "test_spaces",
+      "lines": [
+       "def test_spaces():",
+       "    assert make_username(\"A\", \"de la Cruz\", []) == \"adelacruz\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "No spaces."
+    },
+    {
+     "label": "First initial, then the last name."
+    },
+    {
+     "label": "If it is taken, add a number, starting with 2."
+    },
+    {
+     "label": "All lowercase."
+    }
+   ],
+   "answer": 2,
+   "explanation": "We broke “If it is taken, add a number, starting with 2.” (“while False:” on line 7), and every test still passed. Breaking any of the others makes a test fail.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Read the request list with a finger on each line."
+  },
+  {
+   "id": "tf-d-0073",
+   "difficulty": 3.44,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-03",
+   "level": 3,
+   "serial": 73,
+   "maxAttempts": 2,
+   "kind": "add",
+   "label": "Add",
+   "prompt": "One request is not tested yet. Which new test would check it?",
+   "context": {
+    "title": "Whether a library member may borrow another book.",
+    "requests": [
+     "Adults may have up to 10 books.",
+     "Children may have up to 3 books.",
+     "No borrowing while a book is late.",
+     "No one goes over the limit."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_adult",
+      "lines": [
+       "def test_adult():",
+       "    assert can_borrow(5, 0, False)"
+      ]
+     },
+     {
+      "name": "test_child",
+      "lines": [
+       "def test_child():",
+       "    assert not can_borrow(3, 0, True)"
+      ]
+     },
+     {
+      "name": "test_limit",
+      "lines": [
+       "def test_limit():",
+       "    assert not can_borrow(10, 0, False)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "test_late",
+     "lines": [
+      "def test_late():",
+      "    assert not can_borrow(1, 4, False)"
+     ]
+    },
+    {
+     "label": "test_first_book",
+     "lines": [
+      "def test_first_book():",
+      "    assert can_borrow(0, 0, False)"
+     ]
+    },
+    {
+     "label": "test_child_two",
+     "lines": [
+      "def test_child_two():",
+      "    assert can_borrow(2, 0, True)"
+     ]
+    }
+   ],
+   "answer": 0,
+   "explanation": "The untested request is “No borrowing while a book is late.” Of the three, only test_late fails when it is broken; the other two pass either way.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Two rules tested and one forgotten is not two thirds safe."
+  },
+  {
+   "id": "tf-d-0074",
+   "difficulty": 4.42,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 6
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-04",
+   "level": 4,
+   "serial": 74,
+   "maxAttempts": 2,
+   "kind": "extra",
+   "label": "Unasked",
+   "prompt": "One of these tests demands something nobody asked for. Which one?",
+   "context": {
+    "title": "Which days to send a reminder before an event.",
+    "requests": [
+     "Remind a week before and a day before.",
+     "Skip a reminder whose day has passed.",
+     "Send nothing after the event.",
+     "On the day itself, remind today."
+    ],
+    "code": [
+     "def days_to_remind(days_left):",
+     "    days = [7, 1]",
+     "    days = [d for d in days if d <= days_left]",
+     "    if days_left < 0:",
+     "        return []",
+     "    return days or [0]"
+    ],
+    "tests": [
+     {
+      "name": "test_skip_past",
+      "lines": [
+       "def test_skip_past():",
+       "    assert days_to_remind(3) == [1]"
+      ]
+     },
+     {
+      "name": "test_after",
+      "lines": [
+       "def test_after():",
+       "    assert days_to_remind(-2) == []"
+      ]
+     },
+     {
+      "name": "test_today",
+      "lines": [
+       "def test_today():",
+       "    assert days_to_remind(0) == [0]"
+      ]
+     },
+     {
+      "name": "test_no_floats",
+      "lines": [
+       "def test_no_floats():",
+       "    assert repr(days_to_remind(3)) == \"[1]\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_skip_past",
+     "label": "test_skip_past"
+    },
+    {
+     "test": "test_today",
+     "label": "test_today"
+    },
+    {
+     "test": "test_after",
+     "label": "test_after"
+    },
+    {
+     "test": "test_no_floats",
+     "label": "test_no_floats"
+    }
+   ],
+   "answer": 3,
+   "explanation": "We wrote another version that meets every request, and test_no_floats rejected it. The other tests accepted it.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Testing everything but the main request still misses the main request."
+  },
+  {
+   "id": "tf-d-0075",
+   "parts": [
+    {
+     "id": "tf-d-0075a",
+     "maxAttempts": 1,
+     "kind": "ready",
+     "label": "Ready",
+     "prompt": "All the tests pass. Do they show that every request is met?",
+     "context": {
+      "title": "The total on a receipt.",
+      "requests": [
+       "Add up the prices.",
+       "Members get 10% off.",
+       "Orders of 50 or less pay 5 for delivery.",
+       "An empty order costs nothing."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_sum",
+        "lines": [
+         "def test_sum():",
+         "    assert receipt_total([40, 60], False) == 100"
+        ]
+       },
+       {
+        "name": "test_member",
+        "lines": [
+         "def test_member():",
+         "    assert receipt_total([100], True) == 90"
+        ]
+       },
+       {
+        "name": "test_delivery",
+        "lines": [
+         "def test_delivery():",
+         "    assert receipt_total([20], False) == 25"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Yes, every request is tested"
+      },
+      {
+       "label": "No, a request is not tested"
+      }
+     ],
+     "answer": 1,
+     "explanation": "No. With “An empty order costs nothing.” broken, every test still passes.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0075b",
+     "maxAttempts": 2,
+     "kind": "covers",
+     "label": "Covers",
+     "prompt": "Which request does test_sum check?",
+     "context": {
+      "title": "The total on a receipt.",
+      "requests": [
+       "Add up the prices.",
+       "Members get 10% off.",
+       "Orders of 50 or less pay 5 for delivery.",
+       "An empty order costs nothing."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_sum",
+        "lines": [
+         "def test_sum():",
+         "    assert receipt_total([40, 60], False) == 100"
+        ]
+       },
+       {
+        "name": "test_member",
+        "lines": [
+         "def test_member():",
+         "    assert receipt_total([100], True) == 90"
+        ]
+       },
+       {
+        "name": "test_delivery",
+        "lines": [
+         "def test_delivery():",
+         "    assert receipt_total([20], False) == 25"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "An empty order costs nothing."
+      },
+      {
+       "label": "Orders of 50 or less pay 5 for delivery."
+      },
+      {
+       "label": "Members get 10% off."
+      },
+      {
+       "label": "Add up the prices."
+      }
+     ],
+     "answer": 3,
+     "explanation": "We broke one request at a time. test_sum failed only when “Add up the prices.” was broken, with “total = len(prices)” on line 2.",
+     "pool": "acceptance",
+     "review": true,
+     "moral": "The exceptions are where the user is looking."
+    }
+   ],
+   "difficulty": 5.54,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-05",
+   "level": 5,
+   "serial": 75
+  },
+  {
+   "id": "tf-d-0076",
+   "difficulty": 6.44,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-06",
+   "level": 6,
+   "serial": 76,
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "An alarm for a freezer.",
+    "requests": [
+     "Warn when the last three readings are all above -15.",
+     "One warm reading alone is no reason to warn.",
+     "Say “no data” when there are no readings.",
+     "Look only at the latest readings, not old ones."
+    ],
+    "code": [
+     "def alarm(readings):",
+     "    if not readings:",
+     "        return \"no data\"",
+     "    last = readings[-3:]",
+     "    if len(last) == 3 and all(t > -15 for t in last):",
+     "        return \"too warm\"",
+     "    return \"ok\""
+    ],
+    "tests": [
+     {
+      "name": "test_warm",
+      "lines": [
+       "def test_warm():",
+       "    assert alarm([-10, -10, -10]) == \"too warm\""
+      ]
+     },
+     {
+      "name": "test_single",
+      "lines": [
+       "def test_single():",
+       "    assert alarm([-20, -20, -10]) == \"ok\""
+      ]
+     },
+     {
+      "name": "test_latest",
+      "lines": [
+       "def test_latest():",
+       "    assert alarm([-20, -20, -20, -9, -9, -9]) == \"too warm\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 6: return \"ok\""
+    },
+    {
+     "label": "Line 3: return \"ok\""
+    },
+    {
+     "label": "Line 4: last = readings[:3]"
+    },
+    {
+     "label": "Line 5: if any(t > -15 for t in last):"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With “return \"ok\"”, “Say “no data” when there are no readings.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "The silent case is a request too."
+  },
+  {
+   "id": "tf-d-0077",
+   "parts": [
+    {
+     "id": "tf-d-0077a",
+     "maxAttempts": 2,
+     "kind": "covers",
+     "label": "Covers",
+     "prompt": "Which request does test_count check?",
+     "context": {
+      "title": "Splitting a bill, in cents, among friends.",
+      "requests": [
+       "One share for each person.",
+       "The shares add up to the whole bill.",
+       "An even bill is split evenly.",
+       "No share is ever negative."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_count",
+        "lines": [
+         "def test_count():",
+         "    assert len(split_bill(900, 3)) == 3"
+        ]
+       },
+       {
+        "name": "test_even",
+        "lines": [
+         "def test_even():",
+         "    assert split_bill(900, 3) == [300, 300, 300]"
+        ]
+       },
+       {
+        "name": "test_not_negative",
+        "lines": [
+         "def test_not_negative():",
+         "    assert min(split_bill(0, 4)) >= 0"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "No share is ever negative."
+      },
+      {
+       "label": "The shares add up to the whole bill."
+      },
+      {
+       "label": "One share for each person."
+      },
+      {
+       "label": "An even bill is split evenly."
+      }
+     ],
+     "answer": 2,
+     "explanation": "We broke one request at a time. test_count failed only when “One share for each person.” was broken, with “shares = [share] * people + [0]” on line 4.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0077b",
+     "maxAttempts": 2,
+     "kind": "asked",
+     "label": "Missing",
+     "prompt": "All these tests pass. Which request does no test check?",
+     "context": {
+      "title": "Splitting a bill, in cents, among friends.",
+      "requests": [
+       "One share for each person.",
+       "The shares add up to the whole bill.",
+       "An even bill is split evenly.",
+       "No share is ever negative."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_count",
+        "lines": [
+         "def test_count():",
+         "    assert len(split_bill(900, 3)) == 3"
+        ]
+       },
+       {
+        "name": "test_even",
+        "lines": [
+         "def test_even():",
+         "    assert split_bill(900, 3) == [300, 300, 300]"
+        ]
+       },
+       {
+        "name": "test_not_negative",
+        "lines": [
+         "def test_not_negative():",
+         "    assert min(split_bill(0, 4)) >= 0"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "No share is ever negative."
+      },
+      {
+       "label": "The shares add up to the whole bill."
+      },
+      {
+       "label": "An even bill is split evenly."
+      },
+      {
+       "label": "One share for each person."
+      }
+     ],
+     "answer": 1,
+     "explanation": "We broke “The shares add up to the whole bill.” (“for i in range(0):” on line 5), and every test still passed. Breaking any of the others makes a test fail.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0077c",
+     "maxAttempts": 2,
+     "kind": "add",
+     "label": "Add",
+     "prompt": "One request is not tested yet. Which new test would check it?",
+     "context": {
+      "title": "Splitting a bill, in cents, among friends.",
+      "requests": [
+       "One share for each person.",
+       "The shares add up to the whole bill.",
+       "An even bill is split evenly.",
+       "No share is ever negative."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_count",
+        "lines": [
+         "def test_count():",
+         "    assert len(split_bill(900, 3)) == 3"
+        ]
+       },
+       {
+        "name": "test_even",
+        "lines": [
+         "def test_even():",
+         "    assert split_bill(900, 3) == [300, 300, 300]"
+        ]
+       },
+       {
+        "name": "test_not_negative",
+        "lines": [
+         "def test_not_negative():",
+         "    assert min(split_bill(0, 4)) >= 0"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "test_adds_up",
+       "lines": [
+        "def test_adds_up():",
+        "    assert sum(split_bill(1000, 3)) == 1000"
+       ]
+      },
+      {
+       "label": "test_one",
+       "lines": [
+        "def test_one():",
+        "    assert split_bill(700, 1) == [700]"
+       ]
+      },
+      {
+       "label": "test_two",
+       "lines": [
+        "def test_two():",
+        "    assert split_bill(500, 2) == [250, 250]"
+       ]
+      }
+     ],
+     "answer": 0,
+     "explanation": "The untested request is “The shares add up to the whole bill.” Of the three, only test_adds_up fails when it is broken; the other two pass either way.",
+     "pool": "acceptance",
+     "review": true,
+     "moral": "When money is shared, test that it adds up."
+    }
+   ],
+   "difficulty": 8.64,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": true,
+   "date": "2027-02-07",
+   "level": "capstone",
+   "serial": 77
+  },
+  {
+   "id": "tf-d-0078",
+   "difficulty": 1.44,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-08",
+   "level": 1,
+   "serial": 78,
+   "maxAttempts": 2,
+   "kind": "covers",
+   "label": "Covers",
+   "prompt": "Which request does test_form check?",
+   "context": {
+    "title": "Tidying phone numbers for a contact list.",
+    "requests": [
+     "Ignore spaces, dots and parentheses.",
+     "Drop a leading 1.",
+     "Give None when the number is not complete.",
+     "Write it as 320-555-0199."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_leading_one",
+      "lines": [
+       "def test_leading_one():",
+       "    assert tidy_phone(\"13205550199\") == \"320-555-0199\""
+      ]
+     },
+     {
+      "name": "test_incomplete",
+      "lines": [
+       "def test_incomplete():",
+       "    assert tidy_phone(\"5550199\") is None"
+      ]
+     },
+     {
+      "name": "test_form",
+      "lines": [
+       "def test_form():",
+       "    assert tidy_phone(\"3205550199\") == \"320-555-0199\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Drop a leading 1."
+    },
+    {
+     "label": "Give None when the number is not complete."
+    },
+    {
+     "label": "Write it as 320-555-0199."
+    },
+    {
+     "label": "Ignore spaces, dots and parentheses."
+    }
+   ],
+   "answer": 2,
+   "explanation": "We broke one request at a time. test_form failed only when “Write it as 320-555-0199.” was broken, with “return digits[:3] + \".\" + digits[3:6] + \".\" + digits[6:]” on line 7.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "A suite can pass every day and never try the main thing."
+  },
+  {
+   "id": "tf-d-0079",
+   "difficulty": 2.42,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 6
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-09",
+   "level": 2,
+   "serial": 79,
+   "maxAttempts": 2,
+   "kind": "asked",
+   "label": "Missing",
+   "prompt": "All these tests pass. Which request does no test check?",
+   "context": {
+    "title": "Search in a list of book titles.",
+    "requests": [
+     "Return every title that contains the word.",
+     "Capital letters do not matter.",
+     "List the results in alphabetical order.",
+     "Leave out titles without the word."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_all_hits",
+      "lines": [
+       "def test_all_hits():",
+       "    assert len(find_titles([\"red ox\", \"red fox\"], \"red\")) == 2"
+      ]
+     },
+     {
+      "name": "test_order",
+      "lines": [
+       "def test_order():",
+       "    assert find_titles([\"b a\", \"a a\"], \"a\") == [\"a a\", \"b a\"]"
+      ]
+     },
+     {
+      "name": "test_leaves_out",
+      "lines": [
+       "def test_leaves_out():",
+       "    assert find_titles([\"sun\", \"moon\"], \"sun\") == [\"sun\"]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Leave out titles without the word."
+    },
+    {
+     "label": "Capital letters do not matter."
+    },
+    {
+     "label": "Return every title that contains the word."
+    },
+    {
+     "label": "List the results in alphabetical order."
+    }
+   ],
+   "answer": 1,
+   "explanation": "We broke “Capital letters do not matter.” (“if word in t:” on line 4), and every test still passed. Breaking any of the others makes a test fail.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Users ask in plain words; each one needs a test."
+  },
+  {
+   "id": "tf-d-0080",
+   "difficulty": 3.46,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 8
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-10",
+   "level": 3,
+   "serial": 80,
+   "maxAttempts": 2,
+   "kind": "add",
+   "label": "Add",
+   "prompt": "One request is not tested yet. Which new test would check it?",
+   "context": {
+    "title": "Shortening headlines for a small screen.",
+    "requests": [
+     "Leave short headlines as they are.",
+     "Show “…” where something was cut.",
+     "Remove spaces at the ends.",
+     "Never cut a word in half."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_short",
+      "lines": [
+       "def test_short():",
+       "    assert shorten(\"Hi all\", 10) == \"Hi all\""
+      ]
+     },
+     {
+      "name": "test_dots",
+      "lines": [
+       "def test_dots():",
+       "    assert shorten(\"one two three\", 9).endswith(\"…\")"
+      ]
+     },
+     {
+      "name": "test_trim",
+      "lines": [
+       "def test_trim():",
+       "    assert shorten(\"  Hi  \", 10) == \"Hi\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "test_exact",
+     "lines": [
+      "def test_exact():",
+      "    assert shorten(\"abcde\", 5) == \"abcde\""
+     ]
+    },
+    {
+     "label": "test_whole_words",
+     "lines": [
+      "def test_whole_words():",
+      "    assert shorten(\"one two three\", 9) == \"one two…\""
+     ]
+    },
+    {
+     "label": "test_one_long_word",
+     "lines": [
+      "def test_one_long_word():",
+      "    assert shorten(\"abcdefgh\", 4) == \"abcd…\""
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "The untested request is “Never cut a word in half.” Of the three, only test_whole_words fails when it is broken; the other two pass either way.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Ask of each request: which test would fail without it?"
+  },
+  {
+   "id": "tf-d-0081",
+   "difficulty": 4.42,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 6
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-11",
+   "level": 4,
+   "serial": 81,
+   "maxAttempts": 2,
+   "kind": "extra",
+   "label": "Unasked",
+   "prompt": "One of these tests demands something nobody asked for. Which one?",
+   "context": {
+    "title": "The fee for parking, by the minute.",
+    "requests": [
+     "The first 15 minutes are free.",
+     "Each hour costs 2.",
+     "A started hour counts as a whole one.",
+     "Never more than 12."
+    ],
+    "code": [
+     "def parking_fee(minutes):",
+     "    if minutes <= 15:",
+     "        return 0",
+     "    hours = (minutes + 59) // 60",
+     "    fee = hours * 2",
+     "    return min(fee, 12)"
+    ],
+    "tests": [
+     {
+      "name": "test_rate",
+      "lines": [
+       "def test_rate():",
+       "    assert parking_fee(120) == 4"
+      ]
+     },
+     {
+      "name": "test_started",
+      "lines": [
+       "def test_started():",
+       "    assert parking_fee(61) == 4"
+      ]
+     },
+     {
+      "name": "test_cap",
+      "lines": [
+       "def test_cap():",
+       "    assert parking_fee(600) == 12"
+      ]
+     },
+     {
+      "name": "test_dollars_whole",
+      "lines": [
+       "def test_dollars_whole():",
+       "    assert isinstance(parking_fee(60), int)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_cap",
+     "label": "test_cap"
+    },
+    {
+     "test": "test_started",
+     "label": "test_started"
+    },
+    {
+     "test": "test_dollars_whole",
+     "label": "test_dollars_whole"
+    },
+    {
+     "test": "test_rate",
+     "label": "test_rate"
+    }
+   ],
+   "answer": 2,
+   "explanation": "We wrote another version that meets every request, and test_dollars_whole rejected it. The other tests accepted it.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Free is a price. Test it."
+  },
+  {
+   "id": "tf-d-0082",
+   "parts": [
+    {
+     "id": "tf-d-0082a",
+     "maxAttempts": 1,
+     "kind": "ready",
+     "label": "Ready",
+     "prompt": "All the tests pass. Do they show that every request is met?",
+     "context": {
+      "title": "Whether a library member may borrow another book.",
+      "requests": [
+       "Adults may have up to 10 books.",
+       "Children may have up to 3 books.",
+       "No borrowing while a book is late.",
+       "No one goes over the limit."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_adult",
+        "lines": [
+         "def test_adult():",
+         "    assert can_borrow(5, 0, False)"
+        ]
+       },
+       {
+        "name": "test_child",
+        "lines": [
+         "def test_child():",
+         "    assert not can_borrow(3, 0, True)"
+        ]
+       },
+       {
+        "name": "test_late",
+        "lines": [
+         "def test_late():",
+         "    assert not can_borrow(1, 4, False)"
+        ]
+       },
+       {
+        "name": "test_limit",
+        "lines": [
+         "def test_limit():",
+         "    assert not can_borrow(10, 0, False)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Yes, every request is tested"
+      },
+      {
+       "label": "No, a request is not tested"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. We broke each request in turn, and each time a test failed.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0082b",
+     "maxAttempts": 2,
+     "kind": "covers",
+     "label": "Covers",
+     "prompt": "Which request does test_limit check?",
+     "context": {
+      "title": "Whether a library member may borrow another book.",
+      "requests": [
+       "Adults may have up to 10 books.",
+       "Children may have up to 3 books.",
+       "No borrowing while a book is late.",
+       "No one goes over the limit."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_adult",
+        "lines": [
+         "def test_adult():",
+         "    assert can_borrow(5, 0, False)"
+        ]
+       },
+       {
+        "name": "test_child",
+        "lines": [
+         "def test_child():",
+         "    assert not can_borrow(3, 0, True)"
+        ]
+       },
+       {
+        "name": "test_late",
+        "lines": [
+         "def test_late():",
+         "    assert not can_borrow(1, 4, False)"
+        ]
+       },
+       {
+        "name": "test_limit",
+        "lines": [
+         "def test_limit():",
+         "    assert not can_borrow(10, 0, False)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "No borrowing while a book is late."
+      },
+      {
+       "label": "Adults may have up to 10 books."
+      },
+      {
+       "label": "Children may have up to 3 books."
+      },
+      {
+       "label": "No one goes over the limit."
+      }
+     ],
+     "answer": 3,
+     "explanation": "We broke one request at a time. test_limit failed only when “No one goes over the limit.” was broken, with “return books_out < 20 and not is_child” on line 4.",
+     "pool": "acceptance",
+     "review": true,
+     "moral": "Two rules tested and one forgotten is not two thirds safe."
+    }
+   ],
+   "difficulty": 5.54,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 4,
+    "codeLines": 7
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-12",
+   "level": 5,
+   "serial": 82
+  },
+  {
+   "id": "tf-d-0083",
+   "difficulty": 6.4,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 4,
+    "codeLines": 5
+   },
+   "concept": "acceptance",
+   "capstone": false,
+   "date": "2027-02-13",
+   "level": 6,
+   "serial": 83,
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "A ranking of players by score.",
+    "requests": [
+     "Highest score first.",
+     "Players with the same score are in alphabetical order.",
+     "Show only the top three.",
+     "Leave out players who have not played (None)."
+    ],
+    "code": [
+     "def rank_players(scores):",
+     "    names = [n for n in scores if scores[n] is not None]",
+     "    names.sort()",
+     "    names.sort(key=lambda n: scores[n], reverse=True)",
+     "    return names[:3]"
+    ],
+    "tests": [
+     {
+      "name": "test_highest",
+      "lines": [
+       "def test_highest():",
+       "    assert rank_players({\"a\": 1, \"b\": 9}) == [\"b\", \"a\"]"
+      ]
+     },
+     {
+      "name": "test_three",
+      "lines": [
+       "def test_three():",
+       "    assert len(rank_players({\"a\": 4, \"b\": 3, \"c\": 2, \"d\": 1})) == 3"
+      ]
+     },
+     {
+      "name": "test_not_played",
+      "lines": [
+       "def test_not_played():",
+       "    assert rank_players({\"a\": 2, \"b\": None}) == [\"a\"]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 5: return names"
+    },
+    {
+     "label": "Line 2: names = [n for n in scores]"
+    },
+    {
+     "label": "Line 4: names.sort(key=lambda n: scores[n])"
+    },
+    {
+     "label": "Line 3: names.reverse()"
+    }
+   ],
+   "answer": 3,
+   "explanation": "With “names.reverse()”, “Players with the same score are in alphabetical order.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "moral": "Ties are a request, whether or not anyone tests them."
+  },
+  {
+   "id": "tf-d-0084",
+   "parts": [
+    {
+     "id": "tf-d-0084a",
+     "maxAttempts": 2,
+     "kind": "covers",
+     "label": "Covers",
+     "prompt": "Which request does test_after check?",
+     "context": {
+      "title": "Which days to send a reminder before an event.",
+      "requests": [
+       "Remind a week before and a day before.",
+       "Skip a reminder whose day has passed.",
+       "Send nothing after the event.",
+       "On the day itself, remind today."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_skip_past",
+        "lines": [
+         "def test_skip_past():",
+         "    assert days_to_remind(3) == [1]"
+        ]
+       },
+       {
+        "name": "test_after",
+        "lines": [
+         "def test_after():",
+         "    assert days_to_remind(-2) == []"
+        ]
+       },
+       {
+        "name": "test_today",
+        "lines": [
+         "def test_today():",
+         "    assert days_to_remind(0) == [0]"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Remind a week before and a day before."
+      },
+      {
+       "label": "On the day itself, remind today."
+      },
+      {
+       "label": "Send nothing after the event."
+      },
+      {
+       "label": "Skip a reminder whose day has passed."
+      }
+     ],
+     "answer": 2,
+     "explanation": "We broke one request at a time. test_after failed only when “Send nothing after the event.” was broken, with “return [0]” on line 5.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0084b",
+     "maxAttempts": 2,
+     "kind": "asked",
+     "label": "Missing",
+     "prompt": "All these tests pass. Which request does no test check?",
+     "context": {
+      "title": "Which days to send a reminder before an event.",
+      "requests": [
+       "Remind a week before and a day before.",
+       "Skip a reminder whose day has passed.",
+       "Send nothing after the event.",
+       "On the day itself, remind today."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_skip_past",
+        "lines": [
+         "def test_skip_past():",
+         "    assert days_to_remind(3) == [1]"
+        ]
+       },
+       {
+        "name": "test_after",
+        "lines": [
+         "def test_after():",
+         "    assert days_to_remind(-2) == []"
+        ]
+       },
+       {
+        "name": "test_today",
+        "lines": [
+         "def test_today():",
+         "    assert days_to_remind(0) == [0]"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "On the day itself, remind today."
+      },
+      {
+       "label": "Remind a week before and a day before."
+      },
+      {
+       "label": "Send nothing after the event."
+      },
+      {
+       "label": "Skip a reminder whose day has passed."
+      }
+     ],
+     "answer": 1,
+     "explanation": "We broke “Remind a week before and a day before.” (“days = [1]” on line 2), and every test still passed. Breaking any of the others makes a test fail.",
+     "pool": "acceptance",
+     "review": true
+    },
+    {
+     "id": "tf-d-0084c",
+     "maxAttempts": 2,
+     "kind": "add",
+     "label": "Add",
+     "prompt": "One request is not tested yet. Which new test would check it?",
+     "context": {
+      "title": "Which days to send a reminder before an event.",
+      "requests": [
+       "Remind a week before and a day before.",
+       "Skip a reminder whose day has passed.",
+       "Send nothing after the event.",
+       "On the day itself, remind today."
+      ],
+      "code": [],
+      "tests": [
+       {
+        "name": "test_skip_past",
+        "lines": [
+         "def test_skip_past():",
+         "    assert days_to_remind(3) == [1]"
+        ]
+       },
+       {
+        "name": "test_after",
+        "lines": [
+         "def test_after():",
+         "    assert days_to_remind(-2) == []"
+        ]
+       },
+       {
+        "name": "test_today",
+        "lines": [
+         "def test_today():",
+         "    assert days_to_remind(0) == [0]"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "test_two_days",
+       "lines": [
+        "def test_two_days():",
+        "    assert days_to_remind(2) == [1]"
+       ]
+      },
+      {
+       "label": "test_week_and_day",
+       "lines": [
+        "def test_week_and_day():",
+        "    assert days_to_remind(30) == [7, 1]"
+       ]
+      },
+      {
+       "label": "test_long_after",
+       "lines": [
+        "def test_long_after():",
+        "    assert days_to_remind(-30) == []"
+       ]
+      }
+     ],
+     "answer": 1,
+     "explanation": "The untested request is “Remind a week before and a day before.” Of the three, only test_week_and_day fails when it is broken; the other two pass either way.",
+     "pool": "acceptance",
+     "review": true,
+     "moral": "Testing everything but the main request still misses the main request."
+    }
+   ],
+   "difficulty": 8.62,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 4,
+    "codeLines": 6
+   },
+   "concept": "acceptance",
+   "capstone": true,
+   "date": "2027-02-14",
+   "level": "capstone",
+   "serial": 84
   }
  ],
  "unlimited": [
@@ -9528,6 +12429,1278 @@ window.TESTFABLES_BANK = {
    "difficulty": 3,
    "moral": "A setting changed in one test is a setting changed in the next.",
    "serial": 77
+  },
+  {
+   "id": "tf-u-0078",
+   "maxAttempts": 2,
+   "kind": "asked",
+   "label": "Missing",
+   "prompt": "All these tests pass. Which request does no test check?",
+   "context": {
+    "title": "A check for new passwords.",
+    "requests": [
+     "At least 8 characters.",
+     "At least one digit.",
+     "No spaces.",
+     "Anything that meets the rules is accepted."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_short",
+      "lines": [
+       "def test_short():",
+       "    assert not password_ok(\"ab1\")"
+      ]
+     },
+     {
+      "name": "test_no_digit",
+      "lines": [
+       "def test_no_digit():",
+       "    assert not password_ok(\"abcdefgh\")"
+      ]
+     },
+     {
+      "name": "test_good",
+      "lines": [
+       "def test_good():",
+       "    assert password_ok(\"abcdefg1\")"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "No spaces."
+    },
+    {
+     "label": "At least one digit."
+    },
+    {
+     "label": "At least 8 characters."
+    },
+    {
+     "label": "Anything that meets the rules is accepted."
+    }
+   ],
+   "answer": 0,
+   "explanation": "We broke “No spaces.” (“solid = True” on line 4), and every test still passed. Breaking any of the others makes a test fail.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "A request nobody tests is a request nobody will notice losing.",
+   "serial": 78
+  },
+  {
+   "id": "tf-u-0079",
+   "maxAttempts": 2,
+   "kind": "asked",
+   "label": "Missing",
+   "prompt": "All these tests pass. Which request does no test check?",
+   "context": {
+    "title": "An alarm for a freezer.",
+    "requests": [
+     "Warn when the last three readings are all above -15.",
+     "One warm reading alone is no reason to warn.",
+     "Say “no data” when there are no readings.",
+     "Look only at the latest readings, not old ones."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_warm",
+      "lines": [
+       "def test_warm():",
+       "    assert alarm([-10, -10, -10]) == \"too warm\""
+      ]
+     },
+     {
+      "name": "test_single",
+      "lines": [
+       "def test_single():",
+       "    assert alarm([-20, -20, -10]) == \"ok\""
+      ]
+     },
+     {
+      "name": "test_latest",
+      "lines": [
+       "def test_latest():",
+       "    assert alarm([-20, -20, -20, -9, -9, -9]) == \"too warm\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Look only at the latest readings, not old ones."
+    },
+    {
+     "label": "One warm reading alone is no reason to warn."
+    },
+    {
+     "label": "Say “no data” when there are no readings."
+    },
+    {
+     "label": "Warn when the last three readings are all above -15."
+    }
+   ],
+   "answer": 2,
+   "explanation": "We broke “Say “no data” when there are no readings.” (“return \"ok\"” on line 3), and every test still passed. Breaking any of the others makes a test fail.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "The silent case is a request too.",
+   "serial": 79
+  },
+  {
+   "id": "tf-u-0080",
+   "maxAttempts": 2,
+   "kind": "asked",
+   "label": "Missing",
+   "prompt": "All these tests pass. Which request does no test check?",
+   "context": {
+    "title": "Whether a library member may borrow another book.",
+    "requests": [
+     "Adults may have up to 10 books.",
+     "Children may have up to 3 books.",
+     "No borrowing while a book is late.",
+     "No one goes over the limit."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_adult",
+      "lines": [
+       "def test_adult():",
+       "    assert can_borrow(5, 0, False)"
+      ]
+     },
+     {
+      "name": "test_child",
+      "lines": [
+       "def test_child():",
+       "    assert not can_borrow(3, 0, True)"
+      ]
+     },
+     {
+      "name": "test_limit",
+      "lines": [
+       "def test_limit():",
+       "    assert not can_borrow(10, 0, False)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "No borrowing while a book is late."
+    },
+    {
+     "label": "No one goes over the limit."
+    },
+    {
+     "label": "Adults may have up to 10 books."
+    },
+    {
+     "label": "Children may have up to 3 books."
+    }
+   ],
+   "answer": 0,
+   "explanation": "We broke “No borrowing while a book is late.” (“return True” on line 6), and every test still passed. Breaking any of the others makes a test fail.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Two rules tested and one forgotten is not two thirds safe.",
+   "serial": 80
+  },
+  {
+   "id": "tf-u-0081",
+   "maxAttempts": 2,
+   "kind": "asked",
+   "label": "Missing",
+   "prompt": "All these tests pass. Which request does no test check?",
+   "context": {
+    "title": "Shortening headlines for a small screen.",
+    "requests": [
+     "Leave short headlines as they are.",
+     "Show “…” where something was cut.",
+     "Remove spaces at the ends.",
+     "Never cut a word in half."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_short",
+      "lines": [
+       "def test_short():",
+       "    assert shorten(\"Hi all\", 10) == \"Hi all\""
+      ]
+     },
+     {
+      "name": "test_dots",
+      "lines": [
+       "def test_dots():",
+       "    assert shorten(\"one two three\", 9).endswith(\"…\")"
+      ]
+     },
+     {
+      "name": "test_trim",
+      "lines": [
+       "def test_trim():",
+       "    assert shorten(\"  Hi  \", 10) == \"Hi\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Never cut a word in half."
+    },
+    {
+     "label": "Leave short headlines as they are."
+    },
+    {
+     "label": "Remove spaces at the ends."
+    },
+    {
+     "label": "Show “…” where something was cut."
+    }
+   ],
+   "answer": 0,
+   "explanation": "We broke “Never cut a word in half.” (“if False:” on line 6), and every test still passed. Breaking any of the others makes a test fail.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Ask of each request: which test would fail without it?",
+   "serial": 81
+  },
+  {
+   "id": "tf-u-0082",
+   "maxAttempts": 2,
+   "kind": "add",
+   "label": "Add",
+   "prompt": "One request is not tested yet. Which new test would check it?",
+   "context": {
+    "title": "A check for new passwords.",
+    "requests": [
+     "At least 8 characters.",
+     "At least one digit.",
+     "No spaces.",
+     "Anything that meets the rules is accepted."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_short",
+      "lines": [
+       "def test_short():",
+       "    assert not password_ok(\"ab1\")"
+      ]
+     },
+     {
+      "name": "test_no_digit",
+      "lines": [
+       "def test_no_digit():",
+       "    assert not password_ok(\"abcdefgh\")"
+      ]
+     },
+     {
+      "name": "test_good",
+      "lines": [
+       "def test_good():",
+       "    assert password_ok(\"abcdefg1\")"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "test_very_short",
+     "lines": [
+      "def test_very_short():",
+      "    assert not password_ok(\"1\")"
+     ]
+    },
+    {
+     "label": "test_space",
+     "lines": [
+      "def test_space():",
+      "    assert not password_ok(\"abc def 12\")"
+     ]
+    },
+    {
+     "label": "test_longer",
+     "lines": [
+      "def test_longer():",
+      "    assert password_ok(\"a1b2c3d4e5\")"
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "The untested request is “No spaces.” Of the three, only test_space fails when it is broken; the other two pass either way.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "A request nobody tests is a request nobody will notice losing.",
+   "serial": 82
+  },
+  {
+   "id": "tf-u-0083",
+   "maxAttempts": 2,
+   "kind": "add",
+   "label": "Add",
+   "prompt": "One request is not tested yet. Which new test would check it?",
+   "context": {
+    "title": "The total on a receipt.",
+    "requests": [
+     "Add up the prices.",
+     "Members get 10% off.",
+     "Orders of 50 or less pay 5 for delivery.",
+     "An empty order costs nothing."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_sum",
+      "lines": [
+       "def test_sum():",
+       "    assert receipt_total([40, 60], False) == 100"
+      ]
+     },
+     {
+      "name": "test_member",
+      "lines": [
+       "def test_member():",
+       "    assert receipt_total([100], True) == 90"
+      ]
+     },
+     {
+      "name": "test_delivery",
+      "lines": [
+       "def test_delivery():",
+       "    assert receipt_total([20], False) == 25"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "test_small_order",
+     "lines": [
+      "def test_small_order():",
+      "    assert receipt_total([10, 10], False) == 25"
+     ]
+    },
+    {
+     "label": "test_one_big",
+     "lines": [
+      "def test_one_big():",
+      "    assert receipt_total([80], False) == 80"
+     ]
+    },
+    {
+     "label": "test_empty",
+     "lines": [
+      "def test_empty():",
+      "    assert receipt_total([], False) == 0"
+     ]
+    }
+   ],
+   "answer": 2,
+   "explanation": "The untested request is “An empty order costs nothing.” Of the three, only test_empty fails when it is broken; the other two pass either way.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "The exceptions are where the user is looking.",
+   "serial": 83
+  },
+  {
+   "id": "tf-u-0084",
+   "maxAttempts": 2,
+   "kind": "add",
+   "label": "Add",
+   "prompt": "One request is not tested yet. Which new test would check it?",
+   "context": {
+    "title": "A username made from a person’s name.",
+    "requests": [
+     "First initial, then the last name.",
+     "All lowercase.",
+     "No spaces.",
+     "If it is taken, add a number, starting with 2."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_initial",
+      "lines": [
+       "def test_initial():",
+       "    assert make_username(\"Ann\", \"Lee\", []) == \"alee\""
+      ]
+     },
+     {
+      "name": "test_lower",
+      "lines": [
+       "def test_lower():",
+       "    assert make_username(\"a\", \"Poe\", []) == \"apoe\""
+      ]
+     },
+     {
+      "name": "test_spaces",
+      "lines": [
+       "def test_spaces():",
+       "    assert make_username(\"A\", \"de la Cruz\", []) == \"adelacruz\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "test_other_taken",
+     "lines": [
+      "def test_other_taken():",
+      "    assert make_username(\"Bo\", \"Kay\", [\"alee\"]) == \"bkay\""
+     ]
+    },
+    {
+     "label": "test_taken",
+     "lines": [
+      "def test_taken():",
+      "    assert make_username(\"Ann\", \"Lee\", [\"alee\"]) == \"alee2\""
+     ]
+    },
+    {
+     "label": "test_short",
+     "lines": [
+      "def test_short():",
+      "    assert make_username(\"Al\", \"Yu\", []) == \"ayu\""
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "The untested request is “If it is taken, add a number, starting with 2.” Of the three, only test_taken fails when it is broken; the other two pass either way.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "Read the request list with a finger on each line.",
+   "serial": 84
+  },
+  {
+   "id": "tf-u-0085",
+   "maxAttempts": 2,
+   "kind": "add",
+   "label": "Add",
+   "prompt": "One request is not tested yet. Which new test would check it?",
+   "context": {
+    "title": "An alarm for a freezer.",
+    "requests": [
+     "Warn when the last three readings are all above -15.",
+     "One warm reading alone is no reason to warn.",
+     "Say “no data” when there are no readings.",
+     "Look only at the latest readings, not old ones."
+    ],
+    "code": [],
+    "tests": [
+     {
+      "name": "test_warm",
+      "lines": [
+       "def test_warm():",
+       "    assert alarm([-10, -10, -10]) == \"too warm\""
+      ]
+     },
+     {
+      "name": "test_single",
+      "lines": [
+       "def test_single():",
+       "    assert alarm([-20, -20, -10]) == \"ok\""
+      ]
+     },
+     {
+      "name": "test_latest",
+      "lines": [
+       "def test_latest():",
+       "    assert alarm([-20, -20, -20, -9, -9, -9]) == \"too warm\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "test_cold",
+     "lines": [
+      "def test_cold():",
+      "    assert alarm([-20, -21, -22]) == \"ok\""
+     ]
+    },
+    {
+     "label": "test_no_data",
+     "lines": [
+      "def test_no_data():",
+      "    assert alarm([]) == \"no data\""
+     ]
+    },
+    {
+     "label": "test_very_warm",
+     "lines": [
+      "def test_very_warm():",
+      "    assert alarm([5, 6, 7]) == \"too warm\""
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "The untested request is “Say “no data” when there are no readings.” Of the three, only test_no_data fails when it is broken; the other two pass either way.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "The silent case is a request too.",
+   "serial": 85
+  },
+  {
+   "id": "tf-u-0086",
+   "maxAttempts": 2,
+   "kind": "extra",
+   "label": "Unasked",
+   "prompt": "One of these tests demands something nobody asked for. Which one?",
+   "context": {
+    "title": "A check for new passwords.",
+    "requests": [
+     "At least 8 characters.",
+     "At least one digit.",
+     "No spaces.",
+     "Anything that meets the rules is accepted."
+    ],
+    "code": [
+     "def password_ok(p):",
+     "    long = len(p) >= 8",
+     "    digit = any(c.isdigit() for c in p)",
+     "    solid = \" \" not in p",
+     "    return long and digit and solid"
+    ],
+    "tests": [
+     {
+      "name": "test_short",
+      "lines": [
+       "def test_short():",
+       "    assert not password_ok(\"ab1\")"
+      ]
+     },
+     {
+      "name": "test_no_digit",
+      "lines": [
+       "def test_no_digit():",
+       "    assert not password_ok(\"abcdefgh\")"
+      ]
+     },
+     {
+      "name": "test_good",
+      "lines": [
+       "def test_good():",
+       "    assert password_ok(\"abcdefg1\")"
+      ]
+     },
+     {
+      "name": "test_real_bool",
+      "lines": [
+       "def test_real_bool():",
+       "    assert password_ok(\"ab1\") is False"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_real_bool",
+     "label": "test_real_bool"
+    },
+    {
+     "test": "test_no_digit",
+     "label": "test_no_digit"
+    },
+    {
+     "test": "test_good",
+     "label": "test_good"
+    },
+    {
+     "test": "test_short",
+     "label": "test_short"
+    }
+   ],
+   "answer": 0,
+   "explanation": "We wrote another version that meets every request, and test_real_bool rejected it. The other tests accepted it.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 4,
+   "difficulty": 4,
+   "moral": "A request nobody tests is a request nobody will notice losing.",
+   "serial": 86
+  },
+  {
+   "id": "tf-u-0087",
+   "maxAttempts": 2,
+   "kind": "extra",
+   "label": "Unasked",
+   "prompt": "One of these tests demands something nobody asked for. Which one?",
+   "context": {
+    "title": "The total on a receipt.",
+    "requests": [
+     "Add up the prices.",
+     "Members get 10% off.",
+     "Orders of 50 or less pay 5 for delivery.",
+     "An empty order costs nothing."
+    ],
+    "code": [
+     "def receipt_total(prices, member):",
+     "    total = sum(prices)",
+     "    if member:",
+     "        total = total * 90 / 100",
+     "    if total > 50:",
+     "        return total",
+     "    return total + 5 if prices else 0"
+    ],
+    "tests": [
+     {
+      "name": "test_sum",
+      "lines": [
+       "def test_sum():",
+       "    assert receipt_total([40, 60], False) == 100"
+      ]
+     },
+     {
+      "name": "test_member",
+      "lines": [
+       "def test_member():",
+       "    assert receipt_total([100], True) == 90"
+      ]
+     },
+     {
+      "name": "test_delivery",
+      "lines": [
+       "def test_delivery():",
+       "    assert receipt_total([20], False) == 25"
+      ]
+     },
+     {
+      "name": "test_text_form",
+      "lines": [
+       "def test_text_form():",
+       "    assert str(receipt_total([100], True)) == \"90.0\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_sum",
+     "label": "test_sum"
+    },
+    {
+     "test": "test_delivery",
+     "label": "test_delivery"
+    },
+    {
+     "test": "test_member",
+     "label": "test_member"
+    },
+    {
+     "test": "test_text_form",
+     "label": "test_text_form"
+    }
+   ],
+   "answer": 3,
+   "explanation": "We wrote another version that meets every request, and test_text_form rejected it. The other tests accepted it.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 4,
+   "difficulty": 4,
+   "moral": "The exceptions are where the user is looking.",
+   "serial": 87
+  },
+  {
+   "id": "tf-u-0088",
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "The total on a receipt.",
+    "requests": [
+     "Add up the prices.",
+     "Members get 10% off.",
+     "Orders of 50 or less pay 5 for delivery.",
+     "An empty order costs nothing."
+    ],
+    "code": [
+     "def receipt_total(prices, member):",
+     "    total = sum(prices)",
+     "    if member:",
+     "        total = total * 90 / 100",
+     "    if total > 50:",
+     "        return total",
+     "    return total + 5 if prices else 0"
+    ],
+    "tests": [
+     {
+      "name": "test_sum",
+      "lines": [
+       "def test_sum():",
+       "    assert receipt_total([40, 60], False) == 100"
+      ]
+     },
+     {
+      "name": "test_member",
+      "lines": [
+       "def test_member():",
+       "    assert receipt_total([100], True) == 90"
+      ]
+     },
+     {
+      "name": "test_delivery",
+      "lines": [
+       "def test_delivery():",
+       "    assert receipt_total([20], False) == 25"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 7: return total"
+    },
+    {
+     "label": "Line 2: total = len(prices)"
+    },
+    {
+     "label": "Line 7: return total + 5"
+    },
+    {
+     "label": "Line 4: total = total"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “return total + 5”, “An empty order costs nothing.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 5,
+   "difficulty": 5,
+   "moral": "The exceptions are where the user is looking.",
+   "serial": 88
+  },
+  {
+   "id": "tf-u-0089",
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "Search in a list of book titles.",
+    "requests": [
+     "Return every title that contains the word.",
+     "Capital letters do not matter.",
+     "List the results in alphabetical order.",
+     "Leave out titles without the word."
+    ],
+    "code": [
+     "def find_titles(titles, word):",
+     "    hits = []",
+     "    for t in titles:",
+     "        if word.lower() in t.lower():",
+     "            hits.append(t)",
+     "    return sorted(hits)"
+    ],
+    "tests": [
+     {
+      "name": "test_all_hits",
+      "lines": [
+       "def test_all_hits():",
+       "    assert len(find_titles([\"red ox\", \"red fox\"], \"red\")) == 2"
+      ]
+     },
+     {
+      "name": "test_order",
+      "lines": [
+       "def test_order():",
+       "    assert find_titles([\"b a\", \"a a\"], \"a\") == [\"a a\", \"b a\"]"
+      ]
+     },
+     {
+      "name": "test_leaves_out",
+      "lines": [
+       "def test_leaves_out():",
+       "    assert find_titles([\"sun\", \"moon\"], \"sun\") == [\"sun\"]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 4: if True:"
+    },
+    {
+     "label": "Line 5: hits = [t]"
+    },
+    {
+     "label": "Line 4: if word in t:"
+    },
+    {
+     "label": "Line 6: return hits"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “if word in t:”, “Capital letters do not matter.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 5,
+   "difficulty": 5,
+   "moral": "Users ask in plain words; each one needs a test.",
+   "serial": 89
+  },
+  {
+   "id": "tf-u-0090",
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "A username made from a person’s name.",
+    "requests": [
+     "First initial, then the last name.",
+     "All lowercase.",
+     "No spaces.",
+     "If it is taken, add a number, starting with 2."
+    ],
+    "code": [
+     "def make_username(first, last, taken):",
+     "    name = first[0] + last",
+     "    name = name.lower()",
+     "    name = name.replace(\" \", \"\")",
+     "    n = 2",
+     "    base = name",
+     "    while name in taken:",
+     "        name = base + str(n)",
+     "        n += 1",
+     "    return name"
+    ],
+    "tests": [
+     {
+      "name": "test_initial",
+      "lines": [
+       "def test_initial():",
+       "    assert make_username(\"Ann\", \"Lee\", []) == \"alee\""
+      ]
+     },
+     {
+      "name": "test_lower",
+      "lines": [
+       "def test_lower():",
+       "    assert make_username(\"a\", \"Poe\", []) == \"apoe\""
+      ]
+     },
+     {
+      "name": "test_spaces",
+      "lines": [
+       "def test_spaces():",
+       "    assert make_username(\"A\", \"de la Cruz\", []) == \"adelacruz\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 7: while False:"
+    },
+    {
+     "label": "Line 3: name = name"
+    },
+    {
+     "label": "Line 2: name = first + last"
+    },
+    {
+     "label": "Line 4: name = name"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “while False:”, “If it is taken, add a number, starting with 2.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 5,
+   "difficulty": 5,
+   "moral": "Read the request list with a finger on each line.",
+   "serial": 90
+  },
+  {
+   "id": "tf-u-0091",
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "Splitting a bill, in cents, among friends.",
+    "requests": [
+     "One share for each person.",
+     "The shares add up to the whole bill.",
+     "An even bill is split evenly.",
+     "No share is ever negative."
+    ],
+    "code": [
+     "def split_bill(cents, people):",
+     "    share = cents // people",
+     "    left = cents - share * people",
+     "    shares = [share] * people",
+     "    for i in range(left):",
+     "        shares[i] += 1",
+     "    return shares"
+    ],
+    "tests": [
+     {
+      "name": "test_count",
+      "lines": [
+       "def test_count():",
+       "    assert len(split_bill(900, 3)) == 3"
+      ]
+     },
+     {
+      "name": "test_even",
+      "lines": [
+       "def test_even():",
+       "    assert split_bill(900, 3) == [300, 300, 300]"
+      ]
+     },
+     {
+      "name": "test_not_negative",
+      "lines": [
+       "def test_not_negative():",
+       "    assert min(split_bill(0, 4)) >= 0"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 4: shares = [share + 1] + [share] * (people - 2) + [share - 1]"
+    },
+    {
+     "label": "Line 7: return shares if cents else [-1] * people"
+    },
+    {
+     "label": "Line 4: shares = [share] * people + [0]"
+    },
+    {
+     "label": "Line 5: for i in range(0):"
+    }
+   ],
+   "answer": 3,
+   "explanation": "With “for i in range(0):”, “The shares add up to the whole bill.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 5,
+   "difficulty": 5,
+   "moral": "When money is shared, test that it adds up.",
+   "serial": 91
+  },
+  {
+   "id": "tf-u-0092",
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "Tidying phone numbers for a contact list.",
+    "requests": [
+     "Ignore spaces, dots and parentheses.",
+     "Drop a leading 1.",
+     "Give None when the number is not complete.",
+     "Write it as 320-555-0199."
+    ],
+    "code": [
+     "def tidy_phone(text):",
+     "    digits = \"\".join(c for c in text if c.isdigit())",
+     "    if len(digits) == 11 and digits[0] == \"1\":",
+     "        digits = digits[1:]",
+     "    if len(digits) != 10:",
+     "        return None",
+     "    return digits[:3] + \"-\" + digits[3:6] + \"-\" + digits[6:]"
+    ],
+    "tests": [
+     {
+      "name": "test_leading_one",
+      "lines": [
+       "def test_leading_one():",
+       "    assert tidy_phone(\"13205550199\") == \"320-555-0199\""
+      ]
+     },
+     {
+      "name": "test_incomplete",
+      "lines": [
+       "def test_incomplete():",
+       "    assert tidy_phone(\"5550199\") is None"
+      ]
+     },
+     {
+      "name": "test_form",
+      "lines": [
+       "def test_form():",
+       "    assert tidy_phone(\"3205550199\") == \"320-555-0199\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: digits = text"
+    },
+    {
+     "label": "Line 6: return digits"
+    },
+    {
+     "label": "Line 4: digits = digits"
+    },
+    {
+     "label": "Line 7: return digits[:3] + \".\" + digits[3:6] + \".\" + digits[6:]"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “digits = text”, “Ignore spaces, dots and parentheses.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 5,
+   "difficulty": 5,
+   "moral": "A suite can pass every day and never try the main thing.",
+   "serial": 92
+  },
+  {
+   "id": "tf-u-0093",
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "Whether a library member may borrow another book.",
+    "requests": [
+     "Adults may have up to 10 books.",
+     "Children may have up to 3 books.",
+     "No borrowing while a book is late.",
+     "No one goes over the limit."
+    ],
+    "code": [
+     "def can_borrow(books_out, days_late, is_child):",
+     "    most = 3 if is_child else 10",
+     "    if books_out >= most:",
+     "        return False",
+     "    if days_late > 0:",
+     "        return False",
+     "    return True"
+    ],
+    "tests": [
+     {
+      "name": "test_adult",
+      "lines": [
+       "def test_adult():",
+       "    assert can_borrow(5, 0, False)"
+      ]
+     },
+     {
+      "name": "test_child",
+      "lines": [
+       "def test_child():",
+       "    assert not can_borrow(3, 0, True)"
+      ]
+     },
+     {
+      "name": "test_limit",
+      "lines": [
+       "def test_limit():",
+       "    assert not can_borrow(10, 0, False)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: most = 3"
+    },
+    {
+     "label": "Line 2: most = 10"
+    },
+    {
+     "label": "Line 6: return True"
+    },
+    {
+     "label": "Line 4: return books_out < 20 and not is_child"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “return True”, “No borrowing while a book is late.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 5,
+   "difficulty": 5,
+   "moral": "Two rules tested and one forgotten is not two thirds safe.",
+   "serial": 93
+  },
+  {
+   "id": "tf-u-0094",
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "Shortening headlines for a small screen.",
+    "requests": [
+     "Leave short headlines as they are.",
+     "Show “…” where something was cut.",
+     "Remove spaces at the ends.",
+     "Never cut a word in half."
+    ],
+    "code": [
+     "def shorten(text, limit):",
+     "    text = text.strip()",
+     "    if len(text) <= limit:",
+     "        return text",
+     "    cut = text[:limit]",
+     "    if \" \" in cut:",
+     "        cut = cut[:cut.rindex(\" \")]",
+     "    return cut + \"…\""
+    ],
+    "tests": [
+     {
+      "name": "test_short",
+      "lines": [
+       "def test_short():",
+       "    assert shorten(\"Hi all\", 10) == \"Hi all\""
+      ]
+     },
+     {
+      "name": "test_dots",
+      "lines": [
+       "def test_dots():",
+       "    assert shorten(\"one two three\", 9).endswith(\"…\")"
+      ]
+     },
+     {
+      "name": "test_trim",
+      "lines": [
+       "def test_trim():",
+       "    assert shorten(\"  Hi  \", 10) == \"Hi\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 6: if False:"
+    },
+    {
+     "label": "Line 8: return cut"
+    },
+    {
+     "label": "Line 4: return text + \"…\""
+    },
+    {
+     "label": "Line 2: text = text"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “if False:”, “Never cut a word in half.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 5,
+   "difficulty": 5,
+   "moral": "Ask of each request: which test would fail without it?",
+   "serial": 94
+  },
+  {
+   "id": "tf-u-0095",
+   "maxAttempts": 2,
+   "kind": "build",
+   "label": "Wrong build",
+   "prompt": "Each choice changes one line, and each breaks a request. Which would these tests accept anyway?",
+   "context": {
+    "title": "The fee for parking, by the minute.",
+    "requests": [
+     "The first 15 minutes are free.",
+     "Each hour costs 2.",
+     "A started hour counts as a whole one.",
+     "Never more than 12."
+    ],
+    "code": [
+     "def parking_fee(minutes):",
+     "    if minutes <= 15:",
+     "        return 0",
+     "    hours = (minutes + 59) // 60",
+     "    fee = hours * 2",
+     "    return min(fee, 12)"
+    ],
+    "tests": [
+     {
+      "name": "test_rate",
+      "lines": [
+       "def test_rate():",
+       "    assert parking_fee(120) == 4"
+      ]
+     },
+     {
+      "name": "test_started",
+      "lines": [
+       "def test_started():",
+       "    assert parking_fee(61) == 4"
+      ]
+     },
+     {
+      "name": "test_cap",
+      "lines": [
+       "def test_cap():",
+       "    assert parking_fee(600) == 12"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 3: return 2"
+    },
+    {
+     "label": "Line 5: fee = hours * 3"
+    },
+    {
+     "label": "Line 6: return fee"
+    },
+    {
+     "label": "Line 4: hours = max(1, minutes // 60)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “return 2”, “The first 15 minutes are free.” no longer holds, yet every test passes. Each of the others fails a test.",
+   "pool": "acceptance",
+   "review": true,
+   "concept": "acceptance",
+   "level": 5,
+   "difficulty": 5,
+   "moral": "Free is a price. Test it.",
+   "serial": 95
   }
  ]
 };

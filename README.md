@@ -37,6 +37,7 @@ The checks caught two design errors while the bank was being built: a test I mea
 Later material comes in **pools**, one file each in `tools/pools/`. A pool is drawn only from its own scenarios and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Open `review.html` from Finder to read the flagged ones with their answers. Pools so far:
 
 1. **Numerical:** tolerances, rounding, and inputs where arithmetic surprises people. Marked for review.
+2. **Acceptance:** does the suite test what the user asked for, all of it, and nothing else? Each request has a version of the code that breaks it and nothing else, so “no test checks this” is something the build runs. Marked for review.
 
 ## Phases
 

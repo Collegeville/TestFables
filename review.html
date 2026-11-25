@@ -44,6 +44,7 @@
       for (const { q, where } of shown) {
         const a = document.createElement('article');
         a.append(text('h2', `${q.id} · ${q.label}`), text('p', `${where} · ${q.context.title}`, 'meta'));
+        if (q.context.requests) a.append(text('p', `Asked for: ${q.context.requests.map((t, i) => `${i + 1}. ${t}`).join(' ')}`));
         a.append(text('pre', [...(q.context.code ?? []), ...(q.context.setup?.length ? ['', ...q.context.setup] : []), ...(q.context.tests ?? []).flatMap((t) => ['', ...t.lines])].join('\n')));
         a.append(text('p', q.prompt));
         const ol = document.createElement('ol');
