@@ -92,6 +92,21 @@
         <p>Monday is the gentlest; the week climbs to a Sunday capstone with three questions about one suite. Every answer is tap only, and you get two tries.</p>
         <p>Nothing here is asserted: every test was run against the correct code and against planted bugs, and on its own, to check each answer.</p>
         <p>TestFables is part of the Fables family of games, which keep people sharp at the skills AI now does quickly, so they can still judge its work.</p>`,
+      about: `
+        <h2>Why these puzzles</h2>
+        <p>TestFables is a daily puzzle about trusting test results. Each day shows a small function and the tests written for it. The tests pass; the question is what that green checkmark is worth.</p>
+        <h2>Why now</h2>
+        <p>AI writes tests as easily as it writes code, and a suite that passes is not always a suite that checks. Tests can miss the awkward cases, assert nothing, depend on each other, or check something no one asked for. Knowing when to trust a green run is how people stay in charge of software that machines increasingly write.</p>
+        <p>A test earns trust only when a wrong version would fail it.</p>
+        <h2>What you'll learn</h2>
+        <ol>
+          <li><strong>What a test checks:</strong> and what a passing result actually proves.</li>
+          <li><strong>Edge cases:</strong> empty, zero, boundaries and awkward inputs, where bugs cluster.</li>
+          <li><strong>Tests that can't fail:</strong> assertions that compare a value with itself, or check nothing at all.</li>
+          <li><strong>Independence:</strong> tests that pass only because another test ran first.</li>
+          <li><strong>Numbers:</strong> tolerances, rounding, and inputs where arithmetic surprises people.</li>
+          <li><strong>Acceptance:</strong> whether the tests check what the user asked for, all of it and nothing else.</li>
+        </ol>`,
     },
 
     bank: window.TESTFABLES_BANK,
