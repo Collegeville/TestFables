@@ -378,8 +378,21 @@ function build() {
   numberedDaily.forEach((d, i) => { numberedDaily[i] = d.parts ? { ...d, parts: d.parts.map(quoted) } : quoted(d); });
   numberedUnlimited.forEach((q, i) => { numberedUnlimited[i] = quoted(q); });
   const bank = { game: 'TestFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY, daily: numberedDaily, unlimited: numberedUnlimited };
-  Fables.assertBank(bank);
-  return bank;
+  // Puzzle versions: compared with the bank being replaced, a puzzle whose content changed goes up one.
+  const versioned = Fables.versionPuzzles(bank, committedBank());
+  Fables.assertBank(versioned);
+  return versioned;
+}
+
+// The bank in puzzles/bank.js now, or null before the first build.
+function committedBank() {
+  try {
+    const sandbox = {};
+    new Function('window', require('node:fs').readFileSync(join(ROOT, 'puzzles', 'bank.js'), 'utf8'))(sandbox);
+    return sandbox.TESTFABLES_BANK ?? null;
+  } catch {
+    return null;
+  }
 }
 
 module.exports = { build, runAll };

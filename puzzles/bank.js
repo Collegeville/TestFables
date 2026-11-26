@@ -62,7 +62,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but tidy_address(\"LI@X.org\") gives 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
-   "moral": "Test the input people actually type, capitals and all."
+   "moral": "Test the input people actually type, capitals and all.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0002",
@@ -130,7 +131,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 1,
    "explanation": "test_it_runs passed against every bug we planted (“if values is None:”, “return sum(values) // len(values)”, “return sum(values) / (len(values) + 1)”), so it proves nothing about the answer. In the same runs, test_two_values catches “return sum(values) / (len(values) + 1)”; test_halves catches “return sum(values) // len(values)” and “return sum(values) / (len(values) + 1)”.",
-   "moral": "Ask what the empty case does before anyone else has to."
+   "moral": "Ask what the empty case does before anyone else has to.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0003",
@@ -193,7 +195,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "With “return age > 16”, every test still passes. Run against the others: “return age >= 19” fails test_just_over; “return age > 0” fails test_child.",
-   "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested."
+   "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0004",
@@ -254,7 +257,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "Run against 3 likely bugs (“return hi”, “if x > lo:”, “return lo”): test_inside catches 1, test_below catches 1, test_both_ends catches 2. test_both_ends catches the most.",
-   "moral": "Each branch in the code deserves a test that walks through it."
+   "moral": "Each branch in the code deserves a test that walks through it.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0005",
@@ -374,7 +378,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2026-11-27",
    "level": 5,
-   "serial": 5
+   "serial": 5,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0006",
@@ -444,7 +449,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "The tests share votes. test_again only passes because an earlier test already changed it; run on its own, with votes starting fresh, it fails (checked by running each test alone).",
-   "moral": "Each test should set up what it needs, so it passes alone and in any order."
+   "moral": "Each test should set up what it needs, so it passes alone and in any order.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0007",
@@ -630,7 +636,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2026-11-29",
    "level": "capstone",
-   "serial": 7
+   "serial": 7,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0008",
@@ -689,7 +696,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 0,
    "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"ANN@X.org\") gives 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
-   "moral": "Test the input people actually type, capitals and all."
+   "moral": "Test the input people actually type, capitals and all.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0009",
@@ -755,7 +763,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 0,
    "explanation": "test_gives_result passed against every bug we planted (“return price * percent / 100”, “return float(price - percent)”, “return price * (100 + percent) / 100”), so it proves nothing about the answer. In the same runs, test_quarter_off catches “return price * percent / 100” and “return float(price - percent)” and “return price * (100 + percent) / 100”; test_half_off catches “return float(price - percent)” and “return price * (100 + percent) / 100”.",
-   "moral": "A test that cannot fail cannot tell you anything."
+   "moral": "A test that cannot fail cannot tell you anything.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0010",
@@ -813,7 +822,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "With “if b is None:”, every test still passes. Run against the others: “return b / a” fails test_six_by_three and test_fraction; “return a // b” fails test_fraction.",
-   "moral": "If the code promises to handle zero, a test should hand it zero."
+   "moral": "If the code promises to handle zero, a test should hand it zero.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0011",
@@ -874,7 +884,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 1,
    "explanation": "Run against 3 likely bugs (“return hi”, “if x > lo:”, “return lo”): test_inside catches 1, test_below catches 1, test_both_ends catches 2. test_both_ends catches the most.",
-   "moral": "Each branch in the code deserves a test that walks through it."
+   "moral": "Each branch in the code deserves a test that walks through it.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0012",
@@ -1002,7 +1013,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-04",
    "level": 5,
-   "serial": 12
+   "serial": 12,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0013",
@@ -1072,7 +1084,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "The tests share scores. test_second only passes because an earlier test already changed it; run on its own, with scores starting fresh, it fails (checked by running each test alone).",
-   "moral": "A test that needs another test to run first is two tests pretending to be one."
+   "moral": "A test that needs another test to run first is two tests pretending to be one.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0014",
@@ -1258,7 +1271,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-06",
    "level": "capstone",
-   "serial": 14
+   "serial": 14,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0015",
@@ -1324,7 +1338,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 0,
    "explanation": "With the bug “return age > 16” on line 2, every test still passes, but can_drive(16) gives False instead of True. The other calls are already tested or give the same answer either way.",
-   "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested."
+   "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0016",
@@ -1390,7 +1405,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 0,
    "explanation": "test_is_number passed against every bug we planted (“return price * percent / 100”, “return float(price - percent)”, “return price * (100 + percent) / 100”), so it proves nothing about the answer. In the same runs, test_quarter_off catches “return price * percent / 100” and “return float(price - percent)” and “return price * (100 + percent) / 100”; test_half_off catches “return float(price - percent)” and “return price * (100 + percent) / 100”.",
-   "moral": "A test that cannot fail cannot tell you anything."
+   "moral": "A test that cannot fail cannot tell you anything.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0017",
@@ -1446,7 +1462,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "With “return email.strip()”, every test still passes. Run against the others: “return email.lower()” fails test_spaces; “return email.lstrip().lower()” fails test_spaces.",
-   "moral": "Test the input people actually type, capitals and all."
+   "moral": "Test the input people actually type, capitals and all.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0018",
@@ -1507,7 +1524,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 0,
    "explanation": "Run against 3 likely bugs (“return hi”, “if x > lo:”, “return lo”): test_inside catches 1, test_below catches 1, test_both_ends catches 2. test_both_ends catches the most.",
-   "moral": "Each branch in the code deserves a test that walks through it."
+   "moral": "Each branch in the code deserves a test that walks through it.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0019",
@@ -1617,7 +1635,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-11",
    "level": 5,
-   "serial": 19
+   "serial": 19,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0020",
@@ -1687,7 +1706,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "The tests share settings. test_kept only passes because an earlier test already changed it; run on its own, with settings starting fresh, it fails (checked by running each test alone).",
-   "moral": "If a test only passes after another one, the suite is hiding a dependency."
+   "moral": "If a test only passes after another one, the suite is hiding a dependency.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0021",
@@ -1867,7 +1887,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-13",
    "level": "capstone",
-   "serial": 21
+   "serial": 21,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0022",
@@ -1933,7 +1954,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 1,
    "explanation": "With the bug “return age > 18” on line 2, every test still passes, but is_adult(18) gives False instead of True. The other calls are already tested or give the same answer either way.",
-   "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested."
+   "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0023",
@@ -2001,7 +2023,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "test_it_runs passed against every bug we planted (“if values is None:”, “return sum(values) // len(values)”, “return sum(values) / (len(values) + 1)”), so it proves nothing about the answer. In the same runs, test_two_values catches “return sum(values) / (len(values) + 1)”; test_halves catches “return sum(values) // len(values)” and “return sum(values) / (len(values) + 1)”.",
-   "moral": "Ask what the empty case does before anyone else has to."
+   "moral": "Ask what the empty case does before anyone else has to.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0024",
@@ -2059,7 +2082,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 1,
    "explanation": "With “if b is None:”, every test still passes. Run against the others: “return b / a” fails test_six_by_three and test_fraction; “return a // b” fails test_fraction.",
-   "moral": "If the code promises to handle zero, a test should hand it zero."
+   "moral": "If the code promises to handle zero, a test should hand it zero.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0025",
@@ -2115,7 +2139,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 2,
    "explanation": "Run against 3 likely bugs (“return len(text.split(\" \"))”, “return text.count(\" \") + 1”, “return len(text.split(\",\"))”): test_three catches 1, test_double_space catches 3, test_one_word catches 0. test_double_space catches the most.",
-   "moral": "A good test is one a wrong version would fail."
+   "moral": "A good test is one a wrong version would fail.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0026",
@@ -2221,7 +2246,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-18",
    "level": 5,
-   "serial": 26
+   "serial": 26,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0027",
@@ -2291,7 +2317,8 @@ window.TESTFABLES_BANK = {
    ],
    "answer": 0,
    "explanation": "The tests share settings. test_kept only passes because an earlier test already changed it; run on its own, with settings starting fresh, it fails (checked by running each test alone).",
-   "moral": "If a test only passes after another one, the suite is hiding a dependency."
+   "moral": "If a test only passes after another one, the suite is hiding a dependency.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0028",
@@ -2477,7 +2504,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-20",
    "level": "capstone",
-   "serial": 28
+   "serial": 28,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0029",
@@ -2545,7 +2573,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With the bug “return int(amount * 100)” on line 2, every test still passes, but to_cents(19.99) gives 1998 instead of 1999. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
-   "moral": "19.99 is not stored as exactly 19.99, and cutting finds out."
+   "moral": "19.99 is not stored as exactly 19.99, and cutting finds out.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0030",
@@ -2614,7 +2643,8 @@ window.TESTFABLES_BANK = {
    "explanation": "test_same_length passed against every bug we planted (“s = len(xs)”, “s = max(xs)”, “return [x / s for x in xs[::-1]]”), so it proves nothing about the answer. In the same runs, test_even catches “s = max(xs)”; test_all_in_one catches “return [x / s for x in xs[::-1]]”.",
    "pool": "numerical",
    "review": true,
-   "moral": "When two formulas agree on your inputs, choose other inputs."
+   "moral": "When two formulas agree on your inputs, choose other inputs.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0031",
@@ -2679,7 +2709,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With “return (a * a + b * abs(b)) ** 0.5”, every test still passes. Run against the others: “return a + b” fails test_three_four; “return (a * a + b * b + 1) ** 0.5” fails test_three_four and test_flat.",
    "pool": "numerical",
    "review": true,
-   "moral": "A tolerance wider than the mistake will never see it."
+   "moral": "A tolerance wider than the mistake will never see it.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0032",
@@ -2737,7 +2768,8 @@ window.TESTFABLES_BANK = {
    "explanation": "Run against 3 likely bugs (“return sum(xs) / len(xs)”, “return sum(x * x for x in xs) / len(xs)”, “return sum(x * x for x in xs) ** 0.5”): test_ones catches 1, test_one_seven catches 3, test_positive catches 1. test_one_seven catches the most.",
    "pool": "numerical",
    "review": true,
-   "moral": "Ones and zeros are easy to compute and easy to fool."
+   "moral": "Ones and zeros are easy to compute and easy to fool.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0033",
@@ -2865,7 +2897,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2026-12-25",
    "level": 5,
-   "serial": 33
+   "serial": 33,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0034",
@@ -2938,7 +2971,8 @@ window.TESTFABLES_BANK = {
    "explanation": "The tests share sums. test_average only passes because an earlier test already changed it; run on its own, with sums starting fresh, it fails (checked by running each test alone).",
    "pool": "numerical",
    "review": true,
-   "moral": "A running total remembers more than the test admits."
+   "moral": "A running total remembers more than the test admits.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0035",
@@ -3118,7 +3152,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-27",
    "level": "capstone",
-   "serial": 35
+   "serial": 35,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0036",
@@ -3187,7 +3222,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With the bug “return sum(abs(x - m) for x in xs) / len(xs)” on line 3, every test still passes, but variance([0, 4]) gives 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
-   "moral": "One squared is one: a poor choice for testing a square."
+   "moral": "One squared is one: a poor choice for testing a square.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0037",
@@ -3255,7 +3291,8 @@ window.TESTFABLES_BANK = {
    "explanation": "test_about_six passed against every bug we planted (“return sum(int(x) for x in xs)”, “return sum(xs[1:])”, “return max(xs)”), so it proves nothing about the answer. In the same runs, test_six catches “return sum(xs[1:])” and “return max(xs)”; test_single catches “return sum(xs[1:])”.",
    "pool": "numerical",
    "review": true,
-   "moral": "If the promise is fractions, test a fraction."
+   "moral": "If the promise is fractions, test a fraction.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0038",
@@ -3323,7 +3360,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With “for step in range(3):”, every test still passes. Run against the others: “guess = guess + x / guess” fails test_four and test_nine and test_hundredth; “for step in range(0):” fails test_four and test_nine.",
    "pool": "numerical",
    "review": true,
-   "moral": "Choose the tolerance from the accuracy you need, not from what makes the test pass."
+   "moral": "Choose the tolerance from the accuracy you need, not from what makes the test pass.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0039",
@@ -3381,7 +3419,8 @@ window.TESTFABLES_BANK = {
    "explanation": "Run against 3 likely bugs (“return distance // time”, “return time / distance”, “return distance * time”): test_whole catches 2, test_loose catches 1, test_fraction catches 3. test_fraction catches the most.",
    "pool": "numerical",
    "review": true,
-   "moral": "The same input with a tighter tolerance is a different test."
+   "moral": "The same input with a tighter tolerance is a different test.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0040",
@@ -3505,7 +3544,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2027-01-01",
    "level": 5,
-   "serial": 40
+   "serial": 40,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0041",
@@ -3577,7 +3617,8 @@ window.TESTFABLES_BANK = {
    "explanation": "The tests share peak. test_keeps_highest only passes because an earlier test already changed it; run on its own, with peak starting fresh, it fails (checked by running each test alone).",
    "pool": "numerical",
    "review": true,
-   "moral": "If the expected value comes from another test, so does the result."
+   "moral": "If the expected value comes from another test, so does the result.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0042",
@@ -3757,7 +3798,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-03",
    "level": "capstone",
-   "serial": 42
+   "serial": 42,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0043",
@@ -3825,7 +3867,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With the bug “return sum(int(x) for x in xs)” on line 2, every test still passes, but total([0.5, 0.25]) gives 0 instead of 0.75. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
-   "moral": "If the promise is fractions, test a fraction."
+   "moral": "If the promise is fractions, test a fraction.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0044",
@@ -3894,7 +3937,8 @@ window.TESTFABLES_BANK = {
    "explanation": "test_not_negative passed against every bug we planted (“return sum(abs(x - m) for x in xs) / len(xs)”, “return sum((x - m) ** 2 for x in xs) / (len(xs) - 1)”, “return sum((x - m) ** 2 for x in xs) / len(xs) + 1”), so it proves nothing about the answer. In the same runs, test_pair catches “return sum((x - m) ** 2 for x in xs) / (len(xs) - 1)” and “return sum((x - m) ** 2 for x in xs) / len(xs) + 1”; test_equal catches “return sum((x - m) ** 2 for x in xs) / len(xs) + 1”.",
    "pool": "numerical",
    "review": true,
-   "moral": "One squared is one: a poor choice for testing a square."
+   "moral": "One squared is one: a poor choice for testing a square.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0045",
@@ -3959,7 +4003,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With “return 3 * r * r”, every test still passes. Run against the others: “return 2 * 3.14159265 * r” fails test_unit and test_half; “return 3.14159265 * r” fails test_half.",
    "pool": "numerical",
    "review": true,
-   "moral": "Four decimals promised, one decimal tested."
+   "moral": "Four decimals promised, one decimal tested.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0046",
@@ -4017,7 +4062,8 @@ window.TESTFABLES_BANK = {
    "explanation": "Run against 3 likely bugs (“return sum(x + y for x, y in zip(a, b))”, “return a[0] * b[0]”, “return sum(abs(x * y) for x, y in zip(a, b))”): test_unit catches 1, test_twos catches 1, test_mixed catches 3. test_mixed catches the most.",
    "pool": "numerical",
    "review": true,
-   "moral": "Two plus two and two times two are both four. Pick inputs that can tell."
+   "moral": "Two plus two and two times two are both four. Pick inputs that can tell.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0047",
@@ -4155,7 +4201,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2027-01-08",
    "level": 5,
-   "serial": 47
+   "serial": 47,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0048",
@@ -4227,7 +4274,8 @@ window.TESTFABLES_BANK = {
    "explanation": "The tests share seed. test_following only passes because an earlier test already changed it; run on its own, with seed starting fresh, it fails (checked by running each test alone).",
    "pool": "numerical",
    "review": true,
-   "moral": "Set the seed inside the test, or the order of the tests sets it for you."
+   "moral": "Set the seed inside the test, or the order of the tests sets it for you.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0049",
@@ -4413,7 +4461,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-10",
    "level": "capstone",
-   "serial": 49
+   "serial": 49,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0050",
@@ -4482,7 +4531,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With the bug “s = len(xs)” on line 2, every test still passes, but shares([3, 1]) gives [1.5, 0.5] instead of [0.75, 0.25]. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
-   "moral": "When two formulas agree on your inputs, choose other inputs."
+   "moral": "When two formulas agree on your inputs, choose other inputs.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0051",
@@ -4550,7 +4600,8 @@ window.TESTFABLES_BANK = {
    "explanation": "test_about_five passed against every bug we planted (“return a + b”, “return (a * a + b * b + 1) ** 0.5”, “return (a * a + b * abs(b)) ** 0.5”), so it proves nothing about the answer. In the same runs, test_three_four catches “return a + b” and “return (a * a + b * b + 1) ** 0.5”; test_flat catches “return (a * a + b * b + 1) ** 0.5”.",
    "pool": "numerical",
    "review": true,
-   "moral": "A tolerance wider than the mistake will never see it."
+   "moral": "A tolerance wider than the mistake will never see it.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0052",
@@ -4615,7 +4666,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With “return int(amount * 100)”, every test still passes. Run against the others: “return int(round(amount * 10))” fails test_half and test_ten; “return int(round(amount * 100)) + 1” fails test_half and test_ten.",
    "pool": "numerical",
    "review": true,
-   "moral": "19.99 is not stored as exactly 19.99, and cutting finds out."
+   "moral": "19.99 is not stored as exactly 19.99, and cutting finds out.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0053",
@@ -4673,7 +4725,8 @@ window.TESTFABLES_BANK = {
    "explanation": "Run against 3 likely bugs (“return start * (1 + rate * years)”, “return start * rate ** years”, “return start * (1 + rate)”): test_one_year catches 1, test_no_years catches 1, test_two_years catches 3. test_two_years catches the most.",
    "pool": "numerical",
    "review": true,
-   "moral": "Compounding only shows itself the second time around."
+   "moral": "Compounding only shows itself the second time around.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0054",
@@ -4797,7 +4850,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2027-01-15",
    "level": 5,
-   "serial": 54
+   "serial": 54,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0055",
@@ -4869,7 +4923,8 @@ window.TESTFABLES_BANK = {
    "explanation": "The tests share places. test_four_places only passes because an earlier test already changed it; run on its own, with places starting fresh, it fails (checked by running each test alone).",
    "pool": "numerical",
    "review": true,
-   "moral": "A setting changed in one test is a setting changed in the next."
+   "moral": "A setting changed in one test is a setting changed in the next.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0056",
@@ -5049,7 +5104,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-17",
    "level": "capstone",
-   "serial": 56
+   "serial": 56,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0057",
@@ -5120,7 +5176,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We broke one request at a time. test_warm failed only when “Warn when the last three readings are all above -15.” was broken, with “return \"ok\"” on line 6.",
    "pool": "acceptance",
    "review": true,
-   "moral": "The silent case is a request too."
+   "moral": "The silent case is a request too.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0058",
@@ -5191,7 +5248,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We broke “An empty order costs nothing.” (“return total + 5” on line 7), and every test still passed. Breaking any of the others makes a test fail.",
    "pool": "acceptance",
    "review": true,
-   "moral": "The exceptions are where the user is looking."
+   "moral": "The exceptions are where the user is looking.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0059",
@@ -5271,7 +5329,8 @@ window.TESTFABLES_BANK = {
    "explanation": "The untested request is “Ignore spaces, dots and parentheses.” Of the three, only test_marks fails when it is broken; the other two pass either way.",
    "pool": "acceptance",
    "review": true,
-   "moral": "A suite can pass every day and never try the main thing."
+   "moral": "A suite can pass every day and never try the main thing.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0060",
@@ -5361,7 +5420,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We wrote another version that meets every request, and test_exact_true rejected it. The other tests accepted it.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Two rules tested and one forgotten is not two thirds safe."
+   "moral": "Two rules tested and one forgotten is not two thirds safe.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0061",
@@ -5489,7 +5549,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2027-01-22",
    "level": 5,
-   "serial": 61
+   "serial": 61,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0062",
@@ -5566,7 +5627,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With “solid = True”, “No spaces.” no longer holds, yet every test passes. Each of the others fails a test.",
    "pool": "acceptance",
    "review": true,
-   "moral": "A request nobody tests is a request nobody will notice losing."
+   "moral": "A request nobody tests is a request nobody will notice losing.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0063",
@@ -5767,7 +5829,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-24",
    "level": "capstone",
-   "serial": 63
+   "serial": 63,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0064",
@@ -5838,7 +5901,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We broke one request at a time. test_no_digit failed only when “At least one digit.” was broken, with “digit = True” on line 3.",
    "pool": "acceptance",
    "review": true,
-   "moral": "A request nobody tests is a request nobody will notice losing."
+   "moral": "A request nobody tests is a request nobody will notice losing.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0065",
@@ -5909,7 +5973,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We broke “Ignore spaces, dots and parentheses.” (“digits = text” on line 2), and every test still passed. Breaking any of the others makes a test fail.",
    "pool": "acceptance",
    "review": true,
-   "moral": "A suite can pass every day and never try the main thing."
+   "moral": "A suite can pass every day and never try the main thing.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0066",
@@ -5989,7 +6054,8 @@ window.TESTFABLES_BANK = {
    "explanation": "The untested request is “Capital letters do not matter.” Of the three, only test_capitals fails when it is broken; the other two pass either way.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Users ask in plain words; each one needs a test."
+   "moral": "Users ask in plain words; each one needs a test.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0067",
@@ -6079,7 +6145,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We wrote another version that meets every request, and test_first_pays_more rejected it. The other tests accepted it.",
    "pool": "acceptance",
    "review": true,
-   "moral": "When money is shared, test that it adds up."
+   "moral": "When money is shared, test that it adds up.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0068",
@@ -6221,7 +6288,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2027-01-29",
    "level": 5,
-   "serial": 68
+   "serial": 68,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0069",
@@ -6299,7 +6367,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With “days = [1]”, “Remind a week before and a day before.” no longer holds, yet every test passes. Each of the others fails a test.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Testing everything but the main request still misses the main request."
+   "moral": "Testing everything but the main request still misses the main request.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0070",
@@ -6500,7 +6569,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-31",
    "level": "capstone",
-   "serial": 70
+   "serial": 70,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0071",
@@ -6571,7 +6641,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We broke one request at a time. test_leaves_out failed only when “Leave out titles without the word.” was broken, with “if True:” on line 4.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Users ask in plain words; each one needs a test."
+   "moral": "Users ask in plain words; each one needs a test.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0072",
@@ -6642,7 +6713,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We broke “If it is taken, add a number, starting with 2.” (“while False:” on line 7), and every test still passed. Breaking any of the others makes a test fail.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Read the request list with a finger on each line."
+   "moral": "Read the request list with a finger on each line.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0073",
@@ -6722,7 +6794,8 @@ window.TESTFABLES_BANK = {
    "explanation": "The untested request is “No borrowing while a book is late.” Of the three, only test_late fails when it is broken; the other two pass either way.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Two rules tested and one forgotten is not two thirds safe."
+   "moral": "Two rules tested and one forgotten is not two thirds safe.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0074",
@@ -6811,7 +6884,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We wrote another version that meets every request, and test_no_floats rejected it. The other tests accepted it.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Testing everything but the main request still misses the main request."
+   "moral": "Testing everything but the main request still misses the main request.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0075",
@@ -6939,7 +7013,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2027-02-05",
    "level": 5,
-   "serial": 75
+   "serial": 75,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0076",
@@ -7018,7 +7093,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With “return \"ok\"”, “Say “no data” when there are no readings.” no longer holds, yet every test passes. Each of the others fails a test.",
    "pool": "acceptance",
    "review": true,
-   "moral": "The silent case is a request too."
+   "moral": "The silent case is a request too.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0077",
@@ -7219,7 +7295,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2027-02-07",
    "level": "capstone",
-   "serial": 77
+   "serial": 77,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0078",
@@ -7290,7 +7367,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We broke one request at a time. test_form failed only when “Write it as 320-555-0199.” was broken, with “return digits[:3] + \".\" + digits[3:6] + \".\" + digits[6:]” on line 7.",
    "pool": "acceptance",
    "review": true,
-   "moral": "A suite can pass every day and never try the main thing."
+   "moral": "A suite can pass every day and never try the main thing.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0079",
@@ -7361,7 +7439,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We broke “Capital letters do not matter.” (“if word in t:” on line 4), and every test still passed. Breaking any of the others makes a test fail.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Users ask in plain words; each one needs a test."
+   "moral": "Users ask in plain words; each one needs a test.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0080",
@@ -7441,7 +7520,8 @@ window.TESTFABLES_BANK = {
    "explanation": "The untested request is “Never cut a word in half.” Of the three, only test_whole_words fails when it is broken; the other two pass either way.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Ask of each request: which test would fail without it?"
+   "moral": "Ask of each request: which test would fail without it?",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0081",
@@ -7530,7 +7610,8 @@ window.TESTFABLES_BANK = {
    "explanation": "We wrote another version that meets every request, and test_dollars_whole rejected it. The other tests accepted it.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Free is a price. Test it."
+   "moral": "Free is a price. Test it.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0082",
@@ -7672,7 +7753,8 @@ window.TESTFABLES_BANK = {
    "capstone": false,
    "date": "2027-02-12",
    "level": 5,
-   "serial": 82
+   "serial": 82,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0083",
@@ -7749,7 +7831,8 @@ window.TESTFABLES_BANK = {
    "explanation": "With “names.reverse()”, “Players with the same score are in alphabetical order.” no longer holds, yet every test passes. Each of the others fails a test.",
    "pool": "acceptance",
    "review": true,
-   "moral": "Ties are a request, whether or not anyone tests them."
+   "moral": "Ties are a request, whether or not anyone tests them.",
+   "puzzleVersion": 1
   },
   {
    "id": "tf-d-0084",
@@ -7950,7 +8033,8 @@ window.TESTFABLES_BANK = {
    "capstone": true,
    "date": "2027-02-14",
    "level": "capstone",
-   "serial": 84
+   "serial": 84,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -8000,7 +8084,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A good test is one a wrong version would fail.",
-   "serial": 1
+   "serial": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0002",
@@ -8048,7 +8133,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A good test is one a wrong version would fail.",
-   "serial": 2
+   "serial": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0003",
@@ -8096,7 +8182,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A good test is one a wrong version would fail.",
-   "serial": 3
+   "serial": 3,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0004",
@@ -8162,7 +8249,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Trust grows with tests that check real answers, including the awkward ones.",
-   "serial": 4
+   "serial": 4,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0005",
@@ -8221,7 +8309,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Running without a crash is the lowest bar a test can set.",
-   "serial": 5
+   "serial": 5,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0006",
@@ -8282,7 +8371,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Tests at the boundaries catch more bugs than tests in the comfortable middle.",
-   "serial": 6
+   "serial": 6,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0007",
@@ -8335,7 +8425,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Each branch in the code deserves a test that walks through it.",
-   "serial": 7
+   "serial": 7,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0008",
@@ -8396,7 +8487,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Tests at the boundaries catch more bugs than tests in the comfortable middle.",
-   "serial": 8
+   "serial": 8,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0009",
@@ -8456,7 +8548,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
-   "serial": 9
+   "serial": 9,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0010",
@@ -8514,7 +8607,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
-   "serial": 10
+   "serial": 10,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0011",
@@ -8567,7 +8661,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
-   "serial": 11
+   "serial": 11,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0012",
@@ -8627,7 +8722,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
-   "serial": 12
+   "serial": 12,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0013",
@@ -8680,7 +8776,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
-   "serial": 13
+   "serial": 13,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0014",
@@ -8740,7 +8837,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
-   "serial": 14
+   "serial": 14,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0015",
@@ -8793,7 +8891,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
-   "serial": 15
+   "serial": 15,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0016",
@@ -8850,7 +8949,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
-   "serial": 16
+   "serial": 16,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0017",
@@ -8905,7 +9005,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
-   "serial": 17
+   "serial": 17,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0018",
@@ -8955,7 +9056,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
-   "serial": 18
+   "serial": 18,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0019",
@@ -9012,7 +9114,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
-   "serial": 19
+   "serial": 19,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0020",
@@ -9067,7 +9170,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
-   "serial": 20
+   "serial": 20,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0021",
@@ -9124,7 +9228,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
-   "serial": 21
+   "serial": 21,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0022",
@@ -9185,7 +9290,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
-   "serial": 22
+   "serial": 22,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0023",
@@ -9244,7 +9350,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
-   "serial": 23
+   "serial": 23,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0024",
@@ -9298,7 +9405,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
-   "serial": 24
+   "serial": 24,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0025",
@@ -9360,7 +9468,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 25
+   "serial": 25,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0026",
@@ -9422,7 +9531,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 26
+   "serial": 26,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0027",
@@ -9484,7 +9594,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 27
+   "serial": 27,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0028",
@@ -9543,7 +9654,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 28
+   "serial": 28,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0029",
@@ -9602,7 +9714,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 29
+   "serial": 29,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0030",
@@ -9661,7 +9774,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 30
+   "serial": 30,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0031",
@@ -9724,7 +9838,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 31
+   "serial": 31,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0032",
@@ -9775,7 +9890,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 32
+   "serial": 32,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0033",
@@ -9826,7 +9942,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 33
+   "serial": 33,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0034",
@@ -9877,7 +9994,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 34
+   "serial": 34,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0035",
@@ -9928,7 +10046,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 35
+   "serial": 35,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0036",
@@ -9979,7 +10098,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 36
+   "serial": 36,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0037",
@@ -10030,7 +10150,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 37
+   "serial": 37,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0038",
@@ -10078,7 +10199,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 38
+   "serial": 38,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0039",
@@ -10126,7 +10248,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 39
+   "serial": 39,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0040",
@@ -10174,7 +10297,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 40
+   "serial": 40,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0041",
@@ -10226,7 +10350,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
-   "serial": 41
+   "serial": 41,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0042",
@@ -10286,7 +10411,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
-   "serial": 42
+   "serial": 42,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0043",
@@ -10348,7 +10474,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 43
+   "serial": 43,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0044",
@@ -10406,7 +10533,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that cannot fail cannot tell you anything.",
-   "serial": 44
+   "serial": 44,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0045",
@@ -10468,7 +10596,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 45
+   "serial": 45,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0046",
@@ -10526,7 +10655,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that cannot fail cannot tell you anything.",
-   "serial": 46
+   "serial": 46,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0047",
@@ -10588,7 +10718,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
-   "serial": 47
+   "serial": 47,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0048",
@@ -10646,7 +10777,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that cannot fail cannot tell you anything.",
-   "serial": 48
+   "serial": 48,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0049",
@@ -10704,7 +10836,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that cannot fail cannot tell you anything.",
-   "serial": 49
+   "serial": 49,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0050",
@@ -10762,7 +10895,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that cannot fail cannot tell you anything.",
-   "serial": 50
+   "serial": 50,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0051",
@@ -10820,7 +10954,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that cannot fail cannot tell you anything.",
-   "serial": 51
+   "serial": 51,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0052",
@@ -10882,7 +11017,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that needs another test to run first is two tests pretending to be one.",
-   "serial": 52
+   "serial": 52,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0053",
@@ -10944,7 +11080,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that needs another test to run first is two tests pretending to be one.",
-   "serial": 53
+   "serial": 53,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0054",
@@ -11006,7 +11143,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that needs another test to run first is two tests pretending to be one.",
-   "serial": 54
+   "serial": 54,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0055",
@@ -11069,7 +11207,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A test that needs another test to run first is two tests pretending to be one.",
-   "serial": 55
+   "serial": 55,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0056",
@@ -11131,7 +11270,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Each test should set up what it needs, so it passes alone and in any order.",
-   "serial": 56
+   "serial": 56,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0057",
@@ -11193,7 +11333,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "If a test only passes after another one, the suite is hiding a dependency.",
-   "serial": 57
+   "serial": 57,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0058",
@@ -11255,7 +11396,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Each test should set up what it needs, so it passes alone and in any order.",
-   "serial": 58
+   "serial": 58,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0059",
@@ -11318,7 +11460,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Each test should set up what it needs, so it passes alone and in any order.",
-   "serial": 59
+   "serial": 59,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0060",
@@ -11381,7 +11524,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "If a test only passes after another one, the suite is hiding a dependency.",
-   "serial": 60
+   "serial": 60,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0061",
@@ -11438,7 +11582,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "If the promise is fractions, test a fraction.",
-   "serial": 61
+   "serial": 61,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0062",
@@ -11499,7 +11644,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "If the promise is fractions, test a fraction.",
-   "serial": 62
+   "serial": 62,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0063",
@@ -11560,7 +11706,8 @@ window.TESTFABLES_BANK = {
    "level": 1,
    "difficulty": 1,
    "moral": "Four decimals promised, one decimal tested.",
-   "serial": 63
+   "serial": 63,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0064",
@@ -11620,7 +11767,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A tolerance wider than the mistake will never see it.",
-   "serial": 64
+   "serial": 64,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0065",
@@ -11681,7 +11829,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A tolerance wider than the mistake will never see it.",
-   "serial": 65
+   "serial": 65,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0066",
@@ -11742,7 +11891,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers turn a formula that looks right into one that is not.",
-   "serial": 66
+   "serial": 66,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0067",
@@ -11802,7 +11952,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "19.99 is not stored as exactly 19.99, and cutting finds out.",
-   "serial": 67
+   "serial": 67,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0068",
@@ -11863,7 +12014,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "19.99 is not stored as exactly 19.99, and cutting finds out.",
-   "serial": 68
+   "serial": 68,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0069",
@@ -11929,7 +12081,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A running total remembers more than the test admits.",
-   "serial": 69
+   "serial": 69,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0070",
@@ -11994,7 +12147,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "If the expected value comes from another test, so does the result.",
-   "serial": 70
+   "serial": 70,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0071",
@@ -12052,7 +12206,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "One squared is one: a poor choice for testing a square.",
-   "serial": 71
+   "serial": 71,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0072",
@@ -12114,7 +12269,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "One squared is one: a poor choice for testing a square.",
-   "serial": 72
+   "serial": 72,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0073",
@@ -12172,7 +12328,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "When two formulas agree on your inputs, choose other inputs.",
-   "serial": 73
+   "serial": 73,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0074",
@@ -12234,7 +12391,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "When two formulas agree on your inputs, choose other inputs.",
-   "serial": 74
+   "serial": 74,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0075",
@@ -12298,7 +12456,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Choose the tolerance from the accuracy you need, not from what makes the test pass.",
-   "serial": 75
+   "serial": 75,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0076",
@@ -12363,7 +12522,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Set the seed inside the test, or the order of the tests sets it for you.",
-   "serial": 76
+   "serial": 76,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0077",
@@ -12428,7 +12588,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "A setting changed in one test is a setting changed in the next.",
-   "serial": 77
+   "serial": 77,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0078",
@@ -12491,7 +12652,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "A request nobody tests is a request nobody will notice losing.",
-   "serial": 78
+   "serial": 78,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0079",
@@ -12554,7 +12716,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "The silent case is a request too.",
-   "serial": 79
+   "serial": 79,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0080",
@@ -12617,7 +12780,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Two rules tested and one forgotten is not two thirds safe.",
-   "serial": 80
+   "serial": 80,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0081",
@@ -12680,7 +12844,8 @@ window.TESTFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "moral": "Ask of each request: which test would fail without it?",
-   "serial": 81
+   "serial": 81,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0082",
@@ -12752,7 +12917,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "A request nobody tests is a request nobody will notice losing.",
-   "serial": 82
+   "serial": 82,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0083",
@@ -12824,7 +12990,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "The exceptions are where the user is looking.",
-   "serial": 83
+   "serial": 83,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0084",
@@ -12896,7 +13063,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "Read the request list with a finger on each line.",
-   "serial": 84
+   "serial": 84,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0085",
@@ -12968,7 +13136,8 @@ window.TESTFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "moral": "The silent case is a request too.",
-   "serial": 85
+   "serial": 85,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0086",
@@ -13048,7 +13217,8 @@ window.TESTFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "moral": "A request nobody tests is a request nobody will notice losing.",
-   "serial": 86
+   "serial": 86,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0087",
@@ -13130,7 +13300,8 @@ window.TESTFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "moral": "The exceptions are where the user is looking.",
-   "serial": 87
+   "serial": 87,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0088",
@@ -13201,7 +13372,8 @@ window.TESTFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "moral": "The exceptions are where the user is looking.",
-   "serial": 88
+   "serial": 88,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0089",
@@ -13271,7 +13443,8 @@ window.TESTFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "moral": "Users ask in plain words; each one needs a test.",
-   "serial": 89
+   "serial": 89,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0090",
@@ -13345,7 +13518,8 @@ window.TESTFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "moral": "Read the request list with a finger on each line.",
-   "serial": 90
+   "serial": 90,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0091",
@@ -13416,7 +13590,8 @@ window.TESTFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "moral": "When money is shared, test that it adds up.",
-   "serial": 91
+   "serial": 91,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0092",
@@ -13487,7 +13662,8 @@ window.TESTFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "moral": "A suite can pass every day and never try the main thing.",
-   "serial": 92
+   "serial": 92,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0093",
@@ -13558,7 +13734,8 @@ window.TESTFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "moral": "Two rules tested and one forgotten is not two thirds safe.",
-   "serial": 93
+   "serial": 93,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0094",
@@ -13630,7 +13807,8 @@ window.TESTFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "moral": "Ask of each request: which test would fail without it?",
-   "serial": 94
+   "serial": 94,
+   "puzzleVersion": 1
   },
   {
    "id": "tf-u-0095",
@@ -13700,7 +13878,8 @@ window.TESTFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "moral": "Free is a price. Test it.",
-   "serial": 95
+   "serial": 95,
+   "puzzleVersion": 1
   }
  ]
 };
