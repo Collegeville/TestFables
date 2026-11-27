@@ -69,7 +69,6 @@
       maxAttempts: 2,
       url: 'https://collegeville.github.io/TestFables/',
       version: window.TESTFABLES_BANK.version, // stamped by the publish; none when opened from disk
-      feedbackUrl: 'https://github.com/Collegeville/TestFables/issues/new?title=Puzzle%20{id}%20({serial})',
       conceptLabels: {
         expected: 'What a test checks',
         edges: 'Edge cases',
