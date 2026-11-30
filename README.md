@@ -2,6 +2,8 @@
 
 When can you trust a green checkmark? A daily puzzle about reading a test suite the way a careful reviewer would: what it checks, what it misses, and whether "all tests pass" means anything. Part of the Fables family, built on [FablesCore](https://github.com/Collegeville/FablesCore).
 
+> **Spoiler warning:** this repo holds the answers to every puzzle, including ones that haven't been published yet. If you'd like to play fair, [play TestFables](https://collegeville.github.io/TestFables/) and leave the puzzle files alone until you've played.
+
 ## How it plays
 
 Each day shows a small Python function and the tests written for it. The tests pass. The questions:
