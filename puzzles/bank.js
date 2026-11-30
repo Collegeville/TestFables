@@ -8035,6 +8035,2626 @@ window.TESTFABLES_BANK = {
    "level": "capstone",
    "serial": 84,
    "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0085",
+   "difficulty": 1.33,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-15",
+   "level": 1,
+   "serial": 85,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "shorten(text, limit) returns text unchanged if it fits in limit characters; otherwise its first limit - 3 characters and \"...\".",
+    "code": [
+     "def shorten(text, limit):",
+     "    if len(text) <= limit:",
+     "        return text",
+     "    return text[:limit - 3] + \"...\""
+    ],
+    "tests": [
+     {
+      "name": "test_long",
+      "lines": [
+       "def test_long():",
+       "    assert shorten(\"hello world\", 8) == \"hello...\""
+      ]
+     },
+     {
+      "name": "test_length",
+      "lines": [
+       "def test_length():",
+       "    assert len(shorten(\"abcdefghij\", 6)) == 6"
+      ]
+     },
+     {
+      "name": "test_fits",
+      "lines": [
+       "def test_fits():",
+       "    assert shorten(\"hi\", 10) == \"hi\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "shorten(\"abcdef\", 9)"
+    },
+    {
+     "label": "shorten(\"hello world\", 8)"
+    },
+    {
+     "label": "shorten(\"abcde\", 5)"
+    },
+    {
+     "label": "shorten(\"hi\", 10)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With the bug “if len(text) < limit:” on line 2, every test still passes, but shorten(\"abcde\", 5) gives 'ab...' instead of 'abcde'. The other calls are already tested or give the same answer either way.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Test the text that fits exactly.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0086",
+   "difficulty": 2.37,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-16",
+   "level": 2,
+   "serial": 86,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "unique(xs) removes repeats from a list, keeping the first of each in its original order.",
+    "code": [
+     "def unique(xs):",
+     "    seen = []",
+     "    for x in xs:",
+     "        if x not in seen:",
+     "            seen.append(x)",
+     "    return seen"
+    ],
+    "tests": [
+     {
+      "name": "test_repeats",
+      "lines": [
+       "def test_repeats():",
+       "    assert unique([1, 1, 2]) == [1, 2]"
+      ]
+     },
+     {
+      "name": "test_single",
+      "lines": [
+       "def test_single():",
+       "    assert unique([5]) == [5]"
+      ]
+     },
+     {
+      "name": "test_not_longer",
+      "lines": [
+       "def test_not_longer():",
+       "    assert len(unique([2, 2, 3])) <= 3"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_single",
+     "label": "test_single"
+    },
+    {
+     "test": "test_not_longer",
+     "label": "test_not_longer"
+    },
+    {
+     "test": "test_repeats",
+     "label": "test_repeats"
+    }
+   ],
+   "answer": 1,
+   "explanation": "test_not_longer passed against every bug we planted (“return sorted(seen)”, “if True:”, “return seen[1:]”), so it proves nothing about the answer. In the same runs, test_repeats catches “if True:” and “return seen[1:]”; test_single catches “return seen[1:]”.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Inputs already in order can never show whether order is kept.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0087",
+   "difficulty": 3.35,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-17",
+   "level": 3,
+   "serial": 87,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "rotate(xs, k) moves the last k items of a list to the front; k may be larger than the list.",
+    "code": [
+     "def rotate(xs, k):",
+     "    if not xs:",
+     "        return []",
+     "    k = k % len(xs)",
+     "    return xs[-k:] + xs[:-k]"
+    ],
+    "tests": [
+     {
+      "name": "test_one",
+      "lines": [
+       "def test_one():",
+       "    assert rotate([1, 2, 3], 1) == [3, 1, 2]"
+      ]
+     },
+     {
+      "name": "test_empty",
+      "lines": [
+       "def test_empty():",
+       "    assert rotate([], 2) == []"
+      ]
+     },
+     {
+      "name": "test_same_items",
+      "lines": [
+       "def test_same_items():",
+       "    assert sorted(rotate([1, 2, 3, 4], 2)) == [1, 2, 3, 4]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 5: return xs[k:] + xs[:k]"
+    },
+    {
+     "label": "Line 4: k = min(k, len(xs))"
+    },
+    {
+     "label": "Line 2: if xs is None:"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With “k = min(k, len(xs))”, every test still passes. Run against the others: “return xs[k:] + xs[:k]” fails test_one; “if xs is None:” fails test_empty.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Wrapping around is the part of a rotation that needs a test.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0088",
+   "difficulty": 4.19,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-18",
+   "level": 4,
+   "serial": 88,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in vowels?",
+   "context": {
+    "title": "vowels(text) counts the letters a, e, i, o and u, capitals included (y does not count).",
+    "code": [
+     "def vowels(text):",
+     "    return sum(1 for c in text.lower() if c in \"aeiou\")"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_apple",
+     "label": "test_apple",
+     "lines": [
+      "def test_apple():",
+      "    assert vowels(\"Apple\") == 2"
+     ]
+    },
+    {
+     "test": "test_only_my_eye",
+     "label": "test_only_my_eye",
+     "lines": [
+      "def test_only_my_eye():",
+      "    assert vowels(\"Only my eye\") == 3"
+     ]
+    },
+    {
+     "test": "test_banana",
+     "label": "test_banana",
+     "lines": [
+      "def test_banana():",
+      "    assert vowels(\"banana\") == 3"
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "Run against 3 likely bugs (“return sum(1 for c in text if c in \"aeiou\")”, “return sum(1 for c in text.lower() if c in \"aeiouy\")”, “return int(text[:1].lower() in \"aeiou\")”): test_banana catches 1, test_apple catches 2, test_only_my_eye catches 3. test_only_my_eye catches the most.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "One test with a capital and a y beats three tests of banana.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0089",
+   "parts": [
+    {
+     "id": "tf-d-0089a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "last_n(xs, n) returns the last n items of a list, for any n from 0 up to its length.",
+      "code": [
+       "def last_n(xs, n):",
+       "    return xs[len(xs) - n:]"
+      ],
+      "tests": [
+       {
+        "name": "test_two",
+        "lines": [
+         "def test_two():",
+         "    assert last_n([1, 2, 3, 4], 2) == [3, 4]"
+        ]
+       },
+       {
+        "name": "test_all",
+        "lines": [
+         "def test_all():",
+         "    assert last_n([5, 6], 2) == [5, 6]"
+        ]
+       },
+       {
+        "name": "test_is_list",
+        "lines": [
+         "def test_is_list():",
+         "    assert isinstance(last_n([1, 2, 3], 1), list)"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Not yet. A planted bug, “return xs[-n:]”, passes every test.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0089b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What is the main reason not to trust it?",
+     "context": {
+      "title": "last_n(xs, n) returns the last n items of a list, for any n from 0 up to its length.",
+      "code": [
+       "def last_n(xs, n):",
+       "    return xs[len(xs) - n:]"
+      ],
+      "tests": [
+       {
+        "name": "test_two",
+        "lines": [
+         "def test_two():",
+         "    assert last_n([1, 2, 3, 4], 2) == [3, 4]"
+        ]
+       },
+       {
+        "name": "test_all",
+        "lines": [
+         "def test_all():",
+         "    assert last_n([5, 6], 2) == [5, 6]"
+        ]
+       },
+       {
+        "name": "test_is_list",
+        "lines": [
+         "def test_is_list():",
+         "    assert isinstance(last_n([1, 2, 3], 1), list)"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "A test only runs the code; it never checks the answer"
+      },
+      {
+       "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+      },
+      {
+       "label": "A test compares the answer with itself, so it can never fail"
+      },
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+     "pool": "lists-text",
+     "review": true,
+     "moral": "Zero is a size too: ask what n = 0 does."
+    }
+   ],
+   "difficulty": 5.39,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-19",
+   "level": 5,
+   "serial": 89,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0090",
+   "difficulty": 6.31,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 3
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-20",
+   "level": 6,
+   "serial": 90,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "add_task(name) adds a task to a shared to-do list and returns how many tasks there are.",
+    "code": [
+     "def add_task(name):",
+     "    tasks.append(name)",
+     "    return len(tasks)"
+    ],
+    "tests": [
+     {
+      "name": "test_starts_empty",
+      "lines": [
+       "def test_starts_empty():",
+       "    assert tasks == []"
+      ]
+     },
+     {
+      "name": "test_first",
+      "lines": [
+       "def test_first():",
+       "    assert add_task(\"shop\") == 1"
+      ]
+     },
+     {
+      "name": "test_second",
+      "lines": [
+       "def test_second():",
+       "    assert add_task(\"cook\") == 2"
+      ]
+     }
+    ],
+    "setup": [
+     "tasks = []"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_starts_empty",
+     "label": "test_starts_empty"
+    },
+    {
+     "test": "test_first",
+     "label": "test_first"
+    },
+    {
+     "test": "test_second",
+     "label": "test_second"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The tests share tasks. test_second only passes because an earlier test already changed it; run on its own, with tasks starting fresh, it fails (checked by running each test alone).",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Each test should build the list it checks.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0091",
+   "parts": [
+    {
+     "id": "tf-d-0091a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "median(xs) returns the middle value of a non-empty list, or the average of the two middle values when its length is even.",
+      "code": [
+       "def median(xs):",
+       "    s = sorted(xs)",
+       "    n = len(s)",
+       "    if n % 2 == 1:",
+       "        return s[n // 2]",
+       "    return (s[n // 2 - 1] + s[n // 2]) / 2"
+      ],
+      "tests": [
+       {
+        "name": "test_odd",
+        "lines": [
+         "def test_odd():",
+         "    assert median([1, 2, 3]) == 2"
+        ]
+       },
+       {
+        "name": "test_even",
+        "lines": [
+         "def test_even():",
+         "    assert median([1, 2, 3, 4]) == 2.5"
+        ]
+       },
+       {
+        "name": "test_all_same",
+        "lines": [
+         "def test_all_same():",
+         "    assert median([4, 4, 4]) == 4"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_all_same",
+       "label": "test_all_same"
+      },
+      {
+       "test": "test_odd",
+       "label": "test_odd"
+      },
+      {
+       "test": "test_even",
+       "label": "test_even"
+      }
+     ],
+     "answer": 0,
+     "explanation": "test_all_same passed against every bug we planted (“s = list(xs)”, “return s[n // 2]”, “return s[n // 2 - 1]”), so it proves nothing about the answer. In the same runs, test_odd catches “return s[n // 2 - 1]”; test_even catches “return s[n // 2]”.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0091b",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "median(xs) returns the middle value of a non-empty list, or the average of the two middle values when its length is even.",
+      "code": [
+       "def median(xs):",
+       "    s = sorted(xs)",
+       "    n = len(s)",
+       "    if n % 2 == 1:",
+       "        return s[n // 2]",
+       "    return (s[n // 2 - 1] + s[n // 2]) / 2"
+      ],
+      "tests": [
+       {
+        "name": "test_odd",
+        "lines": [
+         "def test_odd():",
+         "    assert median([1, 2, 3]) == 2"
+        ]
+       },
+       {
+        "name": "test_even",
+        "lines": [
+         "def test_even():",
+         "    assert median([1, 2, 3, 4]) == 2.5"
+        ]
+       },
+       {
+        "name": "test_all_same",
+        "lines": [
+         "def test_all_same():",
+         "    assert median([4, 4, 4]) == 4"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "median([1, 2, 3, 4])"
+      },
+      {
+       "label": "median([5, 9])"
+      },
+      {
+       "label": "median([3, 1, 2])"
+      },
+      {
+       "label": "median([1, 2, 3])"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With the bug “s = list(xs)” on line 2, every test still passes, but median([3, 1, 2]) gives 1 instead of 2. The other calls are already tested or give the same answer either way.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0091c",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "median(xs) returns the middle value of a non-empty list, or the average of the two middle values when its length is even.",
+      "code": [
+       "def median(xs):",
+       "    s = sorted(xs)",
+       "    n = len(s)",
+       "    if n % 2 == 1:",
+       "        return s[n // 2]",
+       "    return (s[n // 2 - 1] + s[n // 2]) / 2"
+      ],
+      "tests": [
+       {
+        "name": "test_odd",
+        "lines": [
+         "def test_odd():",
+         "    assert median([1, 2, 3]) == 2"
+        ]
+       },
+       {
+        "name": "test_even",
+        "lines": [
+         "def test_even():",
+         "    assert median([1, 2, 3, 4]) == 2.5"
+        ]
+       },
+       {
+        "name": "test_all_same",
+        "lines": [
+         "def test_all_same():",
+         "    assert median([4, 4, 4]) == 4"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 6: return s[n // 2]"
+      },
+      {
+       "label": "Line 5: return s[n // 2 - 1]"
+      },
+      {
+       "label": "Line 2: s = list(xs)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With “s = list(xs)”, every test still passes. Run against the others: “return s[n // 2]” fails test_even; “return s[n // 2 - 1]” fails test_odd.",
+     "pool": "lists-text",
+     "review": true,
+     "moral": "Sorted test data never checks the sort."
+    }
+   ],
+   "difficulty": 8.57,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "lists-text",
+   "capstone": true,
+   "date": "2027-02-21",
+   "level": "capstone",
+   "serial": 91,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0092",
+   "difficulty": 1.29,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-22",
+   "level": 1,
+   "serial": 92,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "pad_id(n) writes a whole number with at least four digits, adding zeros in front.",
+    "code": [
+     "def pad_id(n):",
+     "    return str(n).zfill(4)"
+    ],
+    "tests": [
+     {
+      "name": "test_small",
+      "lines": [
+       "def test_small():",
+       "    assert pad_id(7) == \"0007\""
+      ]
+     },
+     {
+      "name": "test_two_digits",
+      "lines": [
+       "def test_two_digits():",
+       "    assert pad_id(42) == \"0042\""
+      ]
+     },
+     {
+      "name": "test_four_long",
+      "lines": [
+       "def test_four_long():",
+       "    assert len(pad_id(1234)) == 4"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "pad_id(42)"
+    },
+    {
+     "label": "pad_id(7)"
+    },
+    {
+     "label": "pad_id(999)"
+    },
+    {
+     "label": "pad_id(12345)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "With the bug “return str(n).zfill(4)[-4:]” on line 2, every test still passes, but pad_id(12345) gives '2345' instead of '12345'. The other calls are already tested or give the same answer either way.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "“At least four digits” needs a test with five.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0093",
+   "difficulty": 2.35,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-23",
+   "level": 2,
+   "serial": 93,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "chunks(xs, size) splits a list into pieces of the given size; the last piece may be shorter.",
+    "code": [
+     "def chunks(xs, size):",
+     "    out = []",
+     "    for i in range(0, len(xs), size):",
+     "        out.append(xs[i:i + size])",
+     "    return out"
+    ],
+    "tests": [
+     {
+      "name": "test_even",
+      "lines": [
+       "def test_even():",
+       "    assert chunks([1, 2, 3, 4], 2) == [[1, 2], [3, 4]]"
+      ]
+     },
+     {
+      "name": "test_count",
+      "lines": [
+       "def test_count():",
+       "    assert len(chunks([1, 2, 3, 4, 5, 6], 3)) == 2"
+      ]
+     },
+     {
+      "name": "test_lists",
+      "lines": [
+       "def test_lists():",
+       "    assert all(isinstance(c, list) for c in chunks([9, 8, 7, 6], 2))"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_even",
+     "label": "test_even"
+    },
+    {
+     "test": "test_lists",
+     "label": "test_lists"
+    },
+    {
+     "test": "test_count",
+     "label": "test_count"
+    }
+   ],
+   "answer": 1,
+   "explanation": "test_lists passed against every bug we planted (“for i in range(0, len(xs) - size + 1, size):”, “for i in range(0, len(xs), 1):”, “out.append(xs[i:i + size - 1])”), so it proves nothing about the answer. In the same runs, test_even catches “for i in range(0, len(xs), 1):” and “out.append(xs[i:i + size - 1])”; test_count catches “for i in range(0, len(xs), 1):”.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Lists that divide evenly never show you the leftover piece.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0094",
+   "difficulty": 3.31,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 3
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-24",
+   "level": 3,
+   "serial": 94,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "is_palindrome(text) says whether text reads the same backward, ignoring capitals and spaces.",
+    "code": [
+     "def is_palindrome(text):",
+     "    s = text.lower().replace(\" \", \"\")",
+     "    return s == s[::-1]"
+    ],
+    "tests": [
+     {
+      "name": "test_level",
+      "lines": [
+       "def test_level():",
+       "    assert is_palindrome(\"Level\")"
+      ]
+     },
+     {
+      "name": "test_not",
+      "lines": [
+       "def test_not():",
+       "    assert not is_palindrome(\"abca\")"
+      ]
+     },
+     {
+      "name": "test_racecar",
+      "lines": [
+       "def test_racecar():",
+       "    assert is_palindrome(\"racecar\")"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 3: return s[0] == s[-1]"
+    },
+    {
+     "label": "Line 2: s = text.replace(\" \", \"\")"
+    },
+    {
+     "label": "Line 2: s = text.lower()"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “s = text.lower()”, every test still passes. Run against the others: “s = text.replace(\" \", \"\")” fails test_level; “return s[0] == s[-1]” fails test_not.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Every promise in the description needs a test, the spaces included.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0095",
+   "difficulty": 4.19,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-25",
+   "level": 4,
+   "serial": 95,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in title_case?",
+   "context": {
+    "title": "title_case(text) makes the first letter of every word a capital and leaves the other letters alone.",
+    "code": [
+     "def title_case(text):",
+     "    return \" \".join(w[:1].upper() + w[1:] for w in text.split(\" \"))"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_two_words",
+     "label": "test_two_words",
+     "lines": [
+      "def test_two_words():",
+      "    assert title_case(\"big cat\") == \"Big Cat\""
+     ]
+    },
+    {
+     "test": "test_one_word",
+     "label": "test_one_word",
+     "lines": [
+      "def test_one_word():",
+      "    assert title_case(\"cat\") == \"Cat\""
+     ]
+    },
+    {
+     "test": "test_inner_capital",
+     "label": "test_inner_capital",
+     "lines": [
+      "def test_inner_capital():",
+      "    assert title_case(\"big dataSet\") == \"Big DataSet\""
+     ]
+    }
+   ],
+   "answer": 2,
+   "explanation": "Run against 3 likely bugs (“return text[:1].upper() + text[1:]”, “return text.upper()”, “return text.title()”): test_one_word catches 1, test_two_words catches 2, test_inner_capital catches 3. test_inner_capital catches the most.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "One word with a capital in the middle tells three bugs apart.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0096",
+   "parts": [
+    {
+     "id": "tf-d-0096a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "merge(a, b) combines two sorted lists into one sorted list.",
+      "code": [
+       "def merge(a, b):",
+       "    out = []",
+       "    i = j = 0",
+       "    while i < len(a) and j < len(b):",
+       "        if a[i] <= b[j]:",
+       "            out.append(a[i]); i += 1",
+       "        else:",
+       "            out.append(b[j]); j += 1",
+       "    return out + a[i:] + b[j:]"
+      ],
+      "tests": [
+       {
+        "name": "test_interleave",
+        "lines": [
+         "def test_interleave():",
+         "    assert merge([1, 4], [2, 3]) == [1, 2, 3, 4]"
+        ]
+       },
+       {
+        "name": "test_b_first",
+        "lines": [
+         "def test_b_first():",
+         "    assert merge([5, 6], [1, 2]) == [1, 2, 5, 6]"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Not yet. A planted bug, “return out + a[i:]”, passes every test.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0096b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What is the main reason not to trust it?",
+     "context": {
+      "title": "merge(a, b) combines two sorted lists into one sorted list.",
+      "code": [
+       "def merge(a, b):",
+       "    out = []",
+       "    i = j = 0",
+       "    while i < len(a) and j < len(b):",
+       "        if a[i] <= b[j]:",
+       "            out.append(a[i]); i += 1",
+       "        else:",
+       "            out.append(b[j]); j += 1",
+       "    return out + a[i:] + b[j:]"
+      ],
+      "tests": [
+       {
+        "name": "test_interleave",
+        "lines": [
+         "def test_interleave():",
+         "    assert merge([1, 4], [2, 3]) == [1, 2, 3, 4]"
+        ]
+       },
+       {
+        "name": "test_b_first",
+        "lines": [
+         "def test_b_first():",
+         "    assert merge([5, 6], [1, 2]) == [1, 2, 5, 6]"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "A test compares the answer with itself, so it can never fail"
+      },
+      {
+       "label": "A test only runs the code; it never checks the answer"
+      },
+      {
+       "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+      },
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+     "pool": "lists-text",
+     "review": true,
+     "moral": "Whichever list runs out first, test the other one running out too."
+    }
+   ],
+   "difficulty": 5.48,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 2,
+    "codeLines": 9
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-26",
+   "level": 5,
+   "serial": 96,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0097",
+   "difficulty": 6.33,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-02-27",
+   "level": 6,
+   "serial": 97,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "tally(word) adds one to a shared count for the word, ignoring capitals, and returns the new count.",
+    "code": [
+     "def tally(word):",
+     "    w = word.lower()",
+     "    counts[w] = counts.get(w, 0) + 1",
+     "    return counts[w]"
+    ],
+    "tests": [
+     {
+      "name": "test_first",
+      "lines": [
+       "def test_first():",
+       "    assert tally(\"Yes\") == 1"
+      ]
+     },
+     {
+      "name": "test_other",
+      "lines": [
+       "def test_other():",
+       "    assert tally(\"no\") == 1"
+      ]
+     },
+     {
+      "name": "test_again",
+      "lines": [
+       "def test_again():",
+       "    assert tally(\"YES\") == 2"
+      ]
+     }
+    ],
+    "setup": [
+     "counts = {}"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_first",
+     "label": "test_first"
+    },
+    {
+     "test": "test_again",
+     "label": "test_again"
+    },
+    {
+     "test": "test_other",
+     "label": "test_other"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The tests share counts. test_again only passes because an earlier test already changed it; run on its own, with counts starting fresh, it fails (checked by running each test alone).",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "A count of 2 means some other test counted 1.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0098",
+   "parts": [
+    {
+     "id": "tf-d-0098a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "initials(name) returns the first letter of each word in a name, in capitals.",
+      "code": [
+       "def initials(name):",
+       "    return ''.join(w[0].upper() for w in name.split())"
+      ],
+      "tests": [
+       {
+        "name": "test_two_words",
+        "lines": [
+         "def test_two_words():",
+         "    assert initials(\"ada lovelace\") == \"AL\""
+        ]
+       },
+       {
+        "name": "test_capitals",
+        "lines": [
+         "def test_capitals():",
+         "    assert initials(\"Grace Hopper\") == \"GH\""
+        ]
+       },
+       {
+        "name": "test_is_text",
+        "lines": [
+         "def test_is_text():",
+         "    assert isinstance(initials(\"alan turing\"), str)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_is_text",
+       "label": "test_is_text"
+      },
+      {
+       "test": "test_two_words",
+       "label": "test_two_words"
+      },
+      {
+       "test": "test_capitals",
+       "label": "test_capitals"
+      }
+     ],
+     "answer": 0,
+     "explanation": "test_is_text passed against every bug we planted (“return ''.join(w[0].upper() for w in name.split(' '))”, “return ''.join(w[0] for w in name.split())”, “return name[0].upper()”), so it proves nothing about the answer. In the same runs, test_two_words catches “return ''.join(w[0] for w in name.split())” and “return name[0].upper()”; test_capitals catches “return name[0].upper()”.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0098b",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "initials(name) returns the first letter of each word in a name, in capitals.",
+      "code": [
+       "def initials(name):",
+       "    return ''.join(w[0].upper() for w in name.split())"
+      ],
+      "tests": [
+       {
+        "name": "test_two_words",
+        "lines": [
+         "def test_two_words():",
+         "    assert initials(\"ada lovelace\") == \"AL\""
+        ]
+       },
+       {
+        "name": "test_capitals",
+        "lines": [
+         "def test_capitals():",
+         "    assert initials(\"Grace Hopper\") == \"GH\""
+        ]
+       },
+       {
+        "name": "test_is_text",
+        "lines": [
+         "def test_is_text():",
+         "    assert isinstance(initials(\"alan turing\"), str)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "initials(\" ada lovelace\")"
+      },
+      {
+       "label": "initials(\"ada lovelace\")"
+      },
+      {
+       "label": "initials(\"Grace Hopper\")"
+      },
+      {
+       "label": "initials(\"tim\")"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With the bug “return ''.join(w[0].upper() for w in name.split(' '))” on line 2, every test still passes, but initials(\" ada lovelace\") gives error:IndexError instead of 'AL'. The other calls are already tested or give the same answer either way.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0098c",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "initials(name) returns the first letter of each word in a name, in capitals.",
+      "code": [
+       "def initials(name):",
+       "    return ''.join(w[0].upper() for w in name.split())"
+      ],
+      "tests": [
+       {
+        "name": "test_two_words",
+        "lines": [
+         "def test_two_words():",
+         "    assert initials(\"ada lovelace\") == \"AL\""
+        ]
+       },
+       {
+        "name": "test_capitals",
+        "lines": [
+         "def test_capitals():",
+         "    assert initials(\"Grace Hopper\") == \"GH\""
+        ]
+       },
+       {
+        "name": "test_is_text",
+        "lines": [
+         "def test_is_text():",
+         "    assert isinstance(initials(\"alan turing\"), str)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return ''.join(w[0].upper() for w in name.split(' '))"
+      },
+      {
+       "label": "Line 2: return ''.join(w[0] for w in name.split())"
+      },
+      {
+       "label": "Line 2: return name[0].upper()"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With “return ''.join(w[0].upper() for w in name.split(' '))”, every test still passes. Run against the others: “return ''.join(w[0] for w in name.split())” fails test_two_words; “return name[0].upper()” fails test_two_words and test_capitals.",
+     "pool": "lists-text",
+     "review": true,
+     "moral": "Real input has stray spaces in it."
+    }
+   ],
+   "difficulty": 8.49,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": true,
+   "date": "2027-02-28",
+   "level": "capstone",
+   "serial": 98,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0099",
+   "difficulty": 1.37,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-01",
+   "level": 1,
+   "serial": 99,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "unique(xs) removes repeats from a list, keeping the first of each in its original order.",
+    "code": [
+     "def unique(xs):",
+     "    seen = []",
+     "    for x in xs:",
+     "        if x not in seen:",
+     "            seen.append(x)",
+     "    return seen"
+    ],
+    "tests": [
+     {
+      "name": "test_repeats",
+      "lines": [
+       "def test_repeats():",
+       "    assert unique([1, 1, 2]) == [1, 2]"
+      ]
+     },
+     {
+      "name": "test_single",
+      "lines": [
+       "def test_single():",
+       "    assert unique([5]) == [5]"
+      ]
+     },
+     {
+      "name": "test_not_longer",
+      "lines": [
+       "def test_not_longer():",
+       "    assert len(unique([2, 2, 3])) <= 3"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "unique([1, 1, 2])"
+    },
+    {
+     "label": "unique([5])"
+    },
+    {
+     "label": "unique([1, 2, 2])"
+    },
+    {
+     "label": "unique([3, 1, 3])"
+    }
+   ],
+   "answer": 3,
+   "explanation": "With the bug “return sorted(seen)” on line 6, every test still passes, but unique([3, 1, 3]) gives [1, 3] instead of [3, 1]. The other calls are already tested or give the same answer either way.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Inputs already in order can never show whether order is kept.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0100",
+   "difficulty": 2.29,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-02",
+   "level": 2,
+   "serial": 100,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "pad_id(n) writes a whole number with at least four digits, adding zeros in front.",
+    "code": [
+     "def pad_id(n):",
+     "    return str(n).zfill(4)"
+    ],
+    "tests": [
+     {
+      "name": "test_small",
+      "lines": [
+       "def test_small():",
+       "    assert pad_id(7) == \"0007\""
+      ]
+     },
+     {
+      "name": "test_two_digits",
+      "lines": [
+       "def test_two_digits():",
+       "    assert pad_id(42) == \"0042\""
+      ]
+     },
+     {
+      "name": "test_four_long",
+      "lines": [
+       "def test_four_long():",
+       "    assert len(pad_id(1234)) == 4"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_four_long",
+     "label": "test_four_long"
+    },
+    {
+     "test": "test_small",
+     "label": "test_small"
+    },
+    {
+     "test": "test_two_digits",
+     "label": "test_two_digits"
+    }
+   ],
+   "answer": 0,
+   "explanation": "test_four_long passed against every bug we planted (“return str(n).zfill(4)[-4:]”, “return str(n).zfill(3)”, “return str(n).rjust(4)”), so it proves nothing about the answer. In the same runs, test_small catches “return str(n).zfill(3)” and “return str(n).rjust(4)”; test_two_digits catches “return str(n).zfill(3)” and “return str(n).rjust(4)”.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "“At least four digits” needs a test with five.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0101",
+   "difficulty": 3.35,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-03",
+   "level": 3,
+   "serial": 101,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "chunks(xs, size) splits a list into pieces of the given size; the last piece may be shorter.",
+    "code": [
+     "def chunks(xs, size):",
+     "    out = []",
+     "    for i in range(0, len(xs), size):",
+     "        out.append(xs[i:i + size])",
+     "    return out"
+    ],
+    "tests": [
+     {
+      "name": "test_even",
+      "lines": [
+       "def test_even():",
+       "    assert chunks([1, 2, 3, 4], 2) == [[1, 2], [3, 4]]"
+      ]
+     },
+     {
+      "name": "test_count",
+      "lines": [
+       "def test_count():",
+       "    assert len(chunks([1, 2, 3, 4, 5, 6], 3)) == 2"
+      ]
+     },
+     {
+      "name": "test_lists",
+      "lines": [
+       "def test_lists():",
+       "    assert all(isinstance(c, list) for c in chunks([9, 8, 7, 6], 2))"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 3: for i in range(0, len(xs) - size + 1, size):"
+    },
+    {
+     "label": "Line 4: out.append(xs[i:i + size - 1])"
+    },
+    {
+     "label": "Line 3: for i in range(0, len(xs), 1):"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “for i in range(0, len(xs) - size + 1, size):”, every test still passes. Run against the others: “for i in range(0, len(xs), 1):” fails test_even and test_count; “out.append(xs[i:i + size - 1])” fails test_even.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Lists that divide evenly never show you the leftover piece.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0102",
+   "difficulty": 4.19,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-04",
+   "level": 4,
+   "serial": 102,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in index_of_max?",
+   "context": {
+    "title": "index_of_max(xs) returns the position of the largest value in a list; if several tie, the first.",
+    "code": [
+     "def index_of_max(xs):",
+     "    return xs.index(max(xs))"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_front",
+     "label": "test_front",
+     "lines": [
+      "def test_front():",
+      "    assert index_of_max([9, 1]) == 0"
+     ]
+    },
+    {
+     "test": "test_zeros",
+     "label": "test_zeros",
+     "lines": [
+      "def test_zeros():",
+      "    assert index_of_max([0, 0]) == 0"
+     ]
+    },
+    {
+     "test": "test_tie",
+     "label": "test_tie",
+     "lines": [
+      "def test_tie():",
+      "    assert index_of_max([3, 7, 7]) == 1"
+     ]
+    }
+   ],
+   "answer": 2,
+   "explanation": "Run against 3 likely bugs (“return len(xs) - 1 - xs[::-1].index(max(xs))”, “return max(xs)”, “return xs.index(min(xs))”): test_front catches 2, test_tie catches 3, test_zeros catches 1. test_tie catches the most.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Ties are where “first” and “last” stop agreeing.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0103",
+   "parts": [
+    {
+     "id": "tf-d-0103a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "word_length(word) returns the length of a word, remembering each answer in a shared cache.",
+      "code": [
+       "def word_length(word):",
+       "    if word not in cache:",
+       "        cache[word] = len(word)",
+       "    return cache[word]"
+      ],
+      "tests": [
+       {
+        "name": "test_length",
+        "lines": [
+         "def test_length():",
+         "    assert word_length(\"tree\") == 4"
+        ]
+       },
+       {
+        "name": "test_remembers",
+        "lines": [
+         "def test_remembers():",
+         "    assert \"tree\" in cache"
+        ]
+       },
+       {
+        "name": "test_new_word",
+        "lines": [
+         "def test_new_word():",
+         "    assert word_length(\"sky\") == 3"
+        ]
+       }
+      ],
+      "setup": [
+       "cache = {}"
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Not yet. test_remembers fails when run on its own.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0103b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What is the main reason not to trust it?",
+     "context": {
+      "title": "word_length(word) returns the length of a word, remembering each answer in a shared cache.",
+      "code": [
+       "def word_length(word):",
+       "    if word not in cache:",
+       "        cache[word] = len(word)",
+       "    return cache[word]"
+      ],
+      "tests": [
+       {
+        "name": "test_length",
+        "lines": [
+         "def test_length():",
+         "    assert word_length(\"tree\") == 4"
+        ]
+       },
+       {
+        "name": "test_remembers",
+        "lines": [
+         "def test_remembers():",
+         "    assert \"tree\" in cache"
+        ]
+       },
+       {
+        "name": "test_new_word",
+        "lines": [
+         "def test_new_word():",
+         "    assert word_length(\"sky\") == 3"
+        ]
+       }
+      ],
+      "setup": [
+       "cache = {}"
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "A test depends on another test running first"
+      },
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      },
+      {
+       "label": "A test only runs the code; it never checks the answer"
+      },
+      {
+       "label": "A test compares the answer with itself, so it can never fail"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The tests share state, so one passes only because another ran before it.",
+     "pool": "lists-text",
+     "review": true,
+     "moral": "A test of the cache must fill the cache itself."
+    }
+   ],
+   "difficulty": 5.43,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-05",
+   "level": 5,
+   "serial": 103,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0104",
+   "difficulty": 6.31,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 3
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-06",
+   "level": 6,
+   "serial": 104,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "note(message) adds a message in capitals to a shared log and returns the whole log, joined by \" | \".",
+    "code": [
+     "def note(message):",
+     "    log.append(message.upper())",
+     "    return \" | \".join(log)"
+    ],
+    "tests": [
+     {
+      "name": "test_clean",
+      "lines": [
+       "def test_clean():",
+       "    assert log == []"
+      ]
+     },
+     {
+      "name": "test_one",
+      "lines": [
+       "def test_one():",
+       "    assert note(\"start\") == \"START\""
+      ]
+     },
+     {
+      "name": "test_two",
+      "lines": [
+       "def test_two():",
+       "    assert note(\"stop\") == \"START | STOP\""
+      ]
+     }
+    ],
+    "setup": [
+     "log = []"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_two",
+     "label": "test_two"
+    },
+    {
+     "test": "test_clean",
+     "label": "test_clean"
+    },
+    {
+     "test": "test_one",
+     "label": "test_one"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The tests share log. test_two only passes because an earlier test already changed it; run on its own, with log starting fresh, it fails (checked by running each test alone).",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "A log remembers every test that wrote to it.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0105",
+   "parts": [
+    {
+     "id": "tf-d-0105a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "count_word(text, word) counts how often word appears as a whole word, ignoring capitals.",
+      "code": [
+       "def count_word(text, word):",
+       "    return text.lower().split().count(word.lower())"
+      ],
+      "tests": [
+       {
+        "name": "test_twice",
+        "lines": [
+         "def test_twice():",
+         "    assert count_word(\"the cat and the hat\", \"the\") == 2"
+        ]
+       },
+       {
+        "name": "test_capital",
+        "lines": [
+         "def test_capital():",
+         "    assert count_word(\"The end\", \"the\") == 1"
+        ]
+       },
+       {
+        "name": "test_whole_number",
+        "lines": [
+         "def test_whole_number():",
+         "    assert isinstance(count_word(\"a cat\", \"cat\"), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_whole_number",
+       "label": "test_whole_number"
+      },
+      {
+       "test": "test_capital",
+       "label": "test_capital"
+      },
+      {
+       "test": "test_twice",
+       "label": "test_twice"
+      }
+     ],
+     "answer": 0,
+     "explanation": "test_whole_number passed against every bug we planted (“return text.lower().count(word.lower())”, “return text.split().count(word)”, “return int(word.lower() in text.lower().split())”), so it proves nothing about the answer. In the same runs, test_twice catches “return int(word.lower() in text.lower().split())”; test_capital catches “return text.split().count(word)”.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0105b",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "count_word(text, word) counts how often word appears as a whole word, ignoring capitals.",
+      "code": [
+       "def count_word(text, word):",
+       "    return text.lower().split().count(word.lower())"
+      ],
+      "tests": [
+       {
+        "name": "test_twice",
+        "lines": [
+         "def test_twice():",
+         "    assert count_word(\"the cat and the hat\", \"the\") == 2"
+        ]
+       },
+       {
+        "name": "test_capital",
+        "lines": [
+         "def test_capital():",
+         "    assert count_word(\"The end\", \"the\") == 1"
+        ]
+       },
+       {
+        "name": "test_whole_number",
+        "lines": [
+         "def test_whole_number():",
+         "    assert isinstance(count_word(\"a cat\", \"cat\"), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "count_word(\"The end\", \"the\")"
+      },
+      {
+       "label": "count_word(\"dog days\", \"dog\")"
+      },
+      {
+       "label": "count_word(\"the cat and the hat\", \"the\")"
+      },
+      {
+       "label": "count_word(\"other theories\", \"the\")"
+      }
+     ],
+     "answer": 3,
+     "explanation": "With the bug “return text.lower().count(word.lower())” on line 2, every test still passes, but count_word(\"other theories\", \"the\") gives 2 instead of 0. The other calls are already tested or give the same answer either way.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0105c",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "count_word(text, word) counts how often word appears as a whole word, ignoring capitals.",
+      "code": [
+       "def count_word(text, word):",
+       "    return text.lower().split().count(word.lower())"
+      ],
+      "tests": [
+       {
+        "name": "test_twice",
+        "lines": [
+         "def test_twice():",
+         "    assert count_word(\"the cat and the hat\", \"the\") == 2"
+        ]
+       },
+       {
+        "name": "test_capital",
+        "lines": [
+         "def test_capital():",
+         "    assert count_word(\"The end\", \"the\") == 1"
+        ]
+       },
+       {
+        "name": "test_whole_number",
+        "lines": [
+         "def test_whole_number():",
+         "    assert isinstance(count_word(\"a cat\", \"cat\"), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return text.split().count(word)"
+      },
+      {
+       "label": "Line 2: return text.lower().count(word.lower())"
+      },
+      {
+       "label": "Line 2: return int(word.lower() in text.lower().split())"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “return text.lower().count(word.lower())”, every test still passes. Run against the others: “return text.split().count(word)” fails test_capital; “return int(word.lower() in text.lower().split())” fails test_twice.",
+     "pool": "lists-text",
+     "review": true,
+     "moral": "Test a word that hides inside another word."
+    }
+   ],
+   "difficulty": 8.49,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": true,
+   "date": "2027-03-07",
+   "level": "capstone",
+   "serial": 105,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0106",
+   "difficulty": 1.35,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-08",
+   "level": 1,
+   "serial": 106,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "chunks(xs, size) splits a list into pieces of the given size; the last piece may be shorter.",
+    "code": [
+     "def chunks(xs, size):",
+     "    out = []",
+     "    for i in range(0, len(xs), size):",
+     "        out.append(xs[i:i + size])",
+     "    return out"
+    ],
+    "tests": [
+     {
+      "name": "test_even",
+      "lines": [
+       "def test_even():",
+       "    assert chunks([1, 2, 3, 4], 2) == [[1, 2], [3, 4]]"
+      ]
+     },
+     {
+      "name": "test_count",
+      "lines": [
+       "def test_count():",
+       "    assert len(chunks([1, 2, 3, 4, 5, 6], 3)) == 2"
+      ]
+     },
+     {
+      "name": "test_lists",
+      "lines": [
+       "def test_lists():",
+       "    assert all(isinstance(c, list) for c in chunks([9, 8, 7, 6], 2))"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "chunks([1, 2, 3], 2)"
+    },
+    {
+     "label": "chunks([1, 2, 3, 4], 2)"
+    },
+    {
+     "label": "chunks([1, 2, 3, 4, 5, 6], 3)"
+    },
+    {
+     "label": "chunks([5, 6], 2)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With the bug “for i in range(0, len(xs) - size + 1, size):” on line 3, every test still passes, but chunks([1, 2, 3], 2) gives [[1, 2]] instead of [[1, 2], [3]]. The other calls are already tested or give the same answer either way.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Lists that divide evenly never show you the leftover piece.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0107",
+   "difficulty": 2.35,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-09",
+   "level": 2,
+   "serial": 107,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "rotate(xs, k) moves the last k items of a list to the front; k may be larger than the list.",
+    "code": [
+     "def rotate(xs, k):",
+     "    if not xs:",
+     "        return []",
+     "    k = k % len(xs)",
+     "    return xs[-k:] + xs[:-k]"
+    ],
+    "tests": [
+     {
+      "name": "test_one",
+      "lines": [
+       "def test_one():",
+       "    assert rotate([1, 2, 3], 1) == [3, 1, 2]"
+      ]
+     },
+     {
+      "name": "test_empty",
+      "lines": [
+       "def test_empty():",
+       "    assert rotate([], 2) == []"
+      ]
+     },
+     {
+      "name": "test_same_items",
+      "lines": [
+       "def test_same_items():",
+       "    assert sorted(rotate([1, 2, 3, 4], 2)) == [1, 2, 3, 4]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_one",
+     "label": "test_one"
+    },
+    {
+     "test": "test_empty",
+     "label": "test_empty"
+    },
+    {
+     "test": "test_same_items",
+     "label": "test_same_items"
+    }
+   ],
+   "answer": 2,
+   "explanation": "test_same_items passed against every bug we planted (“k = min(k, len(xs))”, “return xs[k:] + xs[:k]”, “if xs is None:”), so it proves nothing about the answer. In the same runs, test_one catches “return xs[k:] + xs[:k]”; test_empty catches “if xs is None:”.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Wrapping around is the part of a rotation that needs a test.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0108",
+   "difficulty": 3.33,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-10",
+   "level": 3,
+   "serial": 108,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "shorten(text, limit) returns text unchanged if it fits in limit characters; otherwise its first limit - 3 characters and \"...\".",
+    "code": [
+     "def shorten(text, limit):",
+     "    if len(text) <= limit:",
+     "        return text",
+     "    return text[:limit - 3] + \"...\""
+    ],
+    "tests": [
+     {
+      "name": "test_long",
+      "lines": [
+       "def test_long():",
+       "    assert shorten(\"hello world\", 8) == \"hello...\""
+      ]
+     },
+     {
+      "name": "test_length",
+      "lines": [
+       "def test_length():",
+       "    assert len(shorten(\"abcdefghij\", 6)) == 6"
+      ]
+     },
+     {
+      "name": "test_fits",
+      "lines": [
+       "def test_fits():",
+       "    assert shorten(\"hi\", 10) == \"hi\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 4: return text[:limit] + \"...\""
+    },
+    {
+     "label": "Line 4: return text[:limit - 3]"
+    },
+    {
+     "label": "Line 2: if len(text) < limit:"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “if len(text) < limit:”, every test still passes. Run against the others: “return text[:limit] + \"...\"” fails test_long and test_length; “return text[:limit - 3]” fails test_long and test_length.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Test the text that fits exactly.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0109",
+   "difficulty": 4.19,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-11",
+   "level": 4,
+   "serial": 109,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in pairs?",
+   "context": {
+    "title": "pairs(xs) returns each pair of neighbors in a list, overlapping: [1, 2, 3] gives (1, 2) and (2, 3).",
+    "code": [
+     "def pairs(xs):",
+     "    return list(zip(xs, xs[1:]))"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_two",
+     "label": "test_two",
+     "lines": [
+      "def test_two():",
+      "    assert pairs([1, 2]) == [(1, 2)]"
+     ]
+    },
+    {
+     "test": "test_one",
+     "label": "test_one",
+     "lines": [
+      "def test_one():",
+      "    assert pairs([5]) == []"
+     ]
+    },
+    {
+     "test": "test_three",
+     "label": "test_three",
+     "lines": [
+      "def test_three():",
+      "    assert pairs([1, 2, 3]) == [(1, 2), (2, 3)]"
+     ]
+    }
+   ],
+   "answer": 2,
+   "explanation": "Run against 3 likely bugs (“return list(zip(xs[::2], xs[1::2]))”, “return list(zip(xs, xs[1:] + xs[:1]))”, “return list(zip(xs[1:], xs))”): test_two catches 2, test_three catches 3, test_one catches 1. test_three catches the most.",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "Two items can’t tell overlapping pairs from separate ones.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0110",
+   "parts": [
+    {
+     "id": "tf-d-0110a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "flatten(rows) joins a list of lists into one list, in order.",
+      "code": [
+       "def flatten(rows):",
+       "    return [x for row in rows for x in row]"
+      ],
+      "tests": [
+       {
+        "name": "test_two_rows",
+        "lines": [
+         "def test_two_rows():",
+         "    assert flatten([[1, 2], [3]]) == [1, 2, 3]"
+        ]
+       },
+       {
+        "name": "test_empty_row",
+        "lines": [
+         "def test_empty_row():",
+         "    assert flatten([[], [4, 5]]) == [4, 5]"
+        ]
+       },
+       {
+        "name": "test_nothing",
+        "lines": [
+         "def test_nothing():",
+         "    assert flatten([]) == []"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. Every planted bug (“return [row[0] for row in rows if row]”, “return [x for row in rows[:-1] for x in row]”, “return [x for row in rows[1:] for x in row]”) fails at least one test, and each test passes on its own.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0110b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What makes this checkmark worth trusting?",
+     "context": {
+      "title": "flatten(rows) joins a list of lists into one list, in order.",
+      "code": [
+       "def flatten(rows):",
+       "    return [x for row in rows for x in row]"
+      ],
+      "tests": [
+       {
+        "name": "test_two_rows",
+        "lines": [
+         "def test_two_rows():",
+         "    assert flatten([[1, 2], [3]]) == [1, 2, 3]"
+        ]
+       },
+       {
+        "name": "test_empty_row",
+        "lines": [
+         "def test_empty_row():",
+         "    assert flatten([[], [4, 5]]) == [4, 5]"
+        ]
+       },
+       {
+        "name": "test_nothing",
+        "lines": [
+         "def test_nothing():",
+         "    assert flatten([]) == []"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      },
+      {
+       "label": "A test compares the answer with itself, so it can never fail"
+      },
+      {
+       "label": "A test depends on another test running first"
+      },
+      {
+       "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The tests pin down real answers and the awkward cases; every planted bug fails one.",
+     "pool": "lists-text",
+     "review": true,
+     "moral": "Empty rows and an empty list are the tests that make a green run worth trusting."
+    }
+   ],
+   "difficulty": 5.39,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-12",
+   "level": 5,
+   "serial": 110,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0111",
+   "difficulty": 6.33,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "lists-text",
+   "capstone": false,
+   "date": "2027-03-13",
+   "level": 6,
+   "serial": 111,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "word_length(word) returns the length of a word, remembering each answer in a shared cache.",
+    "code": [
+     "def word_length(word):",
+     "    if word not in cache:",
+     "        cache[word] = len(word)",
+     "    return cache[word]"
+    ],
+    "tests": [
+     {
+      "name": "test_length",
+      "lines": [
+       "def test_length():",
+       "    assert word_length(\"tree\") == 4"
+      ]
+     },
+     {
+      "name": "test_remembers",
+      "lines": [
+       "def test_remembers():",
+       "    assert \"tree\" in cache"
+      ]
+     },
+     {
+      "name": "test_new_word",
+      "lines": [
+       "def test_new_word():",
+       "    assert word_length(\"sky\") == 3"
+      ]
+     }
+    ],
+    "setup": [
+     "cache = {}"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_length",
+     "label": "test_length"
+    },
+    {
+     "test": "test_new_word",
+     "label": "test_new_word"
+    },
+    {
+     "test": "test_remembers",
+     "label": "test_remembers"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The tests share cache. test_remembers only passes because an earlier test already changed it; run on its own, with cache starting fresh, it fails (checked by running each test alone).",
+   "pool": "lists-text",
+   "review": true,
+   "moral": "A test of the cache must fill the cache itself.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0112",
+   "parts": [
+    {
+     "id": "tf-d-0112a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "last_n(xs, n) returns the last n items of a list, for any n from 0 up to its length.",
+      "code": [
+       "def last_n(xs, n):",
+       "    return xs[len(xs) - n:]"
+      ],
+      "tests": [
+       {
+        "name": "test_two",
+        "lines": [
+         "def test_two():",
+         "    assert last_n([1, 2, 3, 4], 2) == [3, 4]"
+        ]
+       },
+       {
+        "name": "test_all",
+        "lines": [
+         "def test_all():",
+         "    assert last_n([5, 6], 2) == [5, 6]"
+        ]
+       },
+       {
+        "name": "test_is_list",
+        "lines": [
+         "def test_is_list():",
+         "    assert isinstance(last_n([1, 2, 3], 1), list)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_is_list",
+       "label": "test_is_list"
+      },
+      {
+       "test": "test_two",
+       "label": "test_two"
+      },
+      {
+       "test": "test_all",
+       "label": "test_all"
+      }
+     ],
+     "answer": 0,
+     "explanation": "test_is_list passed against every bug we planted (“return xs[-n:]”, “return xs[:n]”, “return xs[len(xs) - n + 1:]”), so it proves nothing about the answer. In the same runs, test_two catches “return xs[:n]” and “return xs[len(xs) - n + 1:]”; test_all catches “return xs[len(xs) - n + 1:]”.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0112b",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "last_n(xs, n) returns the last n items of a list, for any n from 0 up to its length.",
+      "code": [
+       "def last_n(xs, n):",
+       "    return xs[len(xs) - n:]"
+      ],
+      "tests": [
+       {
+        "name": "test_two",
+        "lines": [
+         "def test_two():",
+         "    assert last_n([1, 2, 3, 4], 2) == [3, 4]"
+        ]
+       },
+       {
+        "name": "test_all",
+        "lines": [
+         "def test_all():",
+         "    assert last_n([5, 6], 2) == [5, 6]"
+        ]
+       },
+       {
+        "name": "test_is_list",
+        "lines": [
+         "def test_is_list():",
+         "    assert isinstance(last_n([1, 2, 3], 1), list)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "last_n([7, 8, 9], 3)"
+      },
+      {
+       "label": "last_n([5, 6], 2)"
+      },
+      {
+       "label": "last_n([1, 2, 3, 4], 2)"
+      },
+      {
+       "label": "last_n([1, 2, 3], 0)"
+      }
+     ],
+     "answer": 3,
+     "explanation": "With the bug “return xs[-n:]” on line 2, every test still passes, but last_n([1, 2, 3], 0) gives [1, 2, 3] instead of []. The other calls are already tested or give the same answer either way.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0112c",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "last_n(xs, n) returns the last n items of a list, for any n from 0 up to its length.",
+      "code": [
+       "def last_n(xs, n):",
+       "    return xs[len(xs) - n:]"
+      ],
+      "tests": [
+       {
+        "name": "test_two",
+        "lines": [
+         "def test_two():",
+         "    assert last_n([1, 2, 3, 4], 2) == [3, 4]"
+        ]
+       },
+       {
+        "name": "test_all",
+        "lines": [
+         "def test_all():",
+         "    assert last_n([5, 6], 2) == [5, 6]"
+        ]
+       },
+       {
+        "name": "test_is_list",
+        "lines": [
+         "def test_is_list():",
+         "    assert isinstance(last_n([1, 2, 3], 1), list)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return xs[:n]"
+      },
+      {
+       "label": "Line 2: return xs[-n:]"
+      },
+      {
+       "label": "Line 2: return xs[len(xs) - n + 1:]"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “return xs[-n:]”, every test still passes. Run against the others: “return xs[:n]” fails test_two; “return xs[len(xs) - n + 1:]” fails test_two and test_all.",
+     "pool": "lists-text",
+     "review": true,
+     "moral": "Zero is a size too: ask what n = 0 does."
+    }
+   ],
+   "difficulty": 8.49,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "lists-text",
+   "capstone": true,
+   "date": "2027-03-14",
+   "level": "capstone",
+   "serial": 112,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -13879,6 +16499,1085 @@ window.TESTFABLES_BANK = {
    "difficulty": 5,
    "moral": "Free is a price. Test it.",
    "serial": 95,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0096",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "initials(name) returns the first letter of each word in a name, in capitals.",
+    "code": [
+     "def initials(name):",
+     "    return ''.join(w[0].upper() for w in name.split())"
+    ],
+    "tests": [
+     {
+      "name": "test_two_words",
+      "lines": [
+       "def test_two_words():",
+       "    assert initials(\"ada lovelace\") == \"AL\""
+      ]
+     },
+     {
+      "name": "test_capitals",
+      "lines": [
+       "def test_capitals():",
+       "    assert initials(\"Grace Hopper\") == \"GH\""
+      ]
+     },
+     {
+      "name": "test_is_text",
+      "lines": [
+       "def test_is_text():",
+       "    assert isinstance(initials(\"alan turing\"), str)"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Real input has stray spaces in it.",
+   "serial": 96,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0097",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "pad_id(n) writes a whole number with at least four digits, adding zeros in front.",
+    "code": [
+     "def pad_id(n):",
+     "    return str(n).zfill(4)"
+    ],
+    "tests": [
+     {
+      "name": "test_small",
+      "lines": [
+       "def test_small():",
+       "    assert pad_id(7) == \"0007\""
+      ]
+     },
+     {
+      "name": "test_two_digits",
+      "lines": [
+       "def test_two_digits():",
+       "    assert pad_id(42) == \"0042\""
+      ]
+     },
+     {
+      "name": "test_four_long",
+      "lines": [
+       "def test_four_long():",
+       "    assert len(pad_id(1234)) == 4"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: return str(n).zfill(3)"
+    },
+    {
+     "label": "Line 2: return str(n).rjust(4)"
+    },
+    {
+     "label": "Line 2: return str(n).zfill(4)[-4:]"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “return str(n).zfill(4)[-4:]”, every test still passes. Run against the others: “return str(n).zfill(3)” fails test_small and test_two_digits; “return str(n).rjust(4)” fails test_small and test_two_digits.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "“At least four digits” needs a test with five.",
+   "serial": 97,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0098",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "pad_id(n) writes a whole number with at least four digits, adding zeros in front.",
+    "code": [
+     "def pad_id(n):",
+     "    return str(n).zfill(4)"
+    ],
+    "tests": [
+     {
+      "name": "test_small",
+      "lines": [
+       "def test_small():",
+       "    assert pad_id(7) == \"0007\""
+      ]
+     },
+     {
+      "name": "test_two_digits",
+      "lines": [
+       "def test_two_digits():",
+       "    assert pad_id(42) == \"0042\""
+      ]
+     },
+     {
+      "name": "test_four_long",
+      "lines": [
+       "def test_four_long():",
+       "    assert len(pad_id(1234)) == 4"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "“At least four digits” needs a test with five.",
+   "serial": 98,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0099",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "add_task(name) adds a task to a shared to-do list and returns how many tasks there are.",
+    "code": [
+     "def add_task(name):",
+     "    tasks.append(name)",
+     "    return len(tasks)"
+    ],
+    "tests": [
+     {
+      "name": "test_starts_empty",
+      "lines": [
+       "def test_starts_empty():",
+       "    assert tasks == []"
+      ]
+     },
+     {
+      "name": "test_first",
+      "lines": [
+       "def test_first():",
+       "    assert add_task(\"shop\") == 1"
+      ]
+     },
+     {
+      "name": "test_second",
+      "lines": [
+       "def test_second():",
+       "    assert add_task(\"cook\") == 2"
+      ]
+     }
+    ],
+    "setup": [
+     "tasks = []"
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The tests share state, so one passes only because another ran before it.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Each test should build the list it checks.",
+   "serial": 99,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0100",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "unique(xs) removes repeats from a list, keeping the first of each in its original order.",
+    "code": [
+     "def unique(xs):",
+     "    seen = []",
+     "    for x in xs:",
+     "        if x not in seen:",
+     "            seen.append(x)",
+     "    return seen"
+    ],
+    "tests": [
+     {
+      "name": "test_repeats",
+      "lines": [
+       "def test_repeats():",
+       "    assert unique([1, 1, 2]) == [1, 2]"
+      ]
+     },
+     {
+      "name": "test_single",
+      "lines": [
+       "def test_single():",
+       "    assert unique([5]) == [5]"
+      ]
+     },
+     {
+      "name": "test_not_longer",
+      "lines": [
+       "def test_not_longer():",
+       "    assert len(unique([2, 2, 3])) <= 3"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 6: return sorted(seen)"
+    },
+    {
+     "label": "Line 6: return seen[1:]"
+    },
+    {
+     "label": "Line 4: if True:"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “return sorted(seen)”, every test still passes. Run against the others: “if True:” fails test_repeats; “return seen[1:]” fails test_repeats and test_single.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Inputs already in order can never show whether order is kept.",
+   "serial": 100,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0101",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "unique(xs) removes repeats from a list, keeping the first of each in its original order.",
+    "code": [
+     "def unique(xs):",
+     "    seen = []",
+     "    for x in xs:",
+     "        if x not in seen:",
+     "            seen.append(x)",
+     "    return seen"
+    ],
+    "tests": [
+     {
+      "name": "test_repeats",
+      "lines": [
+       "def test_repeats():",
+       "    assert unique([1, 1, 2]) == [1, 2]"
+      ]
+     },
+     {
+      "name": "test_single",
+      "lines": [
+       "def test_single():",
+       "    assert unique([5]) == [5]"
+      ]
+     },
+     {
+      "name": "test_not_longer",
+      "lines": [
+       "def test_not_longer():",
+       "    assert len(unique([2, 2, 3])) <= 3"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "The inputs are too convenient: a wrong formula gives the same answers"
+    },
+    {
+     "label": "A test depends on another test running first"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The inputs make a wrong formula agree with the right one, so its mistake never shows.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Inputs already in order can never show whether order is kept.",
+   "serial": 101,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0102",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "count_word(text, word) counts how often word appears as a whole word, ignoring capitals.",
+    "code": [
+     "def count_word(text, word):",
+     "    return text.lower().split().count(word.lower())"
+    ],
+    "tests": [
+     {
+      "name": "test_twice",
+      "lines": [
+       "def test_twice():",
+       "    assert count_word(\"the cat and the hat\", \"the\") == 2"
+      ]
+     },
+     {
+      "name": "test_capital",
+      "lines": [
+       "def test_capital():",
+       "    assert count_word(\"The end\", \"the\") == 1"
+      ]
+     },
+     {
+      "name": "test_whole_number",
+      "lines": [
+       "def test_whole_number():",
+       "    assert isinstance(count_word(\"a cat\", \"cat\"), int)"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "The inputs are too convenient: a wrong formula gives the same answers"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The inputs make a wrong formula agree with the right one, so its mistake never shows.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Test a word that hides inside another word.",
+   "serial": 102,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0103",
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "shorten(text, limit) returns text unchanged if it fits in limit characters; otherwise its first limit - 3 characters and \"...\".",
+    "code": [
+     "def shorten(text, limit):",
+     "    if len(text) <= limit:",
+     "        return text",
+     "    return text[:limit - 3] + \"...\""
+    ],
+    "tests": [
+     {
+      "name": "test_long",
+      "lines": [
+       "def test_long():",
+       "    assert shorten(\"hello world\", 8) == \"hello...\""
+      ]
+     },
+     {
+      "name": "test_length",
+      "lines": [
+       "def test_length():",
+       "    assert len(shorten(\"abcdefghij\", 6)) == 6"
+      ]
+     },
+     {
+      "name": "test_fits",
+      "lines": [
+       "def test_fits():",
+       "    assert shorten(\"hi\", 10) == \"hi\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_length",
+     "label": "test_length"
+    },
+    {
+     "test": "test_fits",
+     "label": "test_fits"
+    },
+    {
+     "test": "test_long",
+     "label": "test_long"
+    }
+   ],
+   "answer": 1,
+   "explanation": "test_fits passed against every bug we planted (“if len(text) < limit:”, “return text[:limit] + \"...\"”, “return text[:limit - 3]”), so it proves nothing about the answer. In the same runs, test_long catches “return text[:limit] + \"...\"” and “return text[:limit - 3]”; test_length catches “return text[:limit] + \"...\"” and “return text[:limit - 3]”.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Test the text that fits exactly.",
+   "serial": 103,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0104",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "shorten(text, limit) returns text unchanged if it fits in limit characters; otherwise its first limit - 3 characters and \"...\".",
+    "code": [
+     "def shorten(text, limit):",
+     "    if len(text) <= limit:",
+     "        return text",
+     "    return text[:limit - 3] + \"...\""
+    ],
+    "tests": [
+     {
+      "name": "test_long",
+      "lines": [
+       "def test_long():",
+       "    assert shorten(\"hello world\", 8) == \"hello...\""
+      ]
+     },
+     {
+      "name": "test_length",
+      "lines": [
+       "def test_length():",
+       "    assert len(shorten(\"abcdefghij\", 6)) == 6"
+      ]
+     },
+     {
+      "name": "test_fits",
+      "lines": [
+       "def test_fits():",
+       "    assert shorten(\"hi\", 10) == \"hi\""
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Test the text that fits exactly.",
+   "serial": 104,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0105",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "is_palindrome(text) says whether text reads the same backward, ignoring capitals and spaces.",
+    "code": [
+     "def is_palindrome(text):",
+     "    s = text.lower().replace(\" \", \"\")",
+     "    return s == s[::-1]"
+    ],
+    "tests": [
+     {
+      "name": "test_level",
+      "lines": [
+       "def test_level():",
+       "    assert is_palindrome(\"Level\")"
+      ]
+     },
+     {
+      "name": "test_not",
+      "lines": [
+       "def test_not():",
+       "    assert not is_palindrome(\"abca\")"
+      ]
+     },
+     {
+      "name": "test_racecar",
+      "lines": [
+       "def test_racecar():",
+       "    assert is_palindrome(\"racecar\")"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test depends on another test running first"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Every promise in the description needs a test, the spaces included.",
+   "serial": 105,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0106",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "note(message) adds a message in capitals to a shared log and returns the whole log, joined by \" | \".",
+    "code": [
+     "def note(message):",
+     "    log.append(message.upper())",
+     "    return \" | \".join(log)"
+    ],
+    "tests": [
+     {
+      "name": "test_clean",
+      "lines": [
+       "def test_clean():",
+       "    assert log == []"
+      ]
+     },
+     {
+      "name": "test_one",
+      "lines": [
+       "def test_one():",
+       "    assert note(\"start\") == \"START\""
+      ]
+     },
+     {
+      "name": "test_two",
+      "lines": [
+       "def test_two():",
+       "    assert note(\"stop\") == \"START | STOP\""
+      ]
+     }
+    ],
+    "setup": [
+     "log = []"
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The tests share state, so one passes only because another ran before it.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "A log remembers every test that wrote to it.",
+   "serial": 106,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0107",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "tally(word) adds one to a shared count for the word, ignoring capitals, and returns the new count.",
+    "code": [
+     "def tally(word):",
+     "    w = word.lower()",
+     "    counts[w] = counts.get(w, 0) + 1",
+     "    return counts[w]"
+    ],
+    "tests": [
+     {
+      "name": "test_first",
+      "lines": [
+       "def test_first():",
+       "    assert tally(\"Yes\") == 1"
+      ]
+     },
+     {
+      "name": "test_other",
+      "lines": [
+       "def test_other():",
+       "    assert tally(\"no\") == 1"
+      ]
+     },
+     {
+      "name": "test_again",
+      "lines": [
+       "def test_again():",
+       "    assert tally(\"YES\") == 2"
+      ]
+     }
+    ],
+    "setup": [
+     "counts = {}"
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The tests share state, so one passes only because another ran before it.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "A count of 2 means some other test counted 1.",
+   "serial": 107,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0108",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "chunks(xs, size) splits a list into pieces of the given size; the last piece may be shorter.",
+    "code": [
+     "def chunks(xs, size):",
+     "    out = []",
+     "    for i in range(0, len(xs), size):",
+     "        out.append(xs[i:i + size])",
+     "    return out"
+    ],
+    "tests": [
+     {
+      "name": "test_even",
+      "lines": [
+       "def test_even():",
+       "    assert chunks([1, 2, 3, 4], 2) == [[1, 2], [3, 4]]"
+      ]
+     },
+     {
+      "name": "test_count",
+      "lines": [
+       "def test_count():",
+       "    assert len(chunks([1, 2, 3, 4, 5, 6], 3)) == 2"
+      ]
+     },
+     {
+      "name": "test_lists",
+      "lines": [
+       "def test_lists():",
+       "    assert all(isinstance(c, list) for c in chunks([9, 8, 7, 6], 2))"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "The inputs are too convenient: a wrong formula gives the same answers"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The inputs make a wrong formula agree with the right one, so its mistake never shows.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "Lists that divide evenly never show you the leftover piece.",
+   "serial": 108,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0109",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "median(xs) returns the middle value of a non-empty list, or the average of the two middle values when its length is even.",
+    "code": [
+     "def median(xs):",
+     "    s = sorted(xs)",
+     "    n = len(s)",
+     "    if n % 2 == 1:",
+     "        return s[n // 2]",
+     "    return (s[n // 2 - 1] + s[n // 2]) / 2"
+    ],
+    "tests": [
+     {
+      "name": "test_odd",
+      "lines": [
+       "def test_odd():",
+       "    assert median([1, 2, 3]) == 2"
+      ]
+     },
+     {
+      "name": "test_even",
+      "lines": [
+       "def test_even():",
+       "    assert median([1, 2, 3, 4]) == 2.5"
+      ]
+     },
+     {
+      "name": "test_all_same",
+      "lines": [
+       "def test_all_same():",
+       "    assert median([4, 4, 4]) == 4"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "The inputs are too convenient: a wrong formula gives the same answers"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test depends on another test running first"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The inputs make a wrong formula agree with the right one, so its mistake never shows.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "Sorted test data never checks the sort.",
+   "serial": 109,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0110",
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "rotate(xs, k) moves the last k items of a list to the front; k may be larger than the list.",
+    "code": [
+     "def rotate(xs, k):",
+     "    if not xs:",
+     "        return []",
+     "    k = k % len(xs)",
+     "    return xs[-k:] + xs[:-k]"
+    ],
+    "tests": [
+     {
+      "name": "test_one",
+      "lines": [
+       "def test_one():",
+       "    assert rotate([1, 2, 3], 1) == [3, 1, 2]"
+      ]
+     },
+     {
+      "name": "test_empty",
+      "lines": [
+       "def test_empty():",
+       "    assert rotate([], 2) == []"
+      ]
+     },
+     {
+      "name": "test_same_items",
+      "lines": [
+       "def test_same_items():",
+       "    assert sorted(rotate([1, 2, 3, 4], 2)) == [1, 2, 3, 4]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "rotate([1, 2, 3], 3)"
+    },
+    {
+     "label": "rotate([1, 2, 3], 4)"
+    },
+    {
+     "label": "rotate([1, 2, 3], 1)"
+    },
+    {
+     "label": "rotate([], 2)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With the bug “k = min(k, len(xs))” on line 4, every test still passes, but rotate([1, 2, 3], 4) gives [1, 2, 3] instead of [3, 1, 2]. The other calls are already tested or give the same answer either way.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "Wrapping around is the part of a rotation that needs a test.",
+   "serial": 110,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0111",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "rotate(xs, k) moves the last k items of a list to the front; k may be larger than the list.",
+    "code": [
+     "def rotate(xs, k):",
+     "    if not xs:",
+     "        return []",
+     "    k = k % len(xs)",
+     "    return xs[-k:] + xs[:-k]"
+    ],
+    "tests": [
+     {
+      "name": "test_one",
+      "lines": [
+       "def test_one():",
+       "    assert rotate([1, 2, 3], 1) == [3, 1, 2]"
+      ]
+     },
+     {
+      "name": "test_empty",
+      "lines": [
+       "def test_empty():",
+       "    assert rotate([], 2) == []"
+      ]
+     },
+     {
+      "name": "test_same_items",
+      "lines": [
+       "def test_same_items():",
+       "    assert sorted(rotate([1, 2, 3, 4], 2)) == [1, 2, 3, 4]"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "Wrapping around is the part of a rotation that needs a test.",
+   "serial": 111,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0112",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "merge(a, b) combines two sorted lists into one sorted list.",
+    "code": [
+     "def merge(a, b):",
+     "    out = []",
+     "    i = j = 0",
+     "    while i < len(a) and j < len(b):",
+     "        if a[i] <= b[j]:",
+     "            out.append(a[i]); i += 1",
+     "        else:",
+     "            out.append(b[j]); j += 1",
+     "    return out + a[i:] + b[j:]"
+    ],
+    "tests": [
+     {
+      "name": "test_interleave",
+      "lines": [
+       "def test_interleave():",
+       "    assert merge([1, 4], [2, 3]) == [1, 2, 3, 4]"
+      ]
+     },
+     {
+      "name": "test_b_first",
+      "lines": [
+       "def test_b_first():",
+       "    assert merge([5, 6], [1, 2]) == [1, 2, 5, 6]"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 9: return out + b[j:]"
+    },
+    {
+     "label": "Line 9: return out + a[i:]"
+    },
+    {
+     "label": "Line 5: if a[i] >= b[j]:"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With “return out + a[i:]”, every test still passes. Run against the others: “return out + b[j:]” fails test_interleave and test_b_first; “if a[i] >= b[j]:” fails test_interleave and test_b_first.",
+   "pool": "lists-text",
+   "review": true,
+   "concept": "lists-text",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "Whichever list runs out first, test the other one running out too.",
+   "serial": 112,
    "puzzleVersion": 1
   }
  ]

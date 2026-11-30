@@ -77,6 +77,7 @@
         independence: 'Order and shared state',
         numerical: 'Numbers and tolerances',
         acceptance: 'What the user asked for',
+        'lists-text': 'Lists and text',
       },
       help: `
         <h2>How to play</h2>

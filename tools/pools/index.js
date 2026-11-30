@@ -4,5 +4,6 @@
 const POOLS = [
   require('./numerical.js'),
   require('./acceptance.js'),
+  require('./lists-text.js'),
 ];
 module.exports = { POOLS };

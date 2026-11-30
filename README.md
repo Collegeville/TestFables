@@ -40,6 +40,7 @@ Later material comes in **pools**, one file each in `tools/pools/`. A pool is dr
 
 1. **Numerical:** tolerances, rounding, and inputs where arithmetic surprises people. Marked for review.
 2. **Acceptance:** does the suite test what the user asked for, all of it, and nothing else? Each request has a version of the code that breaks it and nothing else, so “no test checks this” is something the build runs. Marked for review.
+3. **Lists and text:** slices off by one, empty and exact-fit inputs, duplicates, order, ties, capitals and stray spaces. Marked for review.
 
 ## Phases
 
