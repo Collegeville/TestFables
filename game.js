@@ -68,6 +68,7 @@
       year: 2026,
       maxAttempts: 2,
       url: 'https://collegeville.github.io/TestFables/',
+      feedbackUrl: 'https://github.com/Collegeville/TestFables/issues/new?title=Puzzle%20{id}%20({serial})', // problem reports, from every puzzle
       version: window.TESTFABLES_BANK.version, // stamped by the publish; none when opened from disk
       conceptLabels: {
         expected: 'What a test checks',
