@@ -10655,6 +10655,2664 @@ window.TESTFABLES_BANK = {
    "level": "capstone",
    "serial": 112,
    "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0113",
+   "difficulty": 1.29,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-15",
+   "level": 1,
+   "serial": 113,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "is_leap(year) says whether a year is a leap year: divisible by 4, except centuries, except every 400 years.",
+    "code": [
+     "def is_leap(year):",
+     "    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)"
+    ],
+    "tests": [
+     {
+      "name": "test_2023",
+      "lines": [
+       "def test_2023():",
+       "    assert not is_leap(2023)"
+      ]
+     },
+     {
+      "name": "test_1900",
+      "lines": [
+       "def test_1900():",
+       "    assert not is_leap(1900)"
+      ]
+     },
+     {
+      "name": "test_yes_or_no",
+      "lines": [
+       "def test_yes_or_no():",
+       "    assert isinstance(is_leap(1996), bool)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "is_leap(1900)"
+    },
+    {
+     "label": "is_leap(2023)"
+    },
+    {
+     "label": "is_leap(2000)"
+    },
+    {
+     "label": "is_leap(2024)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With the bug “return year % 4 == 0 and year % 100 != 0” on line 2, every test still passes, but is_leap(2000) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Each exception in a chain needs its own test, the last one too.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0114",
+   "difficulty": 2.37,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-16",
+   "level": 2,
+   "serial": 114,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "sign(x) returns 1 for a positive number, -1 for a negative one, and 0 for zero.",
+    "code": [
+     "def sign(x):",
+     "    if x > 0:",
+     "        return 1",
+     "    if x < 0:",
+     "        return -1",
+     "    return 0"
+    ],
+    "tests": [
+     {
+      "name": "test_positive",
+      "lines": [
+       "def test_positive():",
+       "    assert sign(5) == 1"
+      ]
+     },
+     {
+      "name": "test_negative",
+      "lines": [
+       "def test_negative():",
+       "    assert sign(-3) == -1"
+      ]
+     },
+     {
+      "name": "test_whole",
+      "lines": [
+       "def test_whole():",
+       "    assert isinstance(sign(2), int)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_whole",
+     "label": "test_whole"
+    },
+    {
+     "test": "test_positive",
+     "label": "test_positive"
+    },
+    {
+     "test": "test_negative",
+     "label": "test_negative"
+    }
+   ],
+   "answer": 0,
+   "explanation": "test_whole passed against every bug we planted (“if x <= 0:”, “return -1”, “return 0”), so it proves nothing about the answer. In the same runs, test_positive catches “return -1”; test_negative catches “return 0”.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Zero is on neither side; give it its own test.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0115",
+   "difficulty": 3.29,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-17",
+   "level": 3,
+   "serial": 115,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "age_of(person) returns the \"age\" in a dictionary, or None when it has no age.",
+    "code": [
+     "def age_of(person):",
+     "    return person.get(\"age\")"
+    ],
+    "tests": [
+     {
+      "name": "test_age",
+      "lines": [
+       "def test_age():",
+       "    assert age_of({\"age\": 30}) == 30"
+      ]
+     },
+     {
+      "name": "test_with_name",
+      "lines": [
+       "def test_with_name():",
+       "    assert age_of({\"name\": \"Ana\", \"age\": 7}) == 7"
+      ]
+     },
+     {
+      "name": "test_no_change",
+      "lines": [
+       "def test_no_change():",
+       "    p = {\"age\": 4}",
+       "    age_of(p)",
+       "    assert p == {\"age\": 4}"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: return person.get(\"name\")"
+    },
+    {
+     "label": "Line 2: return person[\"age\"]"
+    },
+    {
+     "label": "Line 2: return list(person.values())[0]"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With “return person[\"age\"]”, every test still passes. Run against the others: “return person.get(\"name\")” fails test_age and test_with_name; “return list(person.values())[0]” fails test_with_name.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "A missing key is the case to try first.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0116",
+   "difficulty": 4.19,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-18",
+   "level": 4,
+   "serial": 116,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in is_even?",
+   "context": {
+    "title": "is_even(n) says whether a whole number, positive, negative or zero, is even.",
+    "code": [
+     "def is_even(n):",
+     "    return n % 2 == 0"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_zero",
+     "label": "test_zero",
+     "lines": [
+      "def test_zero():",
+      "    assert is_even(0)"
+     ]
+    },
+    {
+     "test": "test_minus_two",
+     "label": "test_minus_two",
+     "lines": [
+      "def test_minus_two():",
+      "    assert is_even(-2)"
+     ]
+    },
+    {
+     "test": "test_four",
+     "label": "test_four",
+     "lines": [
+      "def test_four():",
+      "    assert is_even(4)"
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "Run against 3 likely bugs (“return n % 2 == 0 and n > 0”, “return n % 2 == 1”, “return n in (0, 2, 4, 6, 8)”): test_four catches 1, test_zero catches 2, test_minus_two catches 3. test_minus_two catches the most.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Negative numbers are numbers too: one -2 checks three bugs.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0117",
+   "parts": [
+    {
+     "id": "tf-d-0117a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "largest(xs) returns the largest number in a list, or None for an empty list.",
+      "code": [
+       "def largest(xs):",
+       "    if not xs:",
+       "        return None",
+       "    best = xs[0]",
+       "    for x in xs[1:]:",
+       "        if x > best:",
+       "            best = x",
+       "    return best"
+      ],
+      "tests": [
+       {
+        "name": "test_mixed",
+        "lines": [
+         "def test_mixed():",
+         "    assert largest([3, 9, 2]) == 9"
+        ]
+       },
+       {
+        "name": "test_empty",
+        "lines": [
+         "def test_empty():",
+         "    assert largest([]) is None"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Not yet. A planted bug, “best = 0”, passes every test.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0117b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What is the main reason not to trust it?",
+     "context": {
+      "title": "largest(xs) returns the largest number in a list, or None for an empty list.",
+      "code": [
+       "def largest(xs):",
+       "    if not xs:",
+       "        return None",
+       "    best = xs[0]",
+       "    for x in xs[1:]:",
+       "        if x > best:",
+       "            best = x",
+       "    return best"
+      ],
+      "tests": [
+       {
+        "name": "test_mixed",
+        "lines": [
+         "def test_mixed():",
+         "    assert largest([3, 9, 2]) == 9"
+        ]
+       },
+       {
+        "name": "test_empty",
+        "lines": [
+         "def test_empty():",
+         "    assert largest([]) is None"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "A test only runs the code; it never checks the answer"
+      },
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      },
+      {
+       "label": "A test compares the answer with itself, so it can never fail"
+      },
+      {
+       "label": "The inputs are too convenient: a wrong formula gives the same answers"
+      }
+     ],
+     "answer": 3,
+     "explanation": "The inputs make a wrong formula agree with the right one, so its mistake never shows.",
+     "pool": "conditions",
+     "review": true,
+     "moral": "Starting from 0 only works while every number is positive."
+    }
+   ],
+   "difficulty": 5.46,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 2,
+    "codeLines": 8
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-19",
+   "level": 5,
+   "serial": 117,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0118",
+   "difficulty": 6.31,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 3
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-20",
+   "level": 6,
+   "serial": 118,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "try_login(user) counts each try in a shared record and allows at most three tries per user.",
+    "code": [
+     "def try_login(user):",
+     "    tries[user] = tries.get(user, 0) + 1",
+     "    return tries[user] <= 3"
+    ],
+    "tests": [
+     {
+      "name": "test_first",
+      "lines": [
+       "def test_first():",
+       "    assert try_login(\"ana\") is True"
+      ]
+     },
+     {
+      "name": "test_second",
+      "lines": [
+       "def test_second():",
+       "    assert try_login(\"ana\") is True"
+      ]
+     },
+     {
+      "name": "test_locked",
+      "lines": [
+       "def test_locked():",
+       "    try_login(\"ana\")",
+       "    assert try_login(\"ana\") is False"
+      ]
+     }
+    ],
+    "setup": [
+     "tries = {}"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_second",
+     "label": "test_second"
+    },
+    {
+     "test": "test_first",
+     "label": "test_first"
+    },
+    {
+     "test": "test_locked",
+     "label": "test_locked"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The tests share tries. test_locked only passes because an earlier test already changed it; run on its own, with tries starting fresh, it fails (checked by running each test alone).",
+   "pool": "conditions",
+   "review": true,
+   "moral": "A lockout test must make every try itself.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0119",
+   "parts": [
+    {
+     "id": "tf-d-0119a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "greet(name) returns \"Hello, \" + name + \"!\", or \"Hello, friend!\" when name is empty or None.",
+      "code": [
+       "def greet(name):",
+       "    if not name:",
+       "        name = \"friend\"",
+       "    return \"Hello, \" + name + \"!\""
+      ],
+      "tests": [
+       {
+        "name": "test_name",
+        "lines": [
+         "def test_name():",
+         "    assert greet(\"Ana\") == \"Hello, Ana!\""
+        ]
+       },
+       {
+        "name": "test_none",
+        "lines": [
+         "def test_none():",
+         "    assert greet(None) == \"Hello, friend!\""
+        ]
+       },
+       {
+        "name": "test_hello",
+        "lines": [
+         "def test_hello():",
+         "    assert greet(\"Bo\").startswith(\"Hello\")"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_none",
+       "label": "test_none"
+      },
+      {
+       "test": "test_hello",
+       "label": "test_hello"
+      },
+      {
+       "test": "test_name",
+       "label": "test_name"
+      }
+     ],
+     "answer": 1,
+     "explanation": "test_hello passed against every bug we planted (“if name is None:”, “if name == \"nobody\":”, “return \"Hello, \" + name”), so it proves nothing about the answer. In the same runs, test_name catches “return \"Hello, \" + name”; test_none catches “if name == \"nobody\":” and “return \"Hello, \" + name”.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0119b",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "greet(name) returns \"Hello, \" + name + \"!\", or \"Hello, friend!\" when name is empty or None.",
+      "code": [
+       "def greet(name):",
+       "    if not name:",
+       "        name = \"friend\"",
+       "    return \"Hello, \" + name + \"!\""
+      ],
+      "tests": [
+       {
+        "name": "test_name",
+        "lines": [
+         "def test_name():",
+         "    assert greet(\"Ana\") == \"Hello, Ana!\""
+        ]
+       },
+       {
+        "name": "test_none",
+        "lines": [
+         "def test_none():",
+         "    assert greet(None) == \"Hello, friend!\""
+        ]
+       },
+       {
+        "name": "test_hello",
+        "lines": [
+         "def test_hello():",
+         "    assert greet(\"Bo\").startswith(\"Hello\")"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "greet(\"\")"
+      },
+      {
+       "label": "greet(\"Bo\")"
+      },
+      {
+       "label": "greet(None)"
+      },
+      {
+       "label": "greet(\"Ana\")"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With the bug “if name is None:” on line 2, every test still passes, but greet(\"\") gives 'Hello, !' instead of 'Hello, friend!'. The other calls are already tested or give the same answer either way.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0119c",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "greet(name) returns \"Hello, \" + name + \"!\", or \"Hello, friend!\" when name is empty or None.",
+      "code": [
+       "def greet(name):",
+       "    if not name:",
+       "        name = \"friend\"",
+       "    return \"Hello, \" + name + \"!\""
+      ],
+      "tests": [
+       {
+        "name": "test_name",
+        "lines": [
+         "def test_name():",
+         "    assert greet(\"Ana\") == \"Hello, Ana!\""
+        ]
+       },
+       {
+        "name": "test_none",
+        "lines": [
+         "def test_none():",
+         "    assert greet(None) == \"Hello, friend!\""
+        ]
+       },
+       {
+        "name": "test_hello",
+        "lines": [
+         "def test_hello():",
+         "    assert greet(\"Bo\").startswith(\"Hello\")"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 4: return \"Hello, \" + name"
+      },
+      {
+       "label": "Line 2: if name == \"nobody\":"
+      },
+      {
+       "label": "Line 2: if name is None:"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With “if name is None:”, every test still passes. Run against the others: “if name == \"nobody\":” fails test_none; “return \"Hello, \" + name” fails test_name and test_none.",
+     "pool": "conditions",
+     "review": true,
+     "moral": "Empty and missing are different inputs; test both."
+    }
+   ],
+   "difficulty": 8.53,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "conditions",
+   "capstone": true,
+   "date": "2027-03-21",
+   "level": "capstone",
+   "serial": 119,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0120",
+   "difficulty": 1.37,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-22",
+   "level": 1,
+   "serial": 120,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "clamp(x, low, high) keeps x between low and high: below low gives low, above high gives high.",
+    "code": [
+     "def clamp(x, low, high):",
+     "    if x < low:",
+     "        return low",
+     "    if x > high:",
+     "        return high",
+     "    return x"
+    ],
+    "tests": [
+     {
+      "name": "test_below",
+      "lines": [
+       "def test_below():",
+       "    assert clamp(-5, 0, 10) == 0"
+      ]
+     },
+     {
+      "name": "test_inside",
+      "lines": [
+       "def test_inside():",
+       "    assert clamp(5, 0, 10) == 5"
+      ]
+     },
+     {
+      "name": "test_in_range",
+      "lines": [
+       "def test_in_range():",
+       "    assert 0 <= clamp(7, 0, 10) <= 10"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "clamp(5, 0, 10)"
+    },
+    {
+     "label": "clamp(15, 0, 10)"
+    },
+    {
+     "label": "clamp(10, 0, 10)"
+    },
+    {
+     "label": "clamp(-5, 0, 10)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With the bug “if x > high + 10:” on line 4, every test still passes, but clamp(15, 0, 10) gives 15 instead of 10. The other calls are already tested or give the same answer either way.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Two limits, two tests: check both sides.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0121",
+   "difficulty": 2.37,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-23",
+   "level": 2,
+   "serial": 121,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "grade(score) returns \"A\" for 90 or more, \"B\" for 80 or more, and \"C\" otherwise.",
+    "code": [
+     "def grade(score):",
+     "    if score >= 90:",
+     "        return \"A\"",
+     "    if score >= 80:",
+     "        return \"B\"",
+     "    return \"C\""
+    ],
+    "tests": [
+     {
+      "name": "test_a",
+      "lines": [
+       "def test_a():",
+       "    assert grade(95) == \"A\""
+      ]
+     },
+     {
+      "name": "test_b",
+      "lines": [
+       "def test_b():",
+       "    assert grade(85) == \"B\""
+      ]
+     },
+     {
+      "name": "test_is_text",
+      "lines": [
+       "def test_is_text():",
+       "    assert isinstance(grade(50), str)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_a",
+     "label": "test_a"
+    },
+    {
+     "test": "test_b",
+     "label": "test_b"
+    },
+    {
+     "test": "test_is_text",
+     "label": "test_is_text"
+    }
+   ],
+   "answer": 2,
+   "explanation": "test_is_text passed against every bug we planted (“if score > 80:”, “return \"C\"”, “return \"B\"”), so it proves nothing about the answer. In the same runs, test_a catches “return \"B\"”; test_b catches “return \"C\"”.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Every cutoff needs a test right on it.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0122",
+   "difficulty": 3.26,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 2,
+    "codeLines": 3
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-24",
+   "level": 3,
+   "serial": 122,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "first_word(text) returns the first word of text, or \"\" when there are no words.",
+    "code": [
+     "def first_word(text):",
+     "    words = text.split()",
+     "    return words[0] if words else \"\""
+    ],
+    "tests": [
+     {
+      "name": "test_two",
+      "lines": [
+       "def test_two():",
+       "    assert first_word(\"hello world\") == \"hello\""
+      ]
+     },
+     {
+      "name": "test_one",
+      "lines": [
+       "def test_one():",
+       "    assert first_word(\"hi\") == \"hi\""
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: words = list(text)"
+    },
+    {
+     "label": "Line 3: return words[0]"
+    },
+    {
+     "label": "Line 3: return words[-1] if words else \"\""
+    }
+   ],
+   "answer": 1,
+   "explanation": "With “return words[0]”, every test still passes. Run against the others: “words = list(text)” fails test_two and test_one; “return words[-1] if words else \"\"” fails test_two.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Empty text is the first input to try.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0123",
+   "difficulty": 4.19,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-25",
+   "level": 4,
+   "serial": 123,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in setting?",
+   "context": {
+    "title": "setting(options, key, default) returns options[key] if the key is there, even if its value is 0, and default otherwise.",
+    "code": [
+     "def setting(options, key, default):",
+     "    return options.get(key, default)"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_missing",
+     "label": "test_missing",
+     "lines": [
+      "def test_missing():",
+      "    assert setting({}, \"size\", 1) == 1"
+     ]
+    },
+    {
+     "test": "test_zero",
+     "label": "test_zero",
+     "lines": [
+      "def test_zero():",
+      "    assert setting({\"size\": 0}, \"size\", 1) == 0"
+     ]
+    },
+    {
+     "test": "test_found",
+     "label": "test_found",
+     "lines": [
+      "def test_found():",
+      "    assert setting({\"size\": 3}, \"size\", 1) == 3"
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "Run against 3 likely bugs (“return options.get(key) or default”, “return default”, “return options.get(key)”): test_found catches 1, test_missing catches 1, test_zero catches 2. test_zero catches the most.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "A stored 0 is the value that \"or default\" throws away.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0124",
+   "parts": [
+    {
+     "id": "tf-d-0124a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "next_ticket() returns the next ticket number from a shared counter, starting at 1.",
+      "code": [
+       "def next_ticket():",
+       "    counter[0] += 1",
+       "    return counter[0]"
+      ],
+      "tests": [
+       {
+        "name": "test_first",
+        "lines": [
+         "def test_first():",
+         "    assert next_ticket() == 1"
+        ]
+       },
+       {
+        "name": "test_second",
+        "lines": [
+         "def test_second():",
+         "    assert next_ticket() == 2"
+        ]
+       },
+       {
+        "name": "test_positive",
+        "lines": [
+         "def test_positive():",
+         "    assert next_ticket() > 0"
+        ]
+       }
+      ],
+      "setup": [
+       "counter = [0]"
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Not yet. test_second fails when run on its own.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0124b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What is the main reason not to trust it?",
+     "context": {
+      "title": "next_ticket() returns the next ticket number from a shared counter, starting at 1.",
+      "code": [
+       "def next_ticket():",
+       "    counter[0] += 1",
+       "    return counter[0]"
+      ],
+      "tests": [
+       {
+        "name": "test_first",
+        "lines": [
+         "def test_first():",
+         "    assert next_ticket() == 1"
+        ]
+       },
+       {
+        "name": "test_second",
+        "lines": [
+         "def test_second():",
+         "    assert next_ticket() == 2"
+        ]
+       },
+       {
+        "name": "test_positive",
+        "lines": [
+         "def test_positive():",
+         "    assert next_ticket() > 0"
+        ]
+       }
+      ],
+      "setup": [
+       "counter = [0]"
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      },
+      {
+       "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+      },
+      {
+       "label": "A test depends on another test running first"
+      },
+      {
+       "label": "A test only runs the code; it never checks the answer"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The tests share state, so one passes only because another ran before it.",
+     "pool": "conditions",
+     "review": true,
+     "moral": "A ticket number depends on every ticket before it."
+    }
+   ],
+   "difficulty": 5.41,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 3,
+    "codeLines": 3
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-26",
+   "level": 5,
+   "serial": 124,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0125",
+   "difficulty": 6.35,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-27",
+   "level": 6,
+   "serial": 125,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "first_time(name) returns True the first time a name is seen and False after that, using a shared set.",
+    "code": [
+     "def first_time(name):",
+     "    if name in seen:",
+     "        return False",
+     "    seen.add(name)",
+     "    return True"
+    ],
+    "tests": [
+     {
+      "name": "test_new",
+      "lines": [
+       "def test_new():",
+       "    assert first_time(\"ana\") is True"
+      ]
+     },
+     {
+      "name": "test_again",
+      "lines": [
+       "def test_again():",
+       "    assert first_time(\"ana\") is False"
+      ]
+     },
+     {
+      "name": "test_other",
+      "lines": [
+       "def test_other():",
+       "    assert first_time(\"bo\") is True"
+      ]
+     }
+    ],
+    "setup": [
+     "seen = set()"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_new",
+     "label": "test_new"
+    },
+    {
+     "test": "test_again",
+     "label": "test_again"
+    },
+    {
+     "test": "test_other",
+     "label": "test_other"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The tests share seen. test_again only passes because an earlier test already changed it; run on its own, with seen starting fresh, it fails (checked by running each test alone).",
+   "pool": "conditions",
+   "review": true,
+   "moral": "A test that says \"again\" needs its own first time.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0126",
+   "parts": [
+    {
+     "id": "tf-d-0126a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "describe(temp) returns \"hot\" above 30 degrees, \"warm\" above 20, and \"cool\" otherwise.",
+      "code": [
+       "def describe(temp):",
+       "    if temp > 30:",
+       "        return \"hot\"",
+       "    elif temp > 20:",
+       "        return \"warm\"",
+       "    return \"cool\""
+      ],
+      "tests": [
+       {
+        "name": "test_hot",
+        "lines": [
+         "def test_hot():",
+         "    assert describe(35) == \"hot\""
+        ]
+       },
+       {
+        "name": "test_cool",
+        "lines": [
+         "def test_cool():",
+         "    assert describe(10) == \"cool\""
+        ]
+       },
+       {
+        "name": "test_a_word",
+        "lines": [
+         "def test_a_word():",
+         "    assert describe(18) in (\"hot\", \"warm\", \"cool\")"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_a_word",
+       "label": "test_a_word"
+      },
+      {
+       "test": "test_cool",
+       "label": "test_cool"
+      },
+      {
+       "test": "test_hot",
+       "label": "test_hot"
+      }
+     ],
+     "answer": 0,
+     "explanation": "test_a_word passed against every bug we planted (“if temp > 20:”, “elif temp > 0:”, “return \"warm\"”), so it proves nothing about the answer. In the same runs, test_hot catches “return \"warm\"”; test_cool catches “elif temp > 0:”.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0126b",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "describe(temp) returns \"hot\" above 30 degrees, \"warm\" above 20, and \"cool\" otherwise.",
+      "code": [
+       "def describe(temp):",
+       "    if temp > 30:",
+       "        return \"hot\"",
+       "    elif temp > 20:",
+       "        return \"warm\"",
+       "    return \"cool\""
+      ],
+      "tests": [
+       {
+        "name": "test_hot",
+        "lines": [
+         "def test_hot():",
+         "    assert describe(35) == \"hot\""
+        ]
+       },
+       {
+        "name": "test_cool",
+        "lines": [
+         "def test_cool():",
+         "    assert describe(10) == \"cool\""
+        ]
+       },
+       {
+        "name": "test_a_word",
+        "lines": [
+         "def test_a_word():",
+         "    assert describe(18) in (\"hot\", \"warm\", \"cool\")"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "describe(25)"
+      },
+      {
+       "label": "describe(35)"
+      },
+      {
+       "label": "describe(10)"
+      },
+      {
+       "label": "describe(40)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With the bug “if temp > 20:” on line 2, every test still passes, but describe(25) gives 'hot' instead of 'warm'. The other calls are already tested or give the same answer either way.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0126c",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "describe(temp) returns \"hot\" above 30 degrees, \"warm\" above 20, and \"cool\" otherwise.",
+      "code": [
+       "def describe(temp):",
+       "    if temp > 30:",
+       "        return \"hot\"",
+       "    elif temp > 20:",
+       "        return \"warm\"",
+       "    return \"cool\""
+      ],
+      "tests": [
+       {
+        "name": "test_hot",
+        "lines": [
+         "def test_hot():",
+         "    assert describe(35) == \"hot\""
+        ]
+       },
+       {
+        "name": "test_cool",
+        "lines": [
+         "def test_cool():",
+         "    assert describe(10) == \"cool\""
+        ]
+       },
+       {
+        "name": "test_a_word",
+        "lines": [
+         "def test_a_word():",
+         "    assert describe(18) in (\"hot\", \"warm\", \"cool\")"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 3: return \"warm\""
+      },
+      {
+       "label": "Line 2: if temp > 20:"
+      },
+      {
+       "label": "Line 4: elif temp > 0:"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “if temp > 20:”, every test still passes. Run against the others: “elif temp > 0:” fails test_cool; “return \"warm\"” fails test_hot.",
+     "pool": "conditions",
+     "review": true,
+     "moral": "Test the middle band: that is where the order of the branches shows."
+    }
+   ],
+   "difficulty": 8.57,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": true,
+   "date": "2027-03-28",
+   "level": "capstone",
+   "serial": 126,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0127",
+   "difficulty": 1.37,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-29",
+   "level": 1,
+   "serial": 127,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "sign(x) returns 1 for a positive number, -1 for a negative one, and 0 for zero.",
+    "code": [
+     "def sign(x):",
+     "    if x > 0:",
+     "        return 1",
+     "    if x < 0:",
+     "        return -1",
+     "    return 0"
+    ],
+    "tests": [
+     {
+      "name": "test_positive",
+      "lines": [
+       "def test_positive():",
+       "    assert sign(5) == 1"
+      ]
+     },
+     {
+      "name": "test_negative",
+      "lines": [
+       "def test_negative():",
+       "    assert sign(-3) == -1"
+      ]
+     },
+     {
+      "name": "test_whole",
+      "lines": [
+       "def test_whole():",
+       "    assert isinstance(sign(2), int)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "sign(0)"
+    },
+    {
+     "label": "sign(-3)"
+    },
+    {
+     "label": "sign(5)"
+    },
+    {
+     "label": "sign(12)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With the bug “if x <= 0:” on line 4, every test still passes, but sign(0) gives -1 instead of 0. The other calls are already tested or give the same answer either way.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Zero is on neither side; give it its own test.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0128",
+   "difficulty": 2.37,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-30",
+   "level": 2,
+   "serial": 128,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "clamp(x, low, high) keeps x between low and high: below low gives low, above high gives high.",
+    "code": [
+     "def clamp(x, low, high):",
+     "    if x < low:",
+     "        return low",
+     "    if x > high:",
+     "        return high",
+     "    return x"
+    ],
+    "tests": [
+     {
+      "name": "test_below",
+      "lines": [
+       "def test_below():",
+       "    assert clamp(-5, 0, 10) == 0"
+      ]
+     },
+     {
+      "name": "test_inside",
+      "lines": [
+       "def test_inside():",
+       "    assert clamp(5, 0, 10) == 5"
+      ]
+     },
+     {
+      "name": "test_in_range",
+      "lines": [
+       "def test_in_range():",
+       "    assert 0 <= clamp(7, 0, 10) <= 10"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_in_range",
+     "label": "test_in_range"
+    },
+    {
+     "test": "test_inside",
+     "label": "test_inside"
+    },
+    {
+     "test": "test_below",
+     "label": "test_below"
+    }
+   ],
+   "answer": 0,
+   "explanation": "test_in_range passed against every bug we planted (“if x > high + 10:”, “return high”, “if x > low:”), so it proves nothing about the answer. In the same runs, test_below catches “return high” and “if x > low:”; test_inside catches “if x > low:”.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Two limits, two tests: check both sides.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0129",
+   "difficulty": 3.37,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-03-31",
+   "level": 3,
+   "serial": 129,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "grade(score) returns \"A\" for 90 or more, \"B\" for 80 or more, and \"C\" otherwise.",
+    "code": [
+     "def grade(score):",
+     "    if score >= 90:",
+     "        return \"A\"",
+     "    if score >= 80:",
+     "        return \"B\"",
+     "    return \"C\""
+    ],
+    "tests": [
+     {
+      "name": "test_a",
+      "lines": [
+       "def test_a():",
+       "    assert grade(95) == \"A\""
+      ]
+     },
+     {
+      "name": "test_b",
+      "lines": [
+       "def test_b():",
+       "    assert grade(85) == \"B\""
+      ]
+     },
+     {
+      "name": "test_is_text",
+      "lines": [
+       "def test_is_text():",
+       "    assert isinstance(grade(50), str)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 4: if score > 80:"
+    },
+    {
+     "label": "Line 5: return \"C\""
+    },
+    {
+     "label": "Line 3: return \"B\""
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “if score > 80:”, every test still passes. Run against the others: “return \"C\"” fails test_b; “return \"B\"” fails test_a.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Every cutoff needs a test right on it.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0130",
+   "difficulty": 4.19,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-01",
+   "level": 4,
+   "serial": 130,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in can_post?",
+   "context": {
+    "title": "can_post(logged_in, banned) allows a post only from someone logged in and not banned.",
+    "code": [
+     "def can_post(logged_in, banned):",
+     "    return logged_in and not banned"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_allowed",
+     "label": "test_allowed",
+     "lines": [
+      "def test_allowed():",
+      "    assert can_post(True, False) is True"
+     ]
+    },
+    {
+     "test": "test_banned",
+     "label": "test_banned",
+     "lines": [
+      "def test_banned():",
+      "    assert can_post(True, True) is False"
+     ]
+    },
+    {
+     "test": "test_guest",
+     "label": "test_guest",
+     "lines": [
+      "def test_guest():",
+      "    assert can_post(False, False) is False"
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "Run against 3 likely bugs (“return logged_in”, “return logged_in or not banned”, “return True”): test_allowed catches 0, test_banned catches 3, test_guest catches 2. test_banned catches the most.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "The case that should be refused is the one to test.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0131",
+   "parts": [
+    {
+     "id": "tf-d-0131a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "can_enter(age, has_ticket) lets someone in only if they are 12 or older and have a ticket.",
+      "code": [
+       "def can_enter(age, has_ticket):",
+       "    return age >= 12 and has_ticket"
+      ],
+      "tests": [
+       {
+        "name": "test_both",
+        "lines": [
+         "def test_both():",
+         "    assert can_enter(30, True) is True"
+        ]
+       },
+       {
+        "name": "test_no_ticket",
+        "lines": [
+         "def test_no_ticket():",
+         "    assert can_enter(30, False) is False"
+        ]
+       },
+       {
+        "name": "test_yes_or_no",
+        "lines": [
+         "def test_yes_or_no():",
+         "    assert isinstance(can_enter(20, True), bool)"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Not yet. A planted bug, “return has_ticket”, passes every test.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0131b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What is the main reason not to trust it?",
+     "context": {
+      "title": "can_enter(age, has_ticket) lets someone in only if they are 12 or older and have a ticket.",
+      "code": [
+       "def can_enter(age, has_ticket):",
+       "    return age >= 12 and has_ticket"
+      ],
+      "tests": [
+       {
+        "name": "test_both",
+        "lines": [
+         "def test_both():",
+         "    assert can_enter(30, True) is True"
+        ]
+       },
+       {
+        "name": "test_no_ticket",
+        "lines": [
+         "def test_no_ticket():",
+         "    assert can_enter(30, False) is False"
+        ]
+       },
+       {
+        "name": "test_yes_or_no",
+        "lines": [
+         "def test_yes_or_no():",
+         "    assert isinstance(can_enter(20, True), bool)"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      },
+      {
+       "label": "A test depends on another test running first"
+      },
+      {
+       "label": "A test only runs the code; it never checks the answer"
+      },
+      {
+       "label": "The inputs are too convenient: a wrong formula gives the same answers"
+      }
+     ],
+     "answer": 3,
+     "explanation": "The inputs make a wrong formula agree with the right one, so its mistake never shows.",
+     "pool": "conditions",
+     "review": true,
+     "moral": "An \"and\" needs a test where each side fails on its own."
+    }
+   ],
+   "difficulty": 5.39,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-02",
+   "level": 5,
+   "serial": 131,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0132",
+   "difficulty": 6.33,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-03",
+   "level": 6,
+   "serial": 132,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "set_mode(mode) changes a shared display mode, which starts as \"light\", and returns the mode it replaced.",
+    "code": [
+     "def set_mode(mode):",
+     "    old = state[\"mode\"]",
+     "    state[\"mode\"] = mode",
+     "    return old"
+    ],
+    "tests": [
+     {
+      "name": "test_default",
+      "lines": [
+       "def test_default():",
+       "    assert state[\"mode\"] == \"light\""
+      ]
+     },
+     {
+      "name": "test_dark",
+      "lines": [
+       "def test_dark():",
+       "    assert set_mode(\"dark\") == \"light\""
+      ]
+     },
+     {
+      "name": "test_back",
+      "lines": [
+       "def test_back():",
+       "    assert set_mode(\"light\") == \"dark\""
+      ]
+     }
+    ],
+    "setup": [
+     "state = {\"mode\": \"light\"}"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_dark",
+     "label": "test_dark"
+    },
+    {
+     "test": "test_back",
+     "label": "test_back"
+    },
+    {
+     "test": "test_default",
+     "label": "test_default"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The tests share state. test_back only passes because an earlier test already changed it; run on its own, with state starting fresh, it fails (checked by running each test alone).",
+   "pool": "conditions",
+   "review": true,
+   "moral": "A test that undoes a change must make the change first.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0133",
+   "parts": [
+    {
+     "id": "tf-d-0133a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "price_after(price, code) halves the price when code is \"HALF\", in any capitals; any other code, or None, leaves it alone.",
+      "code": [
+       "def price_after(price, code):",
+       "    if code and code.upper() == \"HALF\":",
+       "        return price / 2",
+       "    return price"
+      ],
+      "tests": [
+       {
+        "name": "test_lower",
+        "lines": [
+         "def test_lower():",
+         "    assert price_after(10, \"half\") == 5"
+        ]
+       },
+       {
+        "name": "test_other",
+        "lines": [
+         "def test_other():",
+         "    assert price_after(10, \"SAVE\") == 10"
+        ]
+       },
+       {
+        "name": "test_number",
+        "lines": [
+         "def test_number():",
+         "    assert isinstance(price_after(8, \"HALF\"), (int, float))"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_number",
+       "label": "test_number"
+      },
+      {
+       "test": "test_lower",
+       "label": "test_lower"
+      },
+      {
+       "test": "test_other",
+       "label": "test_other"
+      }
+     ],
+     "answer": 0,
+     "explanation": "test_number passed against every bug we planted (“if code.upper() == \"HALF\":”, “if code == \"HALF\":”, “if True:”), so it proves nothing about the answer. In the same runs, test_lower catches “if code == \"HALF\":”; test_other catches “if True:”.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0133b",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "price_after(price, code) halves the price when code is \"HALF\", in any capitals; any other code, or None, leaves it alone.",
+      "code": [
+       "def price_after(price, code):",
+       "    if code and code.upper() == \"HALF\":",
+       "        return price / 2",
+       "    return price"
+      ],
+      "tests": [
+       {
+        "name": "test_lower",
+        "lines": [
+         "def test_lower():",
+         "    assert price_after(10, \"half\") == 5"
+        ]
+       },
+       {
+        "name": "test_other",
+        "lines": [
+         "def test_other():",
+         "    assert price_after(10, \"SAVE\") == 10"
+        ]
+       },
+       {
+        "name": "test_number",
+        "lines": [
+         "def test_number():",
+         "    assert isinstance(price_after(8, \"HALF\"), (int, float))"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "price_after(10, None)"
+      },
+      {
+       "label": "price_after(20, \"SAVE\")"
+      },
+      {
+       "label": "price_after(10, \"HALF\")"
+      },
+      {
+       "label": "price_after(10, \"half\")"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With the bug “if code.upper() == \"HALF\":” on line 2, every test still passes, but price_after(10, None) gives error:AttributeError instead of 10. The other calls are already tested or give the same answer either way.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0133c",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "price_after(price, code) halves the price when code is \"HALF\", in any capitals; any other code, or None, leaves it alone.",
+      "code": [
+       "def price_after(price, code):",
+       "    if code and code.upper() == \"HALF\":",
+       "        return price / 2",
+       "    return price"
+      ],
+      "tests": [
+       {
+        "name": "test_lower",
+        "lines": [
+         "def test_lower():",
+         "    assert price_after(10, \"half\") == 5"
+        ]
+       },
+       {
+        "name": "test_other",
+        "lines": [
+         "def test_other():",
+         "    assert price_after(10, \"SAVE\") == 10"
+        ]
+       },
+       {
+        "name": "test_number",
+        "lines": [
+         "def test_number():",
+         "    assert isinstance(price_after(8, \"HALF\"), (int, float))"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: if code == \"HALF\":"
+      },
+      {
+       "label": "Line 2: if code.upper() == \"HALF\":"
+      },
+      {
+       "label": "Line 2: if True:"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “if code.upper() == \"HALF\":”, every test still passes. Run against the others: “if code == \"HALF\":” fails test_lower; “if True:” fails test_other.",
+     "pool": "conditions",
+     "review": true,
+     "moral": "No code at all is a code too: test None."
+    }
+   ],
+   "difficulty": 8.53,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "conditions",
+   "capstone": true,
+   "date": "2027-04-04",
+   "level": "capstone",
+   "serial": 133,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0134",
+   "difficulty": 1.37,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-05",
+   "level": 1,
+   "serial": 134,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "grade(score) returns \"A\" for 90 or more, \"B\" for 80 or more, and \"C\" otherwise.",
+    "code": [
+     "def grade(score):",
+     "    if score >= 90:",
+     "        return \"A\"",
+     "    if score >= 80:",
+     "        return \"B\"",
+     "    return \"C\""
+    ],
+    "tests": [
+     {
+      "name": "test_a",
+      "lines": [
+       "def test_a():",
+       "    assert grade(95) == \"A\""
+      ]
+     },
+     {
+      "name": "test_b",
+      "lines": [
+       "def test_b():",
+       "    assert grade(85) == \"B\""
+      ]
+     },
+     {
+      "name": "test_is_text",
+      "lines": [
+       "def test_is_text():",
+       "    assert isinstance(grade(50), str)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "grade(85)"
+    },
+    {
+     "label": "grade(80)"
+    },
+    {
+     "label": "grade(50)"
+    },
+    {
+     "label": "grade(95)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With the bug “if score > 80:” on line 4, every test still passes, but grade(80) gives 'C' instead of 'B'. The other calls are already tested or give the same answer either way.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Every cutoff needs a test right on it.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0135",
+   "difficulty": 2.29,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-06",
+   "level": 2,
+   "serial": 135,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "age_of(person) returns the \"age\" in a dictionary, or None when it has no age.",
+    "code": [
+     "def age_of(person):",
+     "    return person.get(\"age\")"
+    ],
+    "tests": [
+     {
+      "name": "test_age",
+      "lines": [
+       "def test_age():",
+       "    assert age_of({\"age\": 30}) == 30"
+      ]
+     },
+     {
+      "name": "test_with_name",
+      "lines": [
+       "def test_with_name():",
+       "    assert age_of({\"name\": \"Ana\", \"age\": 7}) == 7"
+      ]
+     },
+     {
+      "name": "test_no_change",
+      "lines": [
+       "def test_no_change():",
+       "    p = {\"age\": 4}",
+       "    age_of(p)",
+       "    assert p == {\"age\": 4}"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_with_name",
+     "label": "test_with_name"
+    },
+    {
+     "test": "test_age",
+     "label": "test_age"
+    },
+    {
+     "test": "test_no_change",
+     "label": "test_no_change"
+    }
+   ],
+   "answer": 2,
+   "explanation": "test_no_change passed against every bug we planted (“return person[\"age\"]”, “return person.get(\"name\")”, “return list(person.values())[0]”), so it proves nothing about the answer. In the same runs, test_age catches “return person.get(\"name\")”; test_with_name catches “return person.get(\"name\")” and “return list(person.values())[0]”.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "A missing key is the case to try first.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0136",
+   "difficulty": 3.29,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-07",
+   "level": 3,
+   "serial": 136,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "is_leap(year) says whether a year is a leap year: divisible by 4, except centuries, except every 400 years.",
+    "code": [
+     "def is_leap(year):",
+     "    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)"
+    ],
+    "tests": [
+     {
+      "name": "test_2023",
+      "lines": [
+       "def test_2023():",
+       "    assert not is_leap(2023)"
+      ]
+     },
+     {
+      "name": "test_1900",
+      "lines": [
+       "def test_1900():",
+       "    assert not is_leap(1900)"
+      ]
+     },
+     {
+      "name": "test_yes_or_no",
+      "lines": [
+       "def test_yes_or_no():",
+       "    assert isinstance(is_leap(1996), bool)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: return year % 4 == 0"
+    },
+    {
+     "label": "Line 2: return year % 100 != 0"
+    },
+    {
+     "label": "Line 2: return year % 4 == 0 and year % 100 != 0"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “return year % 4 == 0 and year % 100 != 0”, every test still passes. Run against the others: “return year % 4 == 0” fails test_1900; “return year % 100 != 0” fails test_2023.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "Each exception in a chain needs its own test, the last one too.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0137",
+   "difficulty": 4.27,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 6
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-08",
+   "level": 4,
+   "serial": 137,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in band?",
+   "context": {
+    "title": "band(score) returns \"low\" below 40, \"mid\" from 40 to 69, and \"high\" from 70.",
+    "code": [
+     "def band(score):",
+     "    if score >= 70:",
+     "        return \"high\"",
+     "    if score >= 40:",
+     "        return \"mid\"",
+     "    return \"low\""
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_seventy",
+     "label": "test_seventy",
+     "lines": [
+      "def test_seventy():",
+      "    assert band(70) == \"high\""
+     ]
+    },
+    {
+     "test": "test_middle",
+     "label": "test_middle",
+     "lines": [
+      "def test_middle():",
+      "    assert band(55) == \"mid\""
+     ]
+    },
+    {
+     "test": "test_forty",
+     "label": "test_forty",
+     "lines": [
+      "def test_forty():",
+      "    assert band(40) == \"mid\""
+     ]
+    }
+   ],
+   "answer": 2,
+   "explanation": "Run against 3 likely bugs (“if score > 70:”, “if score > 40:”, “return \"low\"”): test_middle catches 1, test_seventy catches 1, test_forty catches 2. test_forty catches the most.",
+   "pool": "conditions",
+   "review": true,
+   "moral": "A test on a cutoff checks the cutoff and the band it opens.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0138",
+   "parts": [
+    {
+     "id": "tf-d-0138a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "fizz_label(n) returns \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, \"FizzBuzz\" for both, and the number as text otherwise.",
+      "code": [
+       "def fizz_label(n):",
+       "    if n % 15 == 0:",
+       "        return \"FizzBuzz\"",
+       "    if n % 3 == 0:",
+       "        return \"Fizz\"",
+       "    if n % 5 == 0:",
+       "        return \"Buzz\"",
+       "    return str(n)"
+      ],
+      "tests": [
+       {
+        "name": "test_three",
+        "lines": [
+         "def test_three():",
+         "    assert fizz_label(3) == \"Fizz\""
+        ]
+       },
+       {
+        "name": "test_five",
+        "lines": [
+         "def test_five():",
+         "    assert fizz_label(5) == \"Buzz\""
+        ]
+       },
+       {
+        "name": "test_fifteen",
+        "lines": [
+         "def test_fifteen():",
+         "    assert fizz_label(15) == \"FizzBuzz\""
+        ]
+       },
+       {
+        "name": "test_seven",
+        "lines": [
+         "def test_seven():",
+         "    assert fizz_label(7) == \"7\""
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Yes. Every planted bug (“if n % 30 == 0:”, “if n % 5 == 0:”, “return n”) fails at least one test, and each test passes on its own.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0138b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What makes this checkmark worth trusting?",
+     "context": {
+      "title": "fizz_label(n) returns \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, \"FizzBuzz\" for both, and the number as text otherwise.",
+      "code": [
+       "def fizz_label(n):",
+       "    if n % 15 == 0:",
+       "        return \"FizzBuzz\"",
+       "    if n % 3 == 0:",
+       "        return \"Fizz\"",
+       "    if n % 5 == 0:",
+       "        return \"Buzz\"",
+       "    return str(n)"
+      ],
+      "tests": [
+       {
+        "name": "test_three",
+        "lines": [
+         "def test_three():",
+         "    assert fizz_label(3) == \"Fizz\""
+        ]
+       },
+       {
+        "name": "test_five",
+        "lines": [
+         "def test_five():",
+         "    assert fizz_label(5) == \"Buzz\""
+        ]
+       },
+       {
+        "name": "test_fifteen",
+        "lines": [
+         "def test_fifteen():",
+         "    assert fizz_label(15) == \"FizzBuzz\""
+        ]
+       },
+       {
+        "name": "test_seven",
+        "lines": [
+         "def test_seven():",
+         "    assert fizz_label(7) == \"7\""
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      },
+      {
+       "label": "A test depends on another test running first"
+      },
+      {
+       "label": "A test compares the answer with itself, so it can never fail"
+      },
+      {
+       "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The tests pin down real answers and the awkward cases; every planted bug fails one.",
+     "pool": "conditions",
+     "review": true,
+     "moral": "Test the case where both rules apply: that is where the order matters."
+    }
+   ],
+   "difficulty": 5.56,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 4,
+    "codeLines": 8
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-09",
+   "level": 5,
+   "serial": 138,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0139",
+   "difficulty": 6.31,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 3
+   },
+   "concept": "conditions",
+   "capstone": false,
+   "date": "2027-04-10",
+   "level": 6,
+   "serial": 139,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "next_ticket() returns the next ticket number from a shared counter, starting at 1.",
+    "code": [
+     "def next_ticket():",
+     "    counter[0] += 1",
+     "    return counter[0]"
+    ],
+    "tests": [
+     {
+      "name": "test_first",
+      "lines": [
+       "def test_first():",
+       "    assert next_ticket() == 1"
+      ]
+     },
+     {
+      "name": "test_second",
+      "lines": [
+       "def test_second():",
+       "    assert next_ticket() == 2"
+      ]
+     },
+     {
+      "name": "test_positive",
+      "lines": [
+       "def test_positive():",
+       "    assert next_ticket() > 0"
+      ]
+     }
+    ],
+    "setup": [
+     "counter = [0]"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_positive",
+     "label": "test_positive"
+    },
+    {
+     "test": "test_second",
+     "label": "test_second"
+    },
+    {
+     "test": "test_first",
+     "label": "test_first"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The tests share counter. test_second only passes because an earlier test already changed it; run on its own, with counter starting fresh, it fails (checked by running each test alone).",
+   "pool": "conditions",
+   "review": true,
+   "moral": "A ticket number depends on every ticket before it.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0140",
+   "parts": [
+    {
+     "id": "tf-d-0140a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "can_enter(age, has_ticket) lets someone in only if they are 12 or older and have a ticket.",
+      "code": [
+       "def can_enter(age, has_ticket):",
+       "    return age >= 12 and has_ticket"
+      ],
+      "tests": [
+       {
+        "name": "test_both",
+        "lines": [
+         "def test_both():",
+         "    assert can_enter(30, True) is True"
+        ]
+       },
+       {
+        "name": "test_no_ticket",
+        "lines": [
+         "def test_no_ticket():",
+         "    assert can_enter(30, False) is False"
+        ]
+       },
+       {
+        "name": "test_yes_or_no",
+        "lines": [
+         "def test_yes_or_no():",
+         "    assert isinstance(can_enter(20, True), bool)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_no_ticket",
+       "label": "test_no_ticket"
+      },
+      {
+       "test": "test_both",
+       "label": "test_both"
+      },
+      {
+       "test": "test_yes_or_no",
+       "label": "test_yes_or_no"
+      }
+     ],
+     "answer": 2,
+     "explanation": "test_yes_or_no passed against every bug we planted (“return has_ticket”, “return age < 12 and has_ticket”, “return age >= 12”), so it proves nothing about the answer. In the same runs, test_both catches “return age < 12 and has_ticket”; test_no_ticket catches “return age >= 12”.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0140b",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "can_enter(age, has_ticket) lets someone in only if they are 12 or older and have a ticket.",
+      "code": [
+       "def can_enter(age, has_ticket):",
+       "    return age >= 12 and has_ticket"
+      ],
+      "tests": [
+       {
+        "name": "test_both",
+        "lines": [
+         "def test_both():",
+         "    assert can_enter(30, True) is True"
+        ]
+       },
+       {
+        "name": "test_no_ticket",
+        "lines": [
+         "def test_no_ticket():",
+         "    assert can_enter(30, False) is False"
+        ]
+       },
+       {
+        "name": "test_yes_or_no",
+        "lines": [
+         "def test_yes_or_no():",
+         "    assert isinstance(can_enter(20, True), bool)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "can_enter(30, True)"
+      },
+      {
+       "label": "can_enter(8, True)"
+      },
+      {
+       "label": "can_enter(40, False)"
+      },
+      {
+       "label": "can_enter(5, False)"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With the bug “return has_ticket” on line 2, every test still passes, but can_enter(8, True) gives True instead of False. The other calls are already tested or give the same answer either way.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0140c",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "can_enter(age, has_ticket) lets someone in only if they are 12 or older and have a ticket.",
+      "code": [
+       "def can_enter(age, has_ticket):",
+       "    return age >= 12 and has_ticket"
+      ],
+      "tests": [
+       {
+        "name": "test_both",
+        "lines": [
+         "def test_both():",
+         "    assert can_enter(30, True) is True"
+        ]
+       },
+       {
+        "name": "test_no_ticket",
+        "lines": [
+         "def test_no_ticket():",
+         "    assert can_enter(30, False) is False"
+        ]
+       },
+       {
+        "name": "test_yes_or_no",
+        "lines": [
+         "def test_yes_or_no():",
+         "    assert isinstance(can_enter(20, True), bool)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return age >= 12"
+      },
+      {
+       "label": "Line 2: return has_ticket"
+      },
+      {
+       "label": "Line 2: return age < 12 and has_ticket"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “return has_ticket”, every test still passes. Run against the others: “return age < 12 and has_ticket” fails test_both; “return age >= 12” fails test_no_ticket.",
+     "pool": "conditions",
+     "review": true,
+     "moral": "An \"and\" needs a test where each side fails on its own."
+    }
+   ],
+   "difficulty": 8.49,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 2
+   },
+   "concept": "conditions",
+   "capstone": true,
+   "date": "2027-04-11",
+   "level": "capstone",
+   "serial": 140,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -17578,6 +20236,1087 @@ window.TESTFABLES_BANK = {
    "difficulty": 3,
    "moral": "Whichever list runs out first, test the other one running out too.",
    "serial": 112,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0113",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "grade(score) returns \"A\" for 90 or more, \"B\" for 80 or more, and \"C\" otherwise.",
+    "code": [
+     "def grade(score):",
+     "    if score >= 90:",
+     "        return \"A\"",
+     "    if score >= 80:",
+     "        return \"B\"",
+     "    return \"C\""
+    ],
+    "tests": [
+     {
+      "name": "test_a",
+      "lines": [
+       "def test_a():",
+       "    assert grade(95) == \"A\""
+      ]
+     },
+     {
+      "name": "test_b",
+      "lines": [
+       "def test_b():",
+       "    assert grade(85) == \"B\""
+      ]
+     },
+     {
+      "name": "test_is_text",
+      "lines": [
+       "def test_is_text():",
+       "    assert isinstance(grade(50), str)"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Every cutoff needs a test right on it.",
+   "serial": 113,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0114",
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "age_of(person) returns the \"age\" in a dictionary, or None when it has no age.",
+    "code": [
+     "def age_of(person):",
+     "    return person.get(\"age\")"
+    ],
+    "tests": [
+     {
+      "name": "test_age",
+      "lines": [
+       "def test_age():",
+       "    assert age_of({\"age\": 30}) == 30"
+      ]
+     },
+     {
+      "name": "test_with_name",
+      "lines": [
+       "def test_with_name():",
+       "    assert age_of({\"name\": \"Ana\", \"age\": 7}) == 7"
+      ]
+     },
+     {
+      "name": "test_no_change",
+      "lines": [
+       "def test_no_change():",
+       "    p = {\"age\": 4}",
+       "    age_of(p)",
+       "    assert p == {\"age\": 4}"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "age_of({\"name\": \"Ana\", \"age\": 7})"
+    },
+    {
+     "label": "age_of({\"name\": \"Ana\"})"
+    },
+    {
+     "label": "age_of({\"age\": 0})"
+    },
+    {
+     "label": "age_of({\"age\": 30})"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With the bug “return person[\"age\"]” on line 2, every test still passes, but age_of({\"name\": \"Ana\"}) gives error:KeyError instead of None. The other calls are already tested or give the same answer either way.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "A missing key is the case to try first.",
+   "serial": 114,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0115",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "age_of(person) returns the \"age\" in a dictionary, or None when it has no age.",
+    "code": [
+     "def age_of(person):",
+     "    return person.get(\"age\")"
+    ],
+    "tests": [
+     {
+      "name": "test_age",
+      "lines": [
+       "def test_age():",
+       "    assert age_of({\"age\": 30}) == 30"
+      ]
+     },
+     {
+      "name": "test_with_name",
+      "lines": [
+       "def test_with_name():",
+       "    assert age_of({\"name\": \"Ana\", \"age\": 7}) == 7"
+      ]
+     },
+     {
+      "name": "test_no_change",
+      "lines": [
+       "def test_no_change():",
+       "    p = {\"age\": 4}",
+       "    age_of(p)",
+       "    assert p == {\"age\": 4}"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "A missing key is the case to try first.",
+   "serial": 115,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0116",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "sign(x) returns 1 for a positive number, -1 for a negative one, and 0 for zero.",
+    "code": [
+     "def sign(x):",
+     "    if x > 0:",
+     "        return 1",
+     "    if x < 0:",
+     "        return -1",
+     "    return 0"
+    ],
+    "tests": [
+     {
+      "name": "test_positive",
+      "lines": [
+       "def test_positive():",
+       "    assert sign(5) == 1"
+      ]
+     },
+     {
+      "name": "test_negative",
+      "lines": [
+       "def test_negative():",
+       "    assert sign(-3) == -1"
+      ]
+     },
+     {
+      "name": "test_whole",
+      "lines": [
+       "def test_whole():",
+       "    assert isinstance(sign(2), int)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 3: return -1"
+    },
+    {
+     "label": "Line 4: if x <= 0:"
+    },
+    {
+     "label": "Line 5: return 0"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With “if x <= 0:”, every test still passes. Run against the others: “return -1” fails test_positive; “return 0” fails test_negative.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Zero is on neither side; give it its own test.",
+   "serial": 116,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0117",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "sign(x) returns 1 for a positive number, -1 for a negative one, and 0 for zero.",
+    "code": [
+     "def sign(x):",
+     "    if x > 0:",
+     "        return 1",
+     "    if x < 0:",
+     "        return -1",
+     "    return 0"
+    ],
+    "tests": [
+     {
+      "name": "test_positive",
+      "lines": [
+       "def test_positive():",
+       "    assert sign(5) == 1"
+      ]
+     },
+     {
+      "name": "test_negative",
+      "lines": [
+       "def test_negative():",
+       "    assert sign(-3) == -1"
+      ]
+     },
+     {
+      "name": "test_whole",
+      "lines": [
+       "def test_whole():",
+       "    assert isinstance(sign(2), int)"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Zero is on neither side; give it its own test.",
+   "serial": 117,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0118",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "clamp(x, low, high) keeps x between low and high: below low gives low, above high gives high.",
+    "code": [
+     "def clamp(x, low, high):",
+     "    if x < low:",
+     "        return low",
+     "    if x > high:",
+     "        return high",
+     "    return x"
+    ],
+    "tests": [
+     {
+      "name": "test_below",
+      "lines": [
+       "def test_below():",
+       "    assert clamp(-5, 0, 10) == 0"
+      ]
+     },
+     {
+      "name": "test_inside",
+      "lines": [
+       "def test_inside():",
+       "    assert clamp(5, 0, 10) == 5"
+      ]
+     },
+     {
+      "name": "test_in_range",
+      "lines": [
+       "def test_in_range():",
+       "    assert 0 <= clamp(7, 0, 10) <= 10"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 3: return high"
+    },
+    {
+     "label": "Line 2: if x > low:"
+    },
+    {
+     "label": "Line 4: if x > high + 10:"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “if x > high + 10:”, every test still passes. Run against the others: “return high” fails test_below; “if x > low:” fails test_below and test_inside.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Two limits, two tests: check both sides.",
+   "serial": 118,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0119",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "clamp(x, low, high) keeps x between low and high: below low gives low, above high gives high.",
+    "code": [
+     "def clamp(x, low, high):",
+     "    if x < low:",
+     "        return low",
+     "    if x > high:",
+     "        return high",
+     "    return x"
+    ],
+    "tests": [
+     {
+      "name": "test_below",
+      "lines": [
+       "def test_below():",
+       "    assert clamp(-5, 0, 10) == 0"
+      ]
+     },
+     {
+      "name": "test_inside",
+      "lines": [
+       "def test_inside():",
+       "    assert clamp(5, 0, 10) == 5"
+      ]
+     },
+     {
+      "name": "test_in_range",
+      "lines": [
+       "def test_in_range():",
+       "    assert 0 <= clamp(7, 0, 10) <= 10"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Two limits, two tests: check both sides.",
+   "serial": 119,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0120",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "first_word(text) returns the first word of text, or \"\" when there are no words.",
+    "code": [
+     "def first_word(text):",
+     "    words = text.split()",
+     "    return words[0] if words else \"\""
+    ],
+    "tests": [
+     {
+      "name": "test_two",
+      "lines": [
+       "def test_two():",
+       "    assert first_word(\"hello world\") == \"hello\""
+      ]
+     },
+     {
+      "name": "test_one",
+      "lines": [
+       "def test_one():",
+       "    assert first_word(\"hi\") == \"hi\""
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Empty text is the first input to try.",
+   "serial": 120,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0121",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "first_time(name) returns True the first time a name is seen and False after that, using a shared set.",
+    "code": [
+     "def first_time(name):",
+     "    if name in seen:",
+     "        return False",
+     "    seen.add(name)",
+     "    return True"
+    ],
+    "tests": [
+     {
+      "name": "test_new",
+      "lines": [
+       "def test_new():",
+       "    assert first_time(\"ana\") is True"
+      ]
+     },
+     {
+      "name": "test_again",
+      "lines": [
+       "def test_again():",
+       "    assert first_time(\"ana\") is False"
+      ]
+     },
+     {
+      "name": "test_other",
+      "lines": [
+       "def test_other():",
+       "    assert first_time(\"bo\") is True"
+      ]
+     }
+    ],
+    "setup": [
+     "seen = set()"
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test depends on another test running first"
+    }
+   ],
+   "answer": 3,
+   "explanation": "The tests share state, so one passes only because another ran before it.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "A test that says \"again\" needs its own first time.",
+   "serial": 121,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0122",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "price_after(price, code) halves the price when code is \"HALF\", in any capitals; any other code, or None, leaves it alone.",
+    "code": [
+     "def price_after(price, code):",
+     "    if code and code.upper() == \"HALF\":",
+     "        return price / 2",
+     "    return price"
+    ],
+    "tests": [
+     {
+      "name": "test_lower",
+      "lines": [
+       "def test_lower():",
+       "    assert price_after(10, \"half\") == 5"
+      ]
+     },
+     {
+      "name": "test_other",
+      "lines": [
+       "def test_other():",
+       "    assert price_after(10, \"SAVE\") == 10"
+      ]
+     },
+     {
+      "name": "test_number",
+      "lines": [
+       "def test_number():",
+       "    assert isinstance(price_after(8, \"HALF\"), (int, float))"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "No code at all is a code too: test None.",
+   "serial": 122,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0123",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "greet(name) returns \"Hello, \" + name + \"!\", or \"Hello, friend!\" when name is empty or None.",
+    "code": [
+     "def greet(name):",
+     "    if not name:",
+     "        name = \"friend\"",
+     "    return \"Hello, \" + name + \"!\""
+    ],
+    "tests": [
+     {
+      "name": "test_name",
+      "lines": [
+       "def test_name():",
+       "    assert greet(\"Ana\") == \"Hello, Ana!\""
+      ]
+     },
+     {
+      "name": "test_none",
+      "lines": [
+       "def test_none():",
+       "    assert greet(None) == \"Hello, friend!\""
+      ]
+     },
+     {
+      "name": "test_hello",
+      "lines": [
+       "def test_hello():",
+       "    assert greet(\"Bo\").startswith(\"Hello\")"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Empty and missing are different inputs; test both.",
+   "serial": 123,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0124",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "describe(temp) returns \"hot\" above 30 degrees, \"warm\" above 20, and \"cool\" otherwise.",
+    "code": [
+     "def describe(temp):",
+     "    if temp > 30:",
+     "        return \"hot\"",
+     "    elif temp > 20:",
+     "        return \"warm\"",
+     "    return \"cool\""
+    ],
+    "tests": [
+     {
+      "name": "test_hot",
+      "lines": [
+       "def test_hot():",
+       "    assert describe(35) == \"hot\""
+      ]
+     },
+     {
+      "name": "test_cool",
+      "lines": [
+       "def test_cool():",
+       "    assert describe(10) == \"cool\""
+      ]
+     },
+     {
+      "name": "test_a_word",
+      "lines": [
+       "def test_a_word():",
+       "    assert describe(18) in (\"hot\", \"warm\", \"cool\")"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Test the middle band: that is where the order of the branches shows.",
+   "serial": 124,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0125",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "largest(xs) returns the largest number in a list, or None for an empty list.",
+    "code": [
+     "def largest(xs):",
+     "    if not xs:",
+     "        return None",
+     "    best = xs[0]",
+     "    for x in xs[1:]:",
+     "        if x > best:",
+     "            best = x",
+     "    return best"
+    ],
+    "tests": [
+     {
+      "name": "test_mixed",
+      "lines": [
+       "def test_mixed():",
+       "    assert largest([3, 9, 2]) == 9"
+      ]
+     },
+     {
+      "name": "test_empty",
+      "lines": [
+       "def test_empty():",
+       "    assert largest([]) is None"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: if xs is None:"
+    },
+    {
+     "label": "Line 6: if x < best:"
+    },
+    {
+     "label": "Line 4: best = 0"
+    }
+   ],
+   "answer": 2,
+   "explanation": "With “best = 0”, every test still passes. Run against the others: “if x < best:” fails test_mixed; “if xs is None:” fails test_empty.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Starting from 0 only works while every number is positive.",
+   "serial": 125,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0126",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "try_login(user) counts each try in a shared record and allows at most three tries per user.",
+    "code": [
+     "def try_login(user):",
+     "    tries[user] = tries.get(user, 0) + 1",
+     "    return tries[user] <= 3"
+    ],
+    "tests": [
+     {
+      "name": "test_first",
+      "lines": [
+       "def test_first():",
+       "    assert try_login(\"ana\") is True"
+      ]
+     },
+     {
+      "name": "test_second",
+      "lines": [
+       "def test_second():",
+       "    assert try_login(\"ana\") is True"
+      ]
+     },
+     {
+      "name": "test_locked",
+      "lines": [
+       "def test_locked():",
+       "    try_login(\"ana\")",
+       "    assert try_login(\"ana\") is False"
+      ]
+     }
+    ],
+    "setup": [
+     "tries = {}"
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test depends on another test running first"
+    }
+   ],
+   "answer": 3,
+   "explanation": "The tests share state, so one passes only because another ran before it.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "A lockout test must make every try itself.",
+   "serial": 126,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0127",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "set_mode(mode) changes a shared display mode, which starts as \"light\", and returns the mode it replaced.",
+    "code": [
+     "def set_mode(mode):",
+     "    old = state[\"mode\"]",
+     "    state[\"mode\"] = mode",
+     "    return old"
+    ],
+    "tests": [
+     {
+      "name": "test_default",
+      "lines": [
+       "def test_default():",
+       "    assert state[\"mode\"] == \"light\""
+      ]
+     },
+     {
+      "name": "test_dark",
+      "lines": [
+       "def test_dark():",
+       "    assert set_mode(\"dark\") == \"light\""
+      ]
+     },
+     {
+      "name": "test_back",
+      "lines": [
+       "def test_back():",
+       "    assert set_mode(\"light\") == \"dark\""
+      ]
+     }
+    ],
+    "setup": [
+     "state = {\"mode\": \"light\"}"
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The tests share state, so one passes only because another ran before it.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "A test that undoes a change must make the change first.",
+   "serial": 127,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0128",
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "is_leap(year) says whether a year is a leap year: divisible by 4, except centuries, except every 400 years.",
+    "code": [
+     "def is_leap(year):",
+     "    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)"
+    ],
+    "tests": [
+     {
+      "name": "test_2023",
+      "lines": [
+       "def test_2023():",
+       "    assert not is_leap(2023)"
+      ]
+     },
+     {
+      "name": "test_1900",
+      "lines": [
+       "def test_1900():",
+       "    assert not is_leap(1900)"
+      ]
+     },
+     {
+      "name": "test_yes_or_no",
+      "lines": [
+       "def test_yes_or_no():",
+       "    assert isinstance(is_leap(1996), bool)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_2023",
+     "label": "test_2023"
+    },
+    {
+     "test": "test_yes_or_no",
+     "label": "test_yes_or_no"
+    },
+    {
+     "test": "test_1900",
+     "label": "test_1900"
+    }
+   ],
+   "answer": 1,
+   "explanation": "test_yes_or_no passed against every bug we planted (“return year % 4 == 0 and year % 100 != 0”, “return year % 4 == 0”, “return year % 100 != 0”), so it proves nothing about the answer. In the same runs, test_2023 catches “return year % 100 != 0”; test_1900 catches “return year % 4 == 0”.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "Each exception in a chain needs its own test, the last one too.",
+   "serial": 128,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0129",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "is_leap(year) says whether a year is a leap year: divisible by 4, except centuries, except every 400 years.",
+    "code": [
+     "def is_leap(year):",
+     "    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)"
+    ],
+    "tests": [
+     {
+      "name": "test_2023",
+      "lines": [
+       "def test_2023():",
+       "    assert not is_leap(2023)"
+      ]
+     },
+     {
+      "name": "test_1900",
+      "lines": [
+       "def test_1900():",
+       "    assert not is_leap(1900)"
+      ]
+     },
+     {
+      "name": "test_yes_or_no",
+      "lines": [
+       "def test_yes_or_no():",
+       "    assert isinstance(is_leap(1996), bool)"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "conditions",
+   "review": true,
+   "concept": "conditions",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "Each exception in a chain needs its own test, the last one too.",
+   "serial": 129,
    "puzzleVersion": 1
   }
  ]
