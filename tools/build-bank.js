@@ -67,6 +67,8 @@ const mutate = (spec, m) => spec.impl.map((l, i) => (i === m.line ? m.text : l))
 const asTests = (tests) => tests.map((t) => ({ name: t.name, code: code(t.lines) }));
 const passesAll = (res) => Object.values(res).every((v) => v === 'pass');
 const failed = (res) => Object.entries(res).filter(([, v]) => v !== 'pass').map(([k]) => k);
+// A call's result as a reader would say it: the runner reports a crash as "error:Name".
+const said = (v) => (String(v).startsWith('error:') ? `an error (${String(v).slice(6)})` : v);
 const shownLine = (spec, m) => `Line ${m.line + 1}: ${m.text.trim()}`;
 
 // Everything one scenario needs measured: the suite on the correct code, on each mutant, each
@@ -112,7 +114,7 @@ const Q = {
     return {
       kind: 'gap', label: 'Gap', prompt: 'These tests pass. Which call, added as a test, would catch a bug they miss?', context: context(spec),
       choices: order.map((i) => ({ label: calls[i] })), answer: order.indexOf(a),
-      explanation: `With the bug \`${m.text.trim()}\` on line ${m.line + 1}, every test still passes, but ${calls[a]} gives ${res['gap:mutant'][a]} instead of ${res['gap:correct'][a]}. The other calls are already tested or give the same answer either way.`,
+      explanation: `Suppose line ${m.line + 1} had a likely bug: \`${m.text.trim()}\` instead of \`${spec.impl[m.line].trim()}\`. Every test would still pass, but ${calls[a]} would give ${said(res['gap:mutant'][a])} instead of ${said(res['gap:correct'][a])}. The other calls are already tested or give the same answer either way.`,
     };
   },
 

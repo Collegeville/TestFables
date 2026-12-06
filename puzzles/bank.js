@@ -61,9 +61,9 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but tidy_address(\"LI@X.org\") gives 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but tidy_address(\"LI@X.org\") would give 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
    "moral": "Test the input people actually type, capitals and all.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0002",
@@ -567,7 +567,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "With the bug “best = 0” on line 2, every test still passes, but max_of([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way."
+     "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but max_of([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way."
     },
     {
      "id": "tf-d-0007c",
@@ -637,7 +637,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-11-29",
    "level": "capstone",
    "serial": 7,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0008",
@@ -695,9 +695,9 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"ANN@X.org\") gives 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but normalize_email(\"ANN@X.org\") would give 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
    "moral": "Test the input people actually type, capitals and all.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0009",
@@ -1202,7 +1202,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "With the bug “best = 0” on line 2, every test still passes, but top_value([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way."
+     "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but top_value([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way."
     },
     {
      "id": "tf-d-0014c",
@@ -1272,7 +1272,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-12-06",
    "level": "capstone",
    "serial": 14,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0015",
@@ -1337,9 +1337,9 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return age > 16” on line 2, every test still passes, but can_drive(16) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return age > 16” instead of “return age >= 16”. Every test would still pass, but can_drive(16) would give False instead of True. The other calls are already tested or give the same answer either way.",
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0016",
@@ -1820,7 +1820,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "With the bug “if values is None:” on line 2, every test still passes, but avg_score([]) gives error:ZeroDivisionError instead of 0. The other calls are already tested or give the same answer either way."
+     "explanation": "Suppose line 2 had a likely bug: “if values is None:” instead of “if not values:”. Every test would still pass, but avg_score([]) would give an error (ZeroDivisionError) instead of 0. The other calls are already tested or give the same answer either way."
     },
     {
      "id": "tf-d-0021c",
@@ -1888,7 +1888,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-12-13",
    "level": "capstone",
    "serial": 21,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-d-0022",
@@ -1953,9 +1953,9 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “return age > 18” on line 2, every test still passes, but is_adult(18) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return age > 18” instead of “return age >= 18”. Every test would still pass, but is_adult(18) would give False instead of True. The other calls are already tested or give the same answer either way.",
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0023",
@@ -2435,7 +2435,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “best = 0” on line 2, every test still passes, but largest([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way."
+     "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but largest([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way."
     },
     {
      "id": "tf-d-0028c",
@@ -2505,7 +2505,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-12-20",
    "level": "capstone",
    "serial": 28,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0029",
@@ -2570,11 +2570,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return int(amount * 100)” on line 2, every test still passes, but to_cents(19.99) gives 1998 instead of 1999. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return int(amount * 100)” instead of “return int(round(amount * 100))”. Every test would still pass, but to_cents(19.99) would give 1998 instead of 1999. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "moral": "19.99 is not stored as exactly 19.99, and cutting finds out.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0030",
@@ -3083,7 +3083,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "With the bug “return (b - a) * t” on line 2, every test still passes, but blend(2, 6, 0.5) gives 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “return (b - a) * t” instead of “return a + (b - a) * t”. Every test would still pass, but blend(2, 6, 0.5) would give 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
      "pool": "numerical",
      "review": true
     },
@@ -3153,7 +3153,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-12-27",
    "level": "capstone",
    "serial": 35,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0036",
@@ -3219,11 +3219,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return sum(abs(x - m) for x in xs) / len(xs)” on line 3, every test still passes, but variance([0, 4]) gives 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 3 had a likely bug: “return sum(abs(x - m) for x in xs) / len(xs)” instead of “return sum((x - m) ** 2 for x in xs) / len(xs)”. Every test would still pass, but variance([0, 4]) would give 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "moral": "One squared is one: a poor choice for testing a square.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0037",
@@ -3729,7 +3729,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “return (new - old) / old * 100” on line 2, every test still passes, but percent_change(-50, -25) gives -50.0 instead of 50.0. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “return (new - old) / old * 100” instead of “return (new - old) / abs(old) * 100”. Every test would still pass, but percent_change(-50, -25) would give -50.0 instead of 50.0. The other calls are already tested or give the same answer either way.",
      "pool": "numerical",
      "review": true
     },
@@ -3799,7 +3799,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-01-03",
    "level": "capstone",
    "serial": 42,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0043",
@@ -3864,11 +3864,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return sum(int(x) for x in xs)” on line 2, every test still passes, but total([0.5, 0.25]) gives 0 instead of 0.75. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return sum(int(x) for x in xs)” instead of “return sum(xs)”. Every test would still pass, but total([0.5, 0.25]) would give 0 instead of 0.75. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "moral": "If the promise is fractions, test a fraction.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0044",
@@ -4390,7 +4390,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “return abs(measured - true) / true” on line 4, every test still passes, but relative_error(-1, -2) gives -0.5 instead of 0.5. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 4 had a likely bug: “return abs(measured - true) / true” instead of “return abs(measured - true) / abs(true)”. Every test would still pass, but relative_error(-1, -2) would give -0.5 instead of 0.5. The other calls are already tested or give the same answer either way.",
      "pool": "numerical",
      "review": true
     },
@@ -4462,7 +4462,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-01-10",
    "level": "capstone",
    "serial": 49,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0050",
@@ -4528,11 +4528,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “s = len(xs)” on line 2, every test still passes, but shares([3, 1]) gives [1.5, 0.5] instead of [0.75, 0.25]. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “s = len(xs)” instead of “s = sum(xs)”. Every test would still pass, but shares([3, 1]) would give [1.5, 0.5] instead of [0.75, 0.25]. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "moral": "When two formulas agree on your inputs, choose other inputs.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0051",
@@ -5035,7 +5035,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "With the bug “return float(c * 9 // 5 + 32)” on line 2, every test still passes, but to_fahrenheit(36.6) gives 97.0 instead of 97.88000000000001. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “return float(c * 9 // 5 + 32)” instead of “return c * 9 / 5 + 32”. Every test would still pass, but to_fahrenheit(36.6) would give 97.0 instead of 97.88000000000001. The other calls are already tested or give the same answer either way.",
      "pool": "numerical",
      "review": true
     },
@@ -5105,7 +5105,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-01-17",
    "level": "capstone",
    "serial": 56,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0057",
@@ -8101,11 +8101,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “if len(text) < limit:” on line 2, every test still passes, but shorten(\"abcde\", 5) gives 'ab...' instead of 'abcde'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if len(text) < limit:” instead of “if len(text) <= limit:”. Every test would still pass, but shorten(\"abcde\", 5) would give 'ab...' instead of 'abcde'. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "moral": "Test the text that fits exactly.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0086",
@@ -8623,7 +8623,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "With the bug “s = list(xs)” on line 2, every test still passes, but median([3, 1, 2]) gives 1 instead of 2. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “s = list(xs)” instead of “s = sorted(xs)”. Every test would still pass, but median([3, 1, 2]) would give 1 instead of 2. The other calls are already tested or give the same answer either way.",
      "pool": "lists-text",
      "review": true
     },
@@ -8697,7 +8697,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-02-21",
    "level": "capstone",
    "serial": 91,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0092",
@@ -8762,11 +8762,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “return str(n).zfill(4)[-4:]” on line 2, every test still passes, but pad_id(12345) gives '2345' instead of '12345'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return str(n).zfill(4)[-4:]” instead of “return str(n).zfill(4)”. Every test would still pass, but pad_id(12345) would give '2345' instead of '12345'. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "moral": "“At least four digits” needs a test with five.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0093",
@@ -9274,7 +9274,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “return ''.join(w[0].upper() for w in name.split(' '))” on line 2, every test still passes, but initials(\" ada lovelace\") gives error:IndexError instead of 'AL'. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “return ''.join(w[0].upper() for w in name.split(' '))” instead of “return ''.join(w[0].upper() for w in name.split())”. Every test would still pass, but initials(\" ada lovelace\") would give an error (IndexError) instead of 'AL'. The other calls are already tested or give the same answer either way.",
      "pool": "lists-text",
      "review": true
     },
@@ -9344,7 +9344,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-02-28",
    "level": "capstone",
    "serial": 98,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-d-0099",
@@ -9413,11 +9413,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “return sorted(seen)” on line 6, every test still passes, but unique([3, 1, 3]) gives [1, 3] instead of [3, 1]. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 6 had a likely bug: “return sorted(seen)” instead of “return seen”. Every test would still pass, but unique([3, 1, 3]) would give [1, 3] instead of [3, 1]. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "moral": "Inputs already in order can never show whether order is kept.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0100",
@@ -9933,7 +9933,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "With the bug “return text.lower().count(word.lower())” on line 2, every test still passes, but count_word(\"other theories\", \"the\") gives 2 instead of 0. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “return text.lower().count(word.lower())” instead of “return text.lower().split().count(word.lower())”. Every test would still pass, but count_word(\"other theories\", \"the\") would give 2 instead of 0. The other calls are already tested or give the same answer either way.",
      "pool": "lists-text",
      "review": true
     },
@@ -10003,7 +10003,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-03-07",
    "level": "capstone",
    "serial": 105,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0106",
@@ -10071,11 +10071,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “for i in range(0, len(xs) - size + 1, size):” on line 3, every test still passes, but chunks([1, 2, 3], 2) gives [[1, 2]] instead of [[1, 2], [3]]. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 3 had a likely bug: “for i in range(0, len(xs) - size + 1, size):” instead of “for i in range(0, len(xs), size):”. Every test would still pass, but chunks([1, 2, 3], 2) would give [[1, 2]] instead of [[1, 2], [3]]. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "moral": "Lists that divide evenly never show you the leftover piece.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0107",
@@ -10584,7 +10584,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "With the bug “return xs[-n:]” on line 2, every test still passes, but last_n([1, 2, 3], 0) gives [1, 2, 3] instead of []. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “return xs[-n:]” instead of “return xs[len(xs) - n:]”. Every test would still pass, but last_n([1, 2, 3], 0) would give [1, 2, 3] instead of []. The other calls are already tested or give the same answer either way.",
      "pool": "lists-text",
      "review": true
     },
@@ -10654,7 +10654,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-03-14",
    "level": "capstone",
    "serial": 112,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0113",
@@ -10719,11 +10719,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return year % 4 == 0 and year % 100 != 0” on line 2, every test still passes, but is_leap(2000) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return year % 4 == 0 and year % 100 != 0” instead of “return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)”. Every test would still pass, but is_leap(2000) would give False instead of True. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "moral": "Each exception in a chain needs its own test, the last one too.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0114",
@@ -11235,7 +11235,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “if name is None:” on line 2, every test still passes, but greet(\"\") gives 'Hello, !' instead of 'Hello, friend!'. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “if name is None:” instead of “if not name:”. Every test would still pass, but greet(\"\") would give 'Hello, !' instead of 'Hello, friend!'. The other calls are already tested or give the same answer either way.",
      "pool": "conditions",
      "review": true
     },
@@ -11307,7 +11307,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-03-21",
    "level": "capstone",
    "serial": 119,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0120",
@@ -11376,11 +11376,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “if x > high + 10:” on line 4, every test still passes, but clamp(15, 0, 10) gives 15 instead of 10. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 4 had a likely bug: “if x > high + 10:” instead of “if x > high:”. Every test would still pass, but clamp(15, 0, 10) would give 15 instead of 10. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "moral": "Two limits, two tests: check both sides.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0121",
@@ -11899,7 +11899,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “if temp > 20:” on line 2, every test still passes, but describe(25) gives 'hot' instead of 'warm'. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “if temp > 20:” instead of “if temp > 30:”. Every test would still pass, but describe(25) would give 'hot' instead of 'warm'. The other calls are already tested or give the same answer either way.",
      "pool": "conditions",
      "review": true
     },
@@ -11973,7 +11973,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-03-28",
    "level": "capstone",
    "serial": 126,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0127",
@@ -12042,11 +12042,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “if x <= 0:” on line 4, every test still passes, but sign(0) gives -1 instead of 0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 4 had a likely bug: “if x <= 0:” instead of “if x < 0:”. Every test would still pass, but sign(0) would give -1 instead of 0. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "moral": "Zero is on neither side; give it its own test.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0128",
@@ -12562,7 +12562,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “if code.upper() == \"HALF\":” on line 2, every test still passes, but price_after(10, None) gives error:AttributeError instead of 10. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “if code.upper() == \"HALF\":” instead of “if code and code.upper() == \"HALF\":”. Every test would still pass, but price_after(10, None) would give an error (AttributeError) instead of 10. The other calls are already tested or give the same answer either way.",
      "pool": "conditions",
      "review": true
     },
@@ -12634,7 +12634,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-04-04",
    "level": "capstone",
    "serial": 133,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-d-0134",
@@ -12703,11 +12703,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “if score > 80:” on line 4, every test still passes, but grade(80) gives 'C' instead of 'B'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 4 had a likely bug: “if score > 80:” instead of “if score >= 80:”. Every test would still pass, but grade(80) would give 'C' instead of 'B'. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "moral": "Every cutoff needs a test right on it.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0135",
@@ -13242,7 +13242,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "With the bug “return has_ticket” on line 2, every test still passes, but can_enter(8, True) gives True instead of False. The other calls are already tested or give the same answer either way.",
+     "explanation": "Suppose line 2 had a likely bug: “return has_ticket” instead of “return age >= 12 and has_ticket”. Every test would still pass, but can_enter(8, True) would give True instead of False. The other calls are already tested or give the same answer either way.",
      "pool": "conditions",
      "review": true
     },
@@ -13312,7 +13312,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-04-11",
    "level": "capstone",
    "serial": 140,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   }
  ],
  "unlimited": [
@@ -13821,13 +13821,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “if values is None:” on line 2, every test still passes, but average([]) gives error:ZeroDivisionError instead of 0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if values is None:” instead of “if not values:”. Every test would still pass, but average([]) would give an error (ZeroDivisionError) instead of 0. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
    "serial": 9,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-u-0010",
@@ -13880,13 +13880,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return age > 25” on line 2, every test still passes, but can_rent_car(25) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return age > 25” instead of “return age >= 25”. Every test would still pass, but can_rent_car(25) would give False instead of True. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
    "serial": 10,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0011",
@@ -13934,13 +13934,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “if b is None:” on line 2, every test still passes, but share(5, 0) gives error:ZeroDivisionError instead of None. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if b is None:” instead of “if b == 0:”. Every test would still pass, but share(5, 0) would give an error (ZeroDivisionError) instead of None. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
    "serial": 11,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-u-0012",
@@ -13995,13 +13995,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “if values is None:” on line 2, every test still passes, but avg_score([]) gives error:ZeroDivisionError instead of 0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if values is None:” instead of “if not values:”. Every test would still pass, but avg_score([]) would give an error (ZeroDivisionError) instead of 0. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
    "serial": 12,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-u-0013",
@@ -14049,13 +14049,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “if b is None:” on line 2, every test still passes, but safe_divide(5, 0) gives error:ZeroDivisionError instead of None. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if b is None:” instead of “if b == 0:”. Every test would still pass, but safe_divide(5, 0) would give an error (ZeroDivisionError) instead of None. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
    "serial": 13,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-u-0014",
@@ -14110,13 +14110,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “if values is None:” on line 2, every test still passes, but mean([]) gives error:ZeroDivisionError instead of 0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if values is None:” instead of “if not values:”. Every test would still pass, but mean([]) would give an error (ZeroDivisionError) instead of 0. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
    "serial": 14,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-u-0015",
@@ -14164,13 +14164,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “if b is None:” on line 2, every test still passes, but ratio(5, 0) gives error:ZeroDivisionError instead of None. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if b is None:” instead of “if b == 0:”. Every test would still pass, but ratio(5, 0) would give an error (ZeroDivisionError) instead of None. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
    "serial": 15,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-u-0016",
@@ -14741,13 +14741,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “best = 0” on line 2, every test still passes, but largest([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but largest([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
    "serial": 25,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0026",
@@ -14804,13 +14804,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “best = 0” on line 2, every test still passes, but top_value([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but top_value([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
    "serial": 26,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0027",
@@ -14867,13 +14867,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “best = 0” on line 2, every test still passes, but max_of([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but max_of([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
    "serial": 27,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0028",
@@ -15163,13 +15163,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"SAM@X.org\") gives 'SAM@X.org' instead of 'sam@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but normalize_email(\"SAM@X.org\") would give 'SAM@X.org' instead of 'sam@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 32,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0033",
@@ -15215,13 +15215,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but tidy_address(\"ANN@X.org\") gives 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but tidy_address(\"ANN@X.org\") would give 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 33,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0034",
@@ -15267,13 +15267,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but clean_email(\"ANN@X.org\") gives 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but clean_email(\"ANN@X.org\") would give 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 34,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0035",
@@ -15319,13 +15319,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"LI@X.org\") gives 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but normalize_email(\"LI@X.org\") would give 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 35,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0036",
@@ -15371,13 +15371,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"RAJ@X.org\") gives 'RAJ@X.org' instead of 'raj@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but normalize_email(\"RAJ@X.org\") would give 'RAJ@X.org' instead of 'raj@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 36,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0037",
@@ -15423,13 +15423,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but tidy_address(\"RAJ@X.org\") gives 'RAJ@X.org' instead of 'raj@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but tidy_address(\"RAJ@X.org\") would give 'RAJ@X.org' instead of 'raj@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 37,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0038",
@@ -17038,7 +17038,7 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return (a * a + b * abs(b)) ** 0.5” on line 2, every test still passes, but hypotenuse(6, -8) gives (3.2401108744351644e-16+5.291502622129181j) instead of 10.0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return (a * a + b * abs(b)) ** 0.5” instead of “return (a * a + b * b) ** 0.5”. Every test would still pass, but hypotenuse(6, -8) would give (3.2401108744351644e-16+5.291502622129181j) instead of 10.0. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "concept": "numerical",
@@ -17046,7 +17046,7 @@ window.TESTFABLES_BANK = {
    "difficulty": 2,
    "moral": "A tolerance wider than the mistake will never see it.",
    "serial": 64,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0065",
@@ -20105,7 +20105,7 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “k = min(k, len(xs))” on line 4, every test still passes, but rotate([1, 2, 3], 4) gives [1, 2, 3] instead of [3, 1, 2]. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 4 had a likely bug: “k = min(k, len(xs))” instead of “k = k % len(xs)”. Every test would still pass, but rotate([1, 2, 3], 4) would give [1, 2, 3] instead of [3, 1, 2]. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "concept": "lists-text",
@@ -20113,7 +20113,7 @@ window.TESTFABLES_BANK = {
    "difficulty": 3,
    "moral": "Wrapping around is the part of a rotation that needs a test.",
    "serial": 110,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0111",
@@ -20357,7 +20357,7 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “return person[\"age\"]” on line 2, every test still passes, but age_of({\"name\": \"Ana\"}) gives error:KeyError instead of None. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return person[\"age\"]” instead of “return person.get(\"age\")”. Every test would still pass, but age_of({\"name\": \"Ana\"}) would give an error (KeyError) instead of None. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "concept": "conditions",
@@ -20365,7 +20365,7 @@ window.TESTFABLES_BANK = {
    "difficulty": 1,
    "moral": "A missing key is the case to try first.",
    "serial": 114,
-   "puzzleVersion": 1
+   "puzzleVersion": 3
   },
   {
    "id": "tf-u-0115",
