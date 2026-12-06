@@ -17,7 +17,7 @@ Each day shows a small Python function and the tests written for it. The tests p
 | Trust / Why | Would you trust this green run? Then: what is the main reason? |
 | Order | Which test passes only because another test ran first? |
 
-The week climbs: Monday Gap, Tuesday Proof, Wednesday Escape, Thursday Strongest, Friday Trust (two parts), Saturday Order, and a Sunday capstone with three questions (Proof, Gap, Escape) about one suite. Every answer is a tap; two tries per question (one for the trust verdict, since it has two choices). Every day ends with a one-line moral.
+The week climbs: Monday Gap, Tuesday Proof, Wednesday Escape, Thursday Strongest, Friday Trust (two parts), Saturday Order, and a Sunday capstone with three questions (Proof, Escape, Gap) about one suite: find the bug that slips through, then the test that would catch it. Every answer is a tap; two tries per question (one for the trust verdict, since it has two choices). Every day ends with a one-line moral.
 
 ## Nothing is asserted: every answer is run
 
