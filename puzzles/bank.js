@@ -61,9 +61,9 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but tidy_address(\"LI@X.org\") gives 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but tidy_address(\"LI@X.org\") would give 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
    "moral": "Test the input people actually type, capitals and all.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0002",
@@ -510,10 +510,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "test_returns_number passed against every bug we planted (“best = 0”, “for v in values[:-1]:”, “if v < best:”), so it proves nothing about the answer. In the same runs, test_middle catches “if v < best:”; test_last catches “for v in values[:-1]:” and “if v < best:”."
+     "explanation": "test_returns_number passed against every bug we planted (“best = 0”, “for v in values[:-1]:”, “if v < best:”), so it proves nothing about the answer. Each of the other tests catches at least one of them."
     },
     {
      "id": "tf-d-0007b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "max_of(values) returns the biggest number in a non-empty list.",
+      "code": [
+       "def max_of(values):",
+       "    best = values[0]",
+       "    for v in values:",
+       "        if v > best:",
+       "            best = v",
+       "    return best"
+      ],
+      "tests": [
+       {
+        "name": "test_middle",
+        "lines": [
+         "def test_middle():",
+         "    assert max_of([1, 5, 3]) == 5"
+        ]
+       },
+       {
+        "name": "test_last",
+        "lines": [
+         "def test_last():",
+         "    assert max_of([2, 9]) == 9"
+        ]
+       },
+       {
+        "name": "test_returns_number",
+        "lines": [
+         "def test_returns_number():",
+         "    assert isinstance(max_of([4, 1]), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 3: for v in values[:-1]:"
+      },
+      {
+       "label": "Line 2: best = 0"
+      },
+      {
+       "label": "Line 4: if v < best:"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “best = 0”, every test still passes. Run against the others: “for v in values[:-1]:” fails test_last; “if v < best:” fails test_middle and test_last."
+    },
+    {
+     "id": "tf-d-0007c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -567,61 +621,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "With the bug “best = 0” on line 2, every test still passes, but max_of([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way."
-    },
-    {
-     "id": "tf-d-0007c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "max_of(values) returns the biggest number in a non-empty list.",
-      "code": [
-       "def max_of(values):",
-       "    best = values[0]",
-       "    for v in values:",
-       "        if v > best:",
-       "            best = v",
-       "    return best"
-      ],
-      "tests": [
-       {
-        "name": "test_middle",
-        "lines": [
-         "def test_middle():",
-         "    assert max_of([1, 5, 3]) == 5"
-        ]
-       },
-       {
-        "name": "test_last",
-        "lines": [
-         "def test_last():",
-         "    assert max_of([2, 9]) == 9"
-        ]
-       },
-       {
-        "name": "test_returns_number",
-        "lines": [
-         "def test_returns_number():",
-         "    assert isinstance(max_of([4, 1]), int)"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 3: for v in values[:-1]:"
-      },
-      {
-       "label": "Line 2: best = 0"
-      },
-      {
-       "label": "Line 4: if v < best:"
-      }
-     ],
-     "answer": 1,
-     "explanation": "With “best = 0”, every test still passes. Run against the others: “for v in values[:-1]:” fails test_last; “if v < best:” fails test_middle and test_last.",
+     "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but max_of([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
      "moral": "Negative numbers are where \"start at zero\" quietly breaks."
     }
    ],
@@ -637,7 +637,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-11-29",
    "level": "capstone",
    "serial": 7,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0008",
@@ -695,9 +695,9 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"ANN@X.org\") gives 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but normalize_email(\"ANN@X.org\") would give 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
    "moral": "Test the input people actually type, capitals and all.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0009",
@@ -1145,10 +1145,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "test_returns_number passed against every bug we planted (“best = 0”, “for v in values[:-1]:”, “if v < best:”), so it proves nothing about the answer. In the same runs, test_middle catches “if v < best:”; test_last catches “for v in values[:-1]:” and “if v < best:”."
+     "explanation": "test_returns_number passed against every bug we planted (“best = 0”, “for v in values[:-1]:”, “if v < best:”), so it proves nothing about the answer. Each of the other tests catches at least one of them."
     },
     {
      "id": "tf-d-0014b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "top_value(values) returns the biggest number in a non-empty list.",
+      "code": [
+       "def top_value(values):",
+       "    best = values[0]",
+       "    for v in values:",
+       "        if v > best:",
+       "            best = v",
+       "    return best"
+      ],
+      "tests": [
+       {
+        "name": "test_middle",
+        "lines": [
+         "def test_middle():",
+         "    assert top_value([1, 5, 3]) == 5"
+        ]
+       },
+       {
+        "name": "test_last",
+        "lines": [
+         "def test_last():",
+         "    assert top_value([2, 9]) == 9"
+        ]
+       },
+       {
+        "name": "test_returns_number",
+        "lines": [
+         "def test_returns_number():",
+         "    assert isinstance(top_value([4, 1]), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: best = 0"
+      },
+      {
+       "label": "Line 4: if v < best:"
+      },
+      {
+       "label": "Line 3: for v in values[:-1]:"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With “best = 0”, every test still passes. Run against the others: “for v in values[:-1]:” fails test_last; “if v < best:” fails test_middle and test_last."
+    },
+    {
+     "id": "tf-d-0014c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -1202,61 +1256,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "With the bug “best = 0” on line 2, every test still passes, but top_value([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way."
-    },
-    {
-     "id": "tf-d-0014c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "top_value(values) returns the biggest number in a non-empty list.",
-      "code": [
-       "def top_value(values):",
-       "    best = values[0]",
-       "    for v in values:",
-       "        if v > best:",
-       "            best = v",
-       "    return best"
-      ],
-      "tests": [
-       {
-        "name": "test_middle",
-        "lines": [
-         "def test_middle():",
-         "    assert top_value([1, 5, 3]) == 5"
-        ]
-       },
-       {
-        "name": "test_last",
-        "lines": [
-         "def test_last():",
-         "    assert top_value([2, 9]) == 9"
-        ]
-       },
-       {
-        "name": "test_returns_number",
-        "lines": [
-         "def test_returns_number():",
-         "    assert isinstance(top_value([4, 1]), int)"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: best = 0"
-      },
-      {
-       "label": "Line 4: if v < best:"
-      },
-      {
-       "label": "Line 3: for v in values[:-1]:"
-      }
-     ],
-     "answer": 0,
-     "explanation": "With “best = 0”, every test still passes. Run against the others: “for v in values[:-1]:” fails test_last; “if v < best:” fails test_middle and test_last.",
+     "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but top_value([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
      "moral": "Negative numbers are where \"start at zero\" quietly breaks."
     }
    ],
@@ -1272,7 +1272,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-12-06",
    "level": "capstone",
    "serial": 14,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0015",
@@ -1337,9 +1337,9 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return age > 16” on line 2, every test still passes, but can_drive(16) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return age > 16” instead of “return age >= 16”. Every test would still pass, but can_drive(16) would give False instead of True. The other calls are already tested or give the same answer either way.",
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0016",
@@ -1765,10 +1765,62 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "test_it_runs passed against every bug we planted (“if values is None:”, “return sum(values) // len(values)”, “return sum(values) / (len(values) + 1)”), so it proves nothing about the answer. In the same runs, test_two_values catches “return sum(values) / (len(values) + 1)”; test_halves catches “return sum(values) // len(values)” and “return sum(values) / (len(values) + 1)”."
+     "explanation": "test_it_runs passed against every bug we planted (“if values is None:”, “return sum(values) // len(values)”, “return sum(values) / (len(values) + 1)”), so it proves nothing about the answer. Each of the other tests catches at least one of them."
     },
     {
      "id": "tf-d-0021b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "avg_score(values) returns the average of a list of numbers, or 0 for an empty list.",
+      "code": [
+       "def avg_score(values):",
+       "    if not values:",
+       "        return 0",
+       "    return sum(values) / len(values)"
+      ],
+      "tests": [
+       {
+        "name": "test_two_values",
+        "lines": [
+         "def test_two_values():",
+         "    assert avg_score([2, 4]) == 3"
+        ]
+       },
+       {
+        "name": "test_it_runs",
+        "lines": [
+         "def test_it_runs():",
+         "    avg_score([1, 2, 3])"
+        ]
+       },
+       {
+        "name": "test_halves",
+        "lines": [
+         "def test_halves():",
+         "    assert avg_score([1, 2]) == 1.5"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 4: return sum(values) // len(values)"
+      },
+      {
+       "label": "Line 4: return sum(values) / (len(values) + 1)"
+      },
+      {
+       "label": "Line 2: if values is None:"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With “if values is None:”, every test still passes. Run against the others: “return sum(values) // len(values)” fails test_halves; “return sum(values) / (len(values) + 1)” fails test_two_values and test_halves."
+    },
+    {
+     "id": "tf-d-0021c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -1820,59 +1872,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "With the bug “if values is None:” on line 2, every test still passes, but avg_score([]) gives error:ZeroDivisionError instead of 0. The other calls are already tested or give the same answer either way."
-    },
-    {
-     "id": "tf-d-0021c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "avg_score(values) returns the average of a list of numbers, or 0 for an empty list.",
-      "code": [
-       "def avg_score(values):",
-       "    if not values:",
-       "        return 0",
-       "    return sum(values) / len(values)"
-      ],
-      "tests": [
-       {
-        "name": "test_two_values",
-        "lines": [
-         "def test_two_values():",
-         "    assert avg_score([2, 4]) == 3"
-        ]
-       },
-       {
-        "name": "test_it_runs",
-        "lines": [
-         "def test_it_runs():",
-         "    avg_score([1, 2, 3])"
-        ]
-       },
-       {
-        "name": "test_halves",
-        "lines": [
-         "def test_halves():",
-         "    assert avg_score([1, 2]) == 1.5"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 4: return sum(values) // len(values)"
-      },
-      {
-       "label": "Line 4: return sum(values) / (len(values) + 1)"
-      },
-      {
-       "label": "Line 2: if values is None:"
-      }
-     ],
-     "answer": 2,
-     "explanation": "With “if values is None:”, every test still passes. Run against the others: “return sum(values) // len(values)” fails test_halves; “return sum(values) / (len(values) + 1)” fails test_two_values and test_halves.",
+     "explanation": "Suppose line 2 had a likely bug: “if values is None:” instead of “if not values:”. Every test would still pass, but avg_score([]) would give an error (ZeroDivisionError) instead of 0. The other calls are already tested or give the same answer either way.",
      "moral": "Ask what the empty case does before anyone else has to."
     }
    ],
@@ -1888,7 +1888,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-12-13",
    "level": "capstone",
    "serial": 21,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0022",
@@ -1953,9 +1953,9 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “return age > 18” on line 2, every test still passes, but is_adult(18) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return age > 18” instead of “return age >= 18”. Every test would still pass, but is_adult(18) would give False instead of True. The other calls are already tested or give the same answer either way.",
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0023",
@@ -2378,10 +2378,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "test_returns_number passed against every bug we planted (“best = 0”, “for v in values[:-1]:”, “if v < best:”), so it proves nothing about the answer. In the same runs, test_middle catches “if v < best:”; test_last catches “for v in values[:-1]:” and “if v < best:”."
+     "explanation": "test_returns_number passed against every bug we planted (“best = 0”, “for v in values[:-1]:”, “if v < best:”), so it proves nothing about the answer. Each of the other tests catches at least one of them."
     },
     {
      "id": "tf-d-0028b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "largest(values) returns the biggest number in a non-empty list.",
+      "code": [
+       "def largest(values):",
+       "    best = values[0]",
+       "    for v in values:",
+       "        if v > best:",
+       "            best = v",
+       "    return best"
+      ],
+      "tests": [
+       {
+        "name": "test_middle",
+        "lines": [
+         "def test_middle():",
+         "    assert largest([1, 5, 3]) == 5"
+        ]
+       },
+       {
+        "name": "test_last",
+        "lines": [
+         "def test_last():",
+         "    assert largest([2, 9]) == 9"
+        ]
+       },
+       {
+        "name": "test_returns_number",
+        "lines": [
+         "def test_returns_number():",
+         "    assert isinstance(largest([4, 1]), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: best = 0"
+      },
+      {
+       "label": "Line 4: if v < best:"
+      },
+      {
+       "label": "Line 3: for v in values[:-1]:"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With “best = 0”, every test still passes. Run against the others: “for v in values[:-1]:” fails test_last; “if v < best:” fails test_middle and test_last."
+    },
+    {
+     "id": "tf-d-0028c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -2435,61 +2489,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “best = 0” on line 2, every test still passes, but largest([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way."
-    },
-    {
-     "id": "tf-d-0028c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "largest(values) returns the biggest number in a non-empty list.",
-      "code": [
-       "def largest(values):",
-       "    best = values[0]",
-       "    for v in values:",
-       "        if v > best:",
-       "            best = v",
-       "    return best"
-      ],
-      "tests": [
-       {
-        "name": "test_middle",
-        "lines": [
-         "def test_middle():",
-         "    assert largest([1, 5, 3]) == 5"
-        ]
-       },
-       {
-        "name": "test_last",
-        "lines": [
-         "def test_last():",
-         "    assert largest([2, 9]) == 9"
-        ]
-       },
-       {
-        "name": "test_returns_number",
-        "lines": [
-         "def test_returns_number():",
-         "    assert isinstance(largest([4, 1]), int)"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: best = 0"
-      },
-      {
-       "label": "Line 4: if v < best:"
-      },
-      {
-       "label": "Line 3: for v in values[:-1]:"
-      }
-     ],
-     "answer": 0,
-     "explanation": "With “best = 0”, every test still passes. Run against the others: “for v in values[:-1]:” fails test_last; “if v < best:” fails test_middle and test_last.",
+     "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but largest([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
      "moral": "Negative numbers are where \"start at zero\" quietly breaks."
     }
    ],
@@ -2505,7 +2505,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-12-20",
    "level": "capstone",
    "serial": 28,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0029",
@@ -2570,11 +2570,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return int(amount * 100)” on line 2, every test still passes, but to_cents(19.99) gives 1998 instead of 1999. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return int(amount * 100)” instead of “return int(round(amount * 100))”. Every test would still pass, but to_cents(19.99) would give 1998 instead of 1999. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "moral": "19.99 is not stored as exactly 19.99, and cutting finds out.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0030",
@@ -3028,12 +3028,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "test_in_range passed against every bug we planted (“return b + (a - b) * t”, “return (b - a) * t”, “return a + (b - a)”), so it proves nothing about the answer. In the same runs, test_quarter catches “return b + (a - b) * t” and “return a + (b - a)”; test_half catches “return a + (b - a)”.",
+     "explanation": "test_in_range passed against every bug we planted (“return b + (a - b) * t”, “return (b - a) * t”, “return a + (b - a)”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "numerical",
      "review": true
     },
     {
      "id": "tf-d-0035b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "blend(a, b, t) returns the value a share t of the way from a to b.",
+      "code": [
+       "def blend(a, b, t):",
+       "    return a + (b - a) * t"
+      ],
+      "tests": [
+       {
+        "name": "test_quarter",
+        "lines": [
+         "def test_quarter():",
+         "    assert abs(blend(0, 10, 0.25) - 2.5) < 1e-9"
+        ]
+       },
+       {
+        "name": "test_in_range",
+        "lines": [
+         "def test_in_range():",
+         "    assert 0 <= blend(0, 10, 0.25) <= 10"
+        ]
+       },
+       {
+        "name": "test_half",
+        "lines": [
+         "def test_half():",
+         "    assert abs(blend(0, 8, 0.5) - 4) < 1e-9"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return a + (b - a)"
+      },
+      {
+       "label": "Line 2: return b + (a - b) * t"
+      },
+      {
+       "label": "Line 2: return (b - a) * t"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With “return (b - a) * t”, every test still passes. Run against the others: “return b + (a - b) * t” fails test_quarter; “return a + (b - a)” fails test_quarter and test_half.",
+     "pool": "numerical",
+     "review": true
+    },
+    {
+     "id": "tf-d-0035c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -3083,59 +3135,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "With the bug “return (b - a) * t” on line 2, every test still passes, but blend(2, 6, 0.5) gives 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
-     "pool": "numerical",
-     "review": true
-    },
-    {
-     "id": "tf-d-0035c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "blend(a, b, t) returns the value a share t of the way from a to b.",
-      "code": [
-       "def blend(a, b, t):",
-       "    return a + (b - a) * t"
-      ],
-      "tests": [
-       {
-        "name": "test_quarter",
-        "lines": [
-         "def test_quarter():",
-         "    assert abs(blend(0, 10, 0.25) - 2.5) < 1e-9"
-        ]
-       },
-       {
-        "name": "test_in_range",
-        "lines": [
-         "def test_in_range():",
-         "    assert 0 <= blend(0, 10, 0.25) <= 10"
-        ]
-       },
-       {
-        "name": "test_half",
-        "lines": [
-         "def test_half():",
-         "    assert abs(blend(0, 8, 0.5) - 4) < 1e-9"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: return a + (b - a)"
-      },
-      {
-       "label": "Line 2: return b + (a - b) * t"
-      },
-      {
-       "label": "Line 2: return (b - a) * t"
-      }
-     ],
-     "answer": 2,
-     "explanation": "With “return (b - a) * t”, every test still passes. Run against the others: “return b + (a - b) * t” fails test_quarter; “return a + (b - a)” fails test_quarter and test_half.",
+     "explanation": "Suppose line 2 had a likely bug: “return (b - a) * t” instead of “return a + (b - a) * t”. Every test would still pass, but blend(2, 6, 0.5) would give 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
      "pool": "numerical",
      "review": true,
      "moral": "A zero in every test hides every mistake that a zero cancels."
@@ -3153,7 +3153,7 @@ window.TESTFABLES_BANK = {
    "date": "2026-12-27",
    "level": "capstone",
    "serial": 35,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0036",
@@ -3219,11 +3219,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return sum(abs(x - m) for x in xs) / len(xs)” on line 3, every test still passes, but variance([0, 4]) gives 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 3 had a likely bug: “return sum(abs(x - m) for x in xs) / len(xs)” instead of “return sum((x - m) ** 2 for x in xs) / len(xs)”. Every test would still pass, but variance([0, 4]) would give 2.0 instead of 4.0. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "moral": "One squared is one: a poor choice for testing a square.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0037",
@@ -3674,12 +3674,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "test_same_twice passed against every bug we planted (“return (new - old) / old * 100”, “return (new - old) / abs(new) * 100”, “return (new - old) / abs(old)”), so it proves nothing about the answer. In the same runs, test_rise catches “return (new - old) / abs(new) * 100” and “return (new - old) / abs(old)”; test_fall catches “return (new - old) / abs(new) * 100” and “return (new - old) / abs(old)”.",
+     "explanation": "test_same_twice passed against every bug we planted (“return (new - old) / old * 100”, “return (new - old) / abs(new) * 100”, “return (new - old) / abs(old)”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "numerical",
      "review": true
     },
     {
      "id": "tf-d-0042b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "percent_change(old, new) returns the change as a percentage of the size of the old value.",
+      "code": [
+       "def percent_change(old, new):",
+       "    return (new - old) / abs(old) * 100"
+      ],
+      "tests": [
+       {
+        "name": "test_rise",
+        "lines": [
+         "def test_rise():",
+         "    assert abs(percent_change(50, 75) - 50) < 1e-9"
+        ]
+       },
+       {
+        "name": "test_same_twice",
+        "lines": [
+         "def test_same_twice():",
+         "    assert percent_change(50, 75) - percent_change(50, 75) == 0"
+        ]
+       },
+       {
+        "name": "test_fall",
+        "lines": [
+         "def test_fall():",
+         "    assert abs(percent_change(80, 60) - (-25)) < 1e-9"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return (new - old) / abs(new) * 100"
+      },
+      {
+       "label": "Line 2: return (new - old) / abs(old)"
+      },
+      {
+       "label": "Line 2: return (new - old) / old * 100"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With “return (new - old) / old * 100”, every test still passes. Run against the others: “return (new - old) / abs(new) * 100” fails test_rise and test_fall; “return (new - old) / abs(old)” fails test_rise and test_fall.",
+     "pool": "numerical",
+     "review": true
+    },
+    {
+     "id": "tf-d-0042c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -3729,59 +3781,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “return (new - old) / old * 100” on line 2, every test still passes, but percent_change(-50, -25) gives -50.0 instead of 50.0. The other calls are already tested or give the same answer either way.",
-     "pool": "numerical",
-     "review": true
-    },
-    {
-     "id": "tf-d-0042c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "percent_change(old, new) returns the change as a percentage of the size of the old value.",
-      "code": [
-       "def percent_change(old, new):",
-       "    return (new - old) / abs(old) * 100"
-      ],
-      "tests": [
-       {
-        "name": "test_rise",
-        "lines": [
-         "def test_rise():",
-         "    assert abs(percent_change(50, 75) - 50) < 1e-9"
-        ]
-       },
-       {
-        "name": "test_same_twice",
-        "lines": [
-         "def test_same_twice():",
-         "    assert percent_change(50, 75) - percent_change(50, 75) == 0"
-        ]
-       },
-       {
-        "name": "test_fall",
-        "lines": [
-         "def test_fall():",
-         "    assert abs(percent_change(80, 60) - (-25)) < 1e-9"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: return (new - old) / abs(new) * 100"
-      },
-      {
-       "label": "Line 2: return (new - old) / abs(old)"
-      },
-      {
-       "label": "Line 2: return (new - old) / old * 100"
-      }
-     ],
-     "answer": 2,
-     "explanation": "With “return (new - old) / old * 100”, every test still passes. Run against the others: “return (new - old) / abs(new) * 100” fails test_rise and test_fall; “return (new - old) / abs(old)” fails test_rise and test_fall.",
+     "explanation": "Suppose line 2 had a likely bug: “return (new - old) / old * 100” instead of “return (new - old) / abs(old) * 100”. Every test would still pass, but percent_change(-50, -25) would give -50.0 instead of 50.0. The other calls are already tested or give the same answer either way.",
      "pool": "numerical",
      "review": true,
      "moral": "Negative numbers turn a formula that looks right into one that is not."
@@ -3799,7 +3799,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-01-03",
    "level": "capstone",
    "serial": 42,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0043",
@@ -3864,11 +3864,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return sum(int(x) for x in xs)” on line 2, every test still passes, but total([0.5, 0.25]) gives 0 instead of 0.75. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return sum(int(x) for x in xs)” instead of “return sum(xs)”. Every test would still pass, but total([0.5, 0.25]) would give 0 instead of 0.75. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "moral": "If the promise is fractions, test a fraction.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0044",
@@ -4333,12 +4333,66 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "test_within_five passed against every bug we planted (“return abs(measured - true) / true”, “return abs(measured - true)”, “if true is None:”), so it proves nothing about the answer. In the same runs, test_tenth catches “return abs(measured - true)”; test_zero_true catches “if true is None:”.",
+     "explanation": "test_within_five passed against every bug we planted (“return abs(measured - true) / true”, “return abs(measured - true)”, “if true is None:”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "numerical",
      "review": true
     },
     {
      "id": "tf-d-0049b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "relative_error(measured, true) returns the error as a share of the true value, or the plain error when the true value is 0. It is never negative.",
+      "code": [
+       "def relative_error(measured, true):",
+       "    if true == 0:",
+       "        return abs(measured)",
+       "    return abs(measured - true) / abs(true)"
+      ],
+      "tests": [
+       {
+        "name": "test_tenth",
+        "lines": [
+         "def test_tenth():",
+         "    assert abs(relative_error(11, 10) - 0.1) < 1e-9"
+        ]
+       },
+       {
+        "name": "test_within_five",
+        "lines": [
+         "def test_within_five():",
+         "    assert abs(relative_error(11, 10) - 0.1) < 5"
+        ]
+       },
+       {
+        "name": "test_zero_true",
+        "lines": [
+         "def test_zero_true():",
+         "    assert abs(relative_error(0.5, 0) - 0.5) < 1e-9"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 4: return abs(measured - true) / true"
+      },
+      {
+       "label": "Line 2: if true is None:"
+      },
+      {
+       "label": "Line 4: return abs(measured - true)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With “return abs(measured - true) / true”, every test still passes. Run against the others: “return abs(measured - true)” fails test_tenth; “if true is None:” fails test_zero_true.",
+     "pool": "numerical",
+     "review": true
+    },
+    {
+     "id": "tf-d-0049c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -4390,61 +4444,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “return abs(measured - true) / true” on line 4, every test still passes, but relative_error(-1, -2) gives -0.5 instead of 0.5. The other calls are already tested or give the same answer either way.",
-     "pool": "numerical",
-     "review": true
-    },
-    {
-     "id": "tf-d-0049c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "relative_error(measured, true) returns the error as a share of the true value, or the plain error when the true value is 0. It is never negative.",
-      "code": [
-       "def relative_error(measured, true):",
-       "    if true == 0:",
-       "        return abs(measured)",
-       "    return abs(measured - true) / abs(true)"
-      ],
-      "tests": [
-       {
-        "name": "test_tenth",
-        "lines": [
-         "def test_tenth():",
-         "    assert abs(relative_error(11, 10) - 0.1) < 1e-9"
-        ]
-       },
-       {
-        "name": "test_within_five",
-        "lines": [
-         "def test_within_five():",
-         "    assert abs(relative_error(11, 10) - 0.1) < 5"
-        ]
-       },
-       {
-        "name": "test_zero_true",
-        "lines": [
-         "def test_zero_true():",
-         "    assert abs(relative_error(0.5, 0) - 0.5) < 1e-9"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 4: return abs(measured - true) / true"
-      },
-      {
-       "label": "Line 2: if true is None:"
-      },
-      {
-       "label": "Line 4: return abs(measured - true)"
-      }
-     ],
-     "answer": 0,
-     "explanation": "With “return abs(measured - true) / true”, every test still passes. Run against the others: “return abs(measured - true)” fails test_tenth; “if true is None:” fails test_zero_true.",
+     "explanation": "Suppose line 4 had a likely bug: “return abs(measured - true) / true” instead of “return abs(measured - true) / abs(true)”. Every test would still pass, but relative_error(-1, -2) would give -0.5 instead of 0.5. The other calls are already tested or give the same answer either way.",
      "pool": "numerical",
      "review": true,
      "moral": "An error that comes out negative is an error in the error."
@@ -4462,7 +4462,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-01-10",
    "level": "capstone",
    "serial": 49,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0050",
@@ -4528,11 +4528,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “s = len(xs)” on line 2, every test still passes, but shares([3, 1]) gives [1.5, 0.5] instead of [0.75, 0.25]. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “s = len(xs)” instead of “s = sum(xs)”. Every test would still pass, but shares([3, 1]) would give [1.5, 0.5] instead of [0.75, 0.25]. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "moral": "When two formulas agree on your inputs, choose other inputs.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0051",
@@ -4980,12 +4980,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "test_is_number passed against every bug we planted (“return float(c * 9 // 5 + 32)”, “return (c + 32) * 9 / 5”, “return c * 9 / 5”), so it proves nothing about the answer. In the same runs, test_boiling catches “return (c + 32) * 9 / 5” and “return c * 9 / 5”; test_freezing catches “return (c + 32) * 9 / 5” and “return c * 9 / 5”.",
+     "explanation": "test_is_number passed against every bug we planted (“return float(c * 9 // 5 + 32)”, “return (c + 32) * 9 / 5”, “return c * 9 / 5”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "numerical",
      "review": true
     },
     {
      "id": "tf-d-0056b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "to_fahrenheit(c) converts a temperature from Celsius.",
+      "code": [
+       "def to_fahrenheit(c):",
+       "    return c * 9 / 5 + 32"
+      ],
+      "tests": [
+       {
+        "name": "test_boiling",
+        "lines": [
+         "def test_boiling():",
+         "    assert abs(to_fahrenheit(100) - 212) < 1e-9"
+        ]
+       },
+       {
+        "name": "test_freezing",
+        "lines": [
+         "def test_freezing():",
+         "    assert abs(to_fahrenheit(0) - 32) < 1e-9"
+        ]
+       },
+       {
+        "name": "test_is_number",
+        "lines": [
+         "def test_is_number():",
+         "    assert isinstance(to_fahrenheit(10), (int, float))"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return c * 9 / 5"
+      },
+      {
+       "label": "Line 2: return float(c * 9 // 5 + 32)"
+      },
+      {
+       "label": "Line 2: return (c + 32) * 9 / 5"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “return float(c * 9 // 5 + 32)”, every test still passes. Run against the others: “return (c + 32) * 9 / 5” fails test_boiling and test_freezing; “return c * 9 / 5” fails test_boiling and test_freezing.",
+     "pool": "numerical",
+     "review": true
+    },
+    {
+     "id": "tf-d-0056c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -5035,59 +5087,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "With the bug “return float(c * 9 // 5 + 32)” on line 2, every test still passes, but to_fahrenheit(36.6) gives 97.0 instead of 97.88000000000001. The other calls are already tested or give the same answer either way.",
-     "pool": "numerical",
-     "review": true
-    },
-    {
-     "id": "tf-d-0056c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "to_fahrenheit(c) converts a temperature from Celsius.",
-      "code": [
-       "def to_fahrenheit(c):",
-       "    return c * 9 / 5 + 32"
-      ],
-      "tests": [
-       {
-        "name": "test_boiling",
-        "lines": [
-         "def test_boiling():",
-         "    assert abs(to_fahrenheit(100) - 212) < 1e-9"
-        ]
-       },
-       {
-        "name": "test_freezing",
-        "lines": [
-         "def test_freezing():",
-         "    assert abs(to_fahrenheit(0) - 32) < 1e-9"
-        ]
-       },
-       {
-        "name": "test_is_number",
-        "lines": [
-         "def test_is_number():",
-         "    assert isinstance(to_fahrenheit(10), (int, float))"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: return c * 9 / 5"
-      },
-      {
-       "label": "Line 2: return float(c * 9 // 5 + 32)"
-      },
-      {
-       "label": "Line 2: return (c + 32) * 9 / 5"
-      }
-     ],
-     "answer": 1,
-     "explanation": "With “return float(c * 9 // 5 + 32)”, every test still passes. Run against the others: “return (c + 32) * 9 / 5” fails test_boiling and test_freezing; “return c * 9 / 5” fails test_boiling and test_freezing.",
+     "explanation": "Suppose line 2 had a likely bug: “return float(c * 9 // 5 + 32)” instead of “return c * 9 / 5 + 32”. Every test would still pass, but to_fahrenheit(36.6) would give 97.0 instead of 97.88000000000001. The other calls are already tested or give the same answer either way.",
      "pool": "numerical",
      "review": true,
      "moral": "Round inputs make rounding bugs invisible."
@@ -5105,7 +5105,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-01-17",
    "level": "capstone",
    "serial": 56,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0057",
@@ -8101,11 +8101,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “if len(text) < limit:” on line 2, every test still passes, but shorten(\"abcde\", 5) gives 'ab...' instead of 'abcde'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if len(text) < limit:” instead of “if len(text) <= limit:”. Every test would still pass, but shorten(\"abcde\", 5) would give 'ab...' instead of 'abcde'. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "moral": "Test the text that fits exactly.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0086",
@@ -8564,12 +8564,68 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "test_all_same passed against every bug we planted (“s = list(xs)”, “return s[n // 2]”, “return s[n // 2 - 1]”), so it proves nothing about the answer. In the same runs, test_odd catches “return s[n // 2 - 1]”; test_even catches “return s[n // 2]”.",
+     "explanation": "test_all_same passed against every bug we planted (“s = list(xs)”, “return s[n // 2]”, “return s[n // 2 - 1]”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "lists-text",
      "review": true
     },
     {
      "id": "tf-d-0091b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "median(xs) returns the middle value of a non-empty list, or the average of the two middle values when its length is even.",
+      "code": [
+       "def median(xs):",
+       "    s = sorted(xs)",
+       "    n = len(s)",
+       "    if n % 2 == 1:",
+       "        return s[n // 2]",
+       "    return (s[n // 2 - 1] + s[n // 2]) / 2"
+      ],
+      "tests": [
+       {
+        "name": "test_odd",
+        "lines": [
+         "def test_odd():",
+         "    assert median([1, 2, 3]) == 2"
+        ]
+       },
+       {
+        "name": "test_even",
+        "lines": [
+         "def test_even():",
+         "    assert median([1, 2, 3, 4]) == 2.5"
+        ]
+       },
+       {
+        "name": "test_all_same",
+        "lines": [
+         "def test_all_same():",
+         "    assert median([4, 4, 4]) == 4"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 6: return s[n // 2]"
+      },
+      {
+       "label": "Line 5: return s[n // 2 - 1]"
+      },
+      {
+       "label": "Line 2: s = list(xs)"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With “s = list(xs)”, every test still passes. Run against the others: “return s[n // 2]” fails test_even; “return s[n // 2 - 1]” fails test_odd.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0091c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -8623,63 +8679,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "With the bug “s = list(xs)” on line 2, every test still passes, but median([3, 1, 2]) gives 1 instead of 2. The other calls are already tested or give the same answer either way.",
-     "pool": "lists-text",
-     "review": true
-    },
-    {
-     "id": "tf-d-0091c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "median(xs) returns the middle value of a non-empty list, or the average of the two middle values when its length is even.",
-      "code": [
-       "def median(xs):",
-       "    s = sorted(xs)",
-       "    n = len(s)",
-       "    if n % 2 == 1:",
-       "        return s[n // 2]",
-       "    return (s[n // 2 - 1] + s[n // 2]) / 2"
-      ],
-      "tests": [
-       {
-        "name": "test_odd",
-        "lines": [
-         "def test_odd():",
-         "    assert median([1, 2, 3]) == 2"
-        ]
-       },
-       {
-        "name": "test_even",
-        "lines": [
-         "def test_even():",
-         "    assert median([1, 2, 3, 4]) == 2.5"
-        ]
-       },
-       {
-        "name": "test_all_same",
-        "lines": [
-         "def test_all_same():",
-         "    assert median([4, 4, 4]) == 4"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 6: return s[n // 2]"
-      },
-      {
-       "label": "Line 5: return s[n // 2 - 1]"
-      },
-      {
-       "label": "Line 2: s = list(xs)"
-      }
-     ],
-     "answer": 2,
-     "explanation": "With “s = list(xs)”, every test still passes. Run against the others: “return s[n // 2]” fails test_even; “return s[n // 2 - 1]” fails test_odd.",
+     "explanation": "Suppose line 2 had a likely bug: “s = list(xs)” instead of “s = sorted(xs)”. Every test would still pass, but median([3, 1, 2]) would give 1 instead of 2. The other calls are already tested or give the same answer either way.",
      "pool": "lists-text",
      "review": true,
      "moral": "Sorted test data never checks the sort."
@@ -8697,7 +8697,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-02-21",
    "level": "capstone",
    "serial": 91,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0092",
@@ -8762,11 +8762,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “return str(n).zfill(4)[-4:]” on line 2, every test still passes, but pad_id(12345) gives '2345' instead of '12345'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return str(n).zfill(4)[-4:]” instead of “return str(n).zfill(4)”. Every test would still pass, but pad_id(12345) would give '2345' instead of '12345'. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "moral": "“At least four digits” needs a test with five.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0093",
@@ -9219,12 +9219,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "test_is_text passed against every bug we planted (“return ''.join(w[0].upper() for w in name.split(' '))”, “return ''.join(w[0] for w in name.split())”, “return name[0].upper()”), so it proves nothing about the answer. In the same runs, test_two_words catches “return ''.join(w[0] for w in name.split())” and “return name[0].upper()”; test_capitals catches “return name[0].upper()”.",
+     "explanation": "test_is_text passed against every bug we planted (“return ''.join(w[0].upper() for w in name.split(' '))”, “return ''.join(w[0] for w in name.split())”, “return name[0].upper()”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "lists-text",
      "review": true
     },
     {
      "id": "tf-d-0098b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "initials(name) returns the first letter of each word in a name, in capitals.",
+      "code": [
+       "def initials(name):",
+       "    return ''.join(w[0].upper() for w in name.split())"
+      ],
+      "tests": [
+       {
+        "name": "test_two_words",
+        "lines": [
+         "def test_two_words():",
+         "    assert initials(\"ada lovelace\") == \"AL\""
+        ]
+       },
+       {
+        "name": "test_capitals",
+        "lines": [
+         "def test_capitals():",
+         "    assert initials(\"Grace Hopper\") == \"GH\""
+        ]
+       },
+       {
+        "name": "test_is_text",
+        "lines": [
+         "def test_is_text():",
+         "    assert isinstance(initials(\"alan turing\"), str)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return ''.join(w[0].upper() for w in name.split(' '))"
+      },
+      {
+       "label": "Line 2: return ''.join(w[0] for w in name.split())"
+      },
+      {
+       "label": "Line 2: return name[0].upper()"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With “return ''.join(w[0].upper() for w in name.split(' '))”, every test still passes. Run against the others: “return ''.join(w[0] for w in name.split())” fails test_two_words; “return name[0].upper()” fails test_two_words and test_capitals.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0098c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -9274,59 +9326,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “return ''.join(w[0].upper() for w in name.split(' '))” on line 2, every test still passes, but initials(\" ada lovelace\") gives error:IndexError instead of 'AL'. The other calls are already tested or give the same answer either way.",
-     "pool": "lists-text",
-     "review": true
-    },
-    {
-     "id": "tf-d-0098c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "initials(name) returns the first letter of each word in a name, in capitals.",
-      "code": [
-       "def initials(name):",
-       "    return ''.join(w[0].upper() for w in name.split())"
-      ],
-      "tests": [
-       {
-        "name": "test_two_words",
-        "lines": [
-         "def test_two_words():",
-         "    assert initials(\"ada lovelace\") == \"AL\""
-        ]
-       },
-       {
-        "name": "test_capitals",
-        "lines": [
-         "def test_capitals():",
-         "    assert initials(\"Grace Hopper\") == \"GH\""
-        ]
-       },
-       {
-        "name": "test_is_text",
-        "lines": [
-         "def test_is_text():",
-         "    assert isinstance(initials(\"alan turing\"), str)"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: return ''.join(w[0].upper() for w in name.split(' '))"
-      },
-      {
-       "label": "Line 2: return ''.join(w[0] for w in name.split())"
-      },
-      {
-       "label": "Line 2: return name[0].upper()"
-      }
-     ],
-     "answer": 0,
-     "explanation": "With “return ''.join(w[0].upper() for w in name.split(' '))”, every test still passes. Run against the others: “return ''.join(w[0] for w in name.split())” fails test_two_words; “return name[0].upper()” fails test_two_words and test_capitals.",
+     "explanation": "Suppose line 2 had a likely bug: “return ''.join(w[0].upper() for w in name.split(' '))” instead of “return ''.join(w[0].upper() for w in name.split())”. Every test would still pass, but initials(\" ada lovelace\") would give an error (IndexError) instead of 'AL'. The other calls are already tested or give the same answer either way.",
      "pool": "lists-text",
      "review": true,
      "moral": "Real input has stray spaces in it."
@@ -9344,7 +9344,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-02-28",
    "level": "capstone",
    "serial": 98,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0099",
@@ -9413,11 +9413,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “return sorted(seen)” on line 6, every test still passes, but unique([3, 1, 3]) gives [1, 3] instead of [3, 1]. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 6 had a likely bug: “return sorted(seen)” instead of “return seen”. Every test would still pass, but unique([3, 1, 3]) would give [1, 3] instead of [3, 1]. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "moral": "Inputs already in order can never show whether order is kept.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0100",
@@ -9878,12 +9878,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "test_whole_number passed against every bug we planted (“return text.lower().count(word.lower())”, “return text.split().count(word)”, “return int(word.lower() in text.lower().split())”), so it proves nothing about the answer. In the same runs, test_twice catches “return int(word.lower() in text.lower().split())”; test_capital catches “return text.split().count(word)”.",
+     "explanation": "test_whole_number passed against every bug we planted (“return text.lower().count(word.lower())”, “return text.split().count(word)”, “return int(word.lower() in text.lower().split())”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "lists-text",
      "review": true
     },
     {
      "id": "tf-d-0105b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "count_word(text, word) counts how often word appears as a whole word, ignoring capitals.",
+      "code": [
+       "def count_word(text, word):",
+       "    return text.lower().split().count(word.lower())"
+      ],
+      "tests": [
+       {
+        "name": "test_twice",
+        "lines": [
+         "def test_twice():",
+         "    assert count_word(\"the cat and the hat\", \"the\") == 2"
+        ]
+       },
+       {
+        "name": "test_capital",
+        "lines": [
+         "def test_capital():",
+         "    assert count_word(\"The end\", \"the\") == 1"
+        ]
+       },
+       {
+        "name": "test_whole_number",
+        "lines": [
+         "def test_whole_number():",
+         "    assert isinstance(count_word(\"a cat\", \"cat\"), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return text.split().count(word)"
+      },
+      {
+       "label": "Line 2: return text.lower().count(word.lower())"
+      },
+      {
+       "label": "Line 2: return int(word.lower() in text.lower().split())"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “return text.lower().count(word.lower())”, every test still passes. Run against the others: “return text.split().count(word)” fails test_capital; “return int(word.lower() in text.lower().split())” fails test_twice.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0105c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -9933,59 +9985,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "With the bug “return text.lower().count(word.lower())” on line 2, every test still passes, but count_word(\"other theories\", \"the\") gives 2 instead of 0. The other calls are already tested or give the same answer either way.",
-     "pool": "lists-text",
-     "review": true
-    },
-    {
-     "id": "tf-d-0105c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "count_word(text, word) counts how often word appears as a whole word, ignoring capitals.",
-      "code": [
-       "def count_word(text, word):",
-       "    return text.lower().split().count(word.lower())"
-      ],
-      "tests": [
-       {
-        "name": "test_twice",
-        "lines": [
-         "def test_twice():",
-         "    assert count_word(\"the cat and the hat\", \"the\") == 2"
-        ]
-       },
-       {
-        "name": "test_capital",
-        "lines": [
-         "def test_capital():",
-         "    assert count_word(\"The end\", \"the\") == 1"
-        ]
-       },
-       {
-        "name": "test_whole_number",
-        "lines": [
-         "def test_whole_number():",
-         "    assert isinstance(count_word(\"a cat\", \"cat\"), int)"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: return text.split().count(word)"
-      },
-      {
-       "label": "Line 2: return text.lower().count(word.lower())"
-      },
-      {
-       "label": "Line 2: return int(word.lower() in text.lower().split())"
-      }
-     ],
-     "answer": 1,
-     "explanation": "With “return text.lower().count(word.lower())”, every test still passes. Run against the others: “return text.split().count(word)” fails test_capital; “return int(word.lower() in text.lower().split())” fails test_twice.",
+     "explanation": "Suppose line 2 had a likely bug: “return text.lower().count(word.lower())” instead of “return text.lower().split().count(word.lower())”. Every test would still pass, but count_word(\"other theories\", \"the\") would give 2 instead of 0. The other calls are already tested or give the same answer either way.",
      "pool": "lists-text",
      "review": true,
      "moral": "Test a word that hides inside another word."
@@ -10003,7 +10003,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-03-07",
    "level": "capstone",
    "serial": 105,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0106",
@@ -10071,11 +10071,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “for i in range(0, len(xs) - size + 1, size):” on line 3, every test still passes, but chunks([1, 2, 3], 2) gives [[1, 2]] instead of [[1, 2], [3]]. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 3 had a likely bug: “for i in range(0, len(xs) - size + 1, size):” instead of “for i in range(0, len(xs), size):”. Every test would still pass, but chunks([1, 2, 3], 2) would give [[1, 2]] instead of [[1, 2], [3]]. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "moral": "Lists that divide evenly never show you the leftover piece.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0107",
@@ -10529,12 +10529,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "test_is_list passed against every bug we planted (“return xs[-n:]”, “return xs[:n]”, “return xs[len(xs) - n + 1:]”), so it proves nothing about the answer. In the same runs, test_two catches “return xs[:n]” and “return xs[len(xs) - n + 1:]”; test_all catches “return xs[len(xs) - n + 1:]”.",
+     "explanation": "test_is_list passed against every bug we planted (“return xs[-n:]”, “return xs[:n]”, “return xs[len(xs) - n + 1:]”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "lists-text",
      "review": true
     },
     {
      "id": "tf-d-0112b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "last_n(xs, n) returns the last n items of a list, for any n from 0 up to its length.",
+      "code": [
+       "def last_n(xs, n):",
+       "    return xs[len(xs) - n:]"
+      ],
+      "tests": [
+       {
+        "name": "test_two",
+        "lines": [
+         "def test_two():",
+         "    assert last_n([1, 2, 3, 4], 2) == [3, 4]"
+        ]
+       },
+       {
+        "name": "test_all",
+        "lines": [
+         "def test_all():",
+         "    assert last_n([5, 6], 2) == [5, 6]"
+        ]
+       },
+       {
+        "name": "test_is_list",
+        "lines": [
+         "def test_is_list():",
+         "    assert isinstance(last_n([1, 2, 3], 1), list)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return xs[:n]"
+      },
+      {
+       "label": "Line 2: return xs[-n:]"
+      },
+      {
+       "label": "Line 2: return xs[len(xs) - n + 1:]"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “return xs[-n:]”, every test still passes. Run against the others: “return xs[:n]” fails test_two; “return xs[len(xs) - n + 1:]” fails test_two and test_all.",
+     "pool": "lists-text",
+     "review": true
+    },
+    {
+     "id": "tf-d-0112c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -10584,59 +10636,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "With the bug “return xs[-n:]” on line 2, every test still passes, but last_n([1, 2, 3], 0) gives [1, 2, 3] instead of []. The other calls are already tested or give the same answer either way.",
-     "pool": "lists-text",
-     "review": true
-    },
-    {
-     "id": "tf-d-0112c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "last_n(xs, n) returns the last n items of a list, for any n from 0 up to its length.",
-      "code": [
-       "def last_n(xs, n):",
-       "    return xs[len(xs) - n:]"
-      ],
-      "tests": [
-       {
-        "name": "test_two",
-        "lines": [
-         "def test_two():",
-         "    assert last_n([1, 2, 3, 4], 2) == [3, 4]"
-        ]
-       },
-       {
-        "name": "test_all",
-        "lines": [
-         "def test_all():",
-         "    assert last_n([5, 6], 2) == [5, 6]"
-        ]
-       },
-       {
-        "name": "test_is_list",
-        "lines": [
-         "def test_is_list():",
-         "    assert isinstance(last_n([1, 2, 3], 1), list)"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: return xs[:n]"
-      },
-      {
-       "label": "Line 2: return xs[-n:]"
-      },
-      {
-       "label": "Line 2: return xs[len(xs) - n + 1:]"
-      }
-     ],
-     "answer": 1,
-     "explanation": "With “return xs[-n:]”, every test still passes. Run against the others: “return xs[:n]” fails test_two; “return xs[len(xs) - n + 1:]” fails test_two and test_all.",
+     "explanation": "Suppose line 2 had a likely bug: “return xs[-n:]” instead of “return xs[len(xs) - n:]”. Every test would still pass, but last_n([1, 2, 3], 0) would give [1, 2, 3] instead of []. The other calls are already tested or give the same answer either way.",
      "pool": "lists-text",
      "review": true,
      "moral": "Zero is a size too: ask what n = 0 does."
@@ -10654,7 +10654,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-03-14",
    "level": "capstone",
    "serial": 112,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0113",
@@ -10719,11 +10719,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return year % 4 == 0 and year % 100 != 0” on line 2, every test still passes, but is_leap(2000) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return year % 4 == 0 and year % 100 != 0” instead of “return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)”. Every test would still pass, but is_leap(2000) would give False instead of True. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "moral": "Each exception in a chain needs its own test, the last one too.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0114",
@@ -11178,12 +11178,66 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "test_hello passed against every bug we planted (“if name is None:”, “if name == \"nobody\":”, “return \"Hello, \" + name”), so it proves nothing about the answer. In the same runs, test_name catches “return \"Hello, \" + name”; test_none catches “if name == \"nobody\":” and “return \"Hello, \" + name”.",
+     "explanation": "test_hello passed against every bug we planted (“if name is None:”, “if name == \"nobody\":”, “return \"Hello, \" + name”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "conditions",
      "review": true
     },
     {
      "id": "tf-d-0119b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "greet(name) returns \"Hello, \" + name + \"!\", or \"Hello, friend!\" when name is empty or None.",
+      "code": [
+       "def greet(name):",
+       "    if not name:",
+       "        name = \"friend\"",
+       "    return \"Hello, \" + name + \"!\""
+      ],
+      "tests": [
+       {
+        "name": "test_name",
+        "lines": [
+         "def test_name():",
+         "    assert greet(\"Ana\") == \"Hello, Ana!\""
+        ]
+       },
+       {
+        "name": "test_none",
+        "lines": [
+         "def test_none():",
+         "    assert greet(None) == \"Hello, friend!\""
+        ]
+       },
+       {
+        "name": "test_hello",
+        "lines": [
+         "def test_hello():",
+         "    assert greet(\"Bo\").startswith(\"Hello\")"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 4: return \"Hello, \" + name"
+      },
+      {
+       "label": "Line 2: if name == \"nobody\":"
+      },
+      {
+       "label": "Line 2: if name is None:"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With “if name is None:”, every test still passes. Run against the others: “if name == \"nobody\":” fails test_none; “return \"Hello, \" + name” fails test_name and test_none.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0119c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -11235,61 +11289,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “if name is None:” on line 2, every test still passes, but greet(\"\") gives 'Hello, !' instead of 'Hello, friend!'. The other calls are already tested or give the same answer either way.",
-     "pool": "conditions",
-     "review": true
-    },
-    {
-     "id": "tf-d-0119c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "greet(name) returns \"Hello, \" + name + \"!\", or \"Hello, friend!\" when name is empty or None.",
-      "code": [
-       "def greet(name):",
-       "    if not name:",
-       "        name = \"friend\"",
-       "    return \"Hello, \" + name + \"!\""
-      ],
-      "tests": [
-       {
-        "name": "test_name",
-        "lines": [
-         "def test_name():",
-         "    assert greet(\"Ana\") == \"Hello, Ana!\""
-        ]
-       },
-       {
-        "name": "test_none",
-        "lines": [
-         "def test_none():",
-         "    assert greet(None) == \"Hello, friend!\""
-        ]
-       },
-       {
-        "name": "test_hello",
-        "lines": [
-         "def test_hello():",
-         "    assert greet(\"Bo\").startswith(\"Hello\")"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 4: return \"Hello, \" + name"
-      },
-      {
-       "label": "Line 2: if name == \"nobody\":"
-      },
-      {
-       "label": "Line 2: if name is None:"
-      }
-     ],
-     "answer": 2,
-     "explanation": "With “if name is None:”, every test still passes. Run against the others: “if name == \"nobody\":” fails test_none; “return \"Hello, \" + name” fails test_name and test_none.",
+     "explanation": "Suppose line 2 had a likely bug: “if name is None:” instead of “if not name:”. Every test would still pass, but greet(\"\") would give 'Hello, !' instead of 'Hello, friend!'. The other calls are already tested or give the same answer either way.",
      "pool": "conditions",
      "review": true,
      "moral": "Empty and missing are different inputs; test both."
@@ -11307,7 +11307,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-03-21",
    "level": "capstone",
    "serial": 119,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0120",
@@ -11376,11 +11376,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “if x > high + 10:” on line 4, every test still passes, but clamp(15, 0, 10) gives 15 instead of 10. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 4 had a likely bug: “if x > high + 10:” instead of “if x > high:”. Every test would still pass, but clamp(15, 0, 10) would give 15 instead of 10. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "moral": "Two limits, two tests: check both sides.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0121",
@@ -11840,12 +11840,68 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "test_a_word passed against every bug we planted (“if temp > 20:”, “elif temp > 0:”, “return \"warm\"”), so it proves nothing about the answer. In the same runs, test_hot catches “return \"warm\"”; test_cool catches “elif temp > 0:”.",
+     "explanation": "test_a_word passed against every bug we planted (“if temp > 20:”, “elif temp > 0:”, “return \"warm\"”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "conditions",
      "review": true
     },
     {
      "id": "tf-d-0126b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "describe(temp) returns \"hot\" above 30 degrees, \"warm\" above 20, and \"cool\" otherwise.",
+      "code": [
+       "def describe(temp):",
+       "    if temp > 30:",
+       "        return \"hot\"",
+       "    elif temp > 20:",
+       "        return \"warm\"",
+       "    return \"cool\""
+      ],
+      "tests": [
+       {
+        "name": "test_hot",
+        "lines": [
+         "def test_hot():",
+         "    assert describe(35) == \"hot\""
+        ]
+       },
+       {
+        "name": "test_cool",
+        "lines": [
+         "def test_cool():",
+         "    assert describe(10) == \"cool\""
+        ]
+       },
+       {
+        "name": "test_a_word",
+        "lines": [
+         "def test_a_word():",
+         "    assert describe(18) in (\"hot\", \"warm\", \"cool\")"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 3: return \"warm\""
+      },
+      {
+       "label": "Line 2: if temp > 20:"
+      },
+      {
+       "label": "Line 4: elif temp > 0:"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “if temp > 20:”, every test still passes. Run against the others: “elif temp > 0:” fails test_cool; “return \"warm\"” fails test_hot.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0126c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -11899,63 +11955,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “if temp > 20:” on line 2, every test still passes, but describe(25) gives 'hot' instead of 'warm'. The other calls are already tested or give the same answer either way.",
-     "pool": "conditions",
-     "review": true
-    },
-    {
-     "id": "tf-d-0126c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "describe(temp) returns \"hot\" above 30 degrees, \"warm\" above 20, and \"cool\" otherwise.",
-      "code": [
-       "def describe(temp):",
-       "    if temp > 30:",
-       "        return \"hot\"",
-       "    elif temp > 20:",
-       "        return \"warm\"",
-       "    return \"cool\""
-      ],
-      "tests": [
-       {
-        "name": "test_hot",
-        "lines": [
-         "def test_hot():",
-         "    assert describe(35) == \"hot\""
-        ]
-       },
-       {
-        "name": "test_cool",
-        "lines": [
-         "def test_cool():",
-         "    assert describe(10) == \"cool\""
-        ]
-       },
-       {
-        "name": "test_a_word",
-        "lines": [
-         "def test_a_word():",
-         "    assert describe(18) in (\"hot\", \"warm\", \"cool\")"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 3: return \"warm\""
-      },
-      {
-       "label": "Line 2: if temp > 20:"
-      },
-      {
-       "label": "Line 4: elif temp > 0:"
-      }
-     ],
-     "answer": 1,
-     "explanation": "With “if temp > 20:”, every test still passes. Run against the others: “elif temp > 0:” fails test_cool; “return \"warm\"” fails test_hot.",
+     "explanation": "Suppose line 2 had a likely bug: “if temp > 20:” instead of “if temp > 30:”. Every test would still pass, but describe(25) would give 'hot' instead of 'warm'. The other calls are already tested or give the same answer either way.",
      "pool": "conditions",
      "review": true,
      "moral": "Test the middle band: that is where the order of the branches shows."
@@ -11973,7 +11973,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-03-28",
    "level": "capstone",
    "serial": 126,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0127",
@@ -12042,11 +12042,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “if x <= 0:” on line 4, every test still passes, but sign(0) gives -1 instead of 0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 4 had a likely bug: “if x <= 0:” instead of “if x < 0:”. Every test would still pass, but sign(0) would give -1 instead of 0. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "moral": "Zero is on neither side; give it its own test.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0128",
@@ -12505,12 +12505,66 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "test_number passed against every bug we planted (“if code.upper() == \"HALF\":”, “if code == \"HALF\":”, “if True:”), so it proves nothing about the answer. In the same runs, test_lower catches “if code == \"HALF\":”; test_other catches “if True:”.",
+     "explanation": "test_number passed against every bug we planted (“if code.upper() == \"HALF\":”, “if code == \"HALF\":”, “if True:”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "conditions",
      "review": true
     },
     {
      "id": "tf-d-0133b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "price_after(price, code) halves the price when code is \"HALF\", in any capitals; any other code, or None, leaves it alone.",
+      "code": [
+       "def price_after(price, code):",
+       "    if code and code.upper() == \"HALF\":",
+       "        return price / 2",
+       "    return price"
+      ],
+      "tests": [
+       {
+        "name": "test_lower",
+        "lines": [
+         "def test_lower():",
+         "    assert price_after(10, \"half\") == 5"
+        ]
+       },
+       {
+        "name": "test_other",
+        "lines": [
+         "def test_other():",
+         "    assert price_after(10, \"SAVE\") == 10"
+        ]
+       },
+       {
+        "name": "test_number",
+        "lines": [
+         "def test_number():",
+         "    assert isinstance(price_after(8, \"HALF\"), (int, float))"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: if code == \"HALF\":"
+      },
+      {
+       "label": "Line 2: if code.upper() == \"HALF\":"
+      },
+      {
+       "label": "Line 2: if True:"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “if code.upper() == \"HALF\":”, every test still passes. Run against the others: “if code == \"HALF\":” fails test_lower; “if True:” fails test_other.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0133c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -12562,61 +12616,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "With the bug “if code.upper() == \"HALF\":” on line 2, every test still passes, but price_after(10, None) gives error:AttributeError instead of 10. The other calls are already tested or give the same answer either way.",
-     "pool": "conditions",
-     "review": true
-    },
-    {
-     "id": "tf-d-0133c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "price_after(price, code) halves the price when code is \"HALF\", in any capitals; any other code, or None, leaves it alone.",
-      "code": [
-       "def price_after(price, code):",
-       "    if code and code.upper() == \"HALF\":",
-       "        return price / 2",
-       "    return price"
-      ],
-      "tests": [
-       {
-        "name": "test_lower",
-        "lines": [
-         "def test_lower():",
-         "    assert price_after(10, \"half\") == 5"
-        ]
-       },
-       {
-        "name": "test_other",
-        "lines": [
-         "def test_other():",
-         "    assert price_after(10, \"SAVE\") == 10"
-        ]
-       },
-       {
-        "name": "test_number",
-        "lines": [
-         "def test_number():",
-         "    assert isinstance(price_after(8, \"HALF\"), (int, float))"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: if code == \"HALF\":"
-      },
-      {
-       "label": "Line 2: if code.upper() == \"HALF\":"
-      },
-      {
-       "label": "Line 2: if True:"
-      }
-     ],
-     "answer": 1,
-     "explanation": "With “if code.upper() == \"HALF\":”, every test still passes. Run against the others: “if code == \"HALF\":” fails test_lower; “if True:” fails test_other.",
+     "explanation": "Suppose line 2 had a likely bug: “if code.upper() == \"HALF\":” instead of “if code and code.upper() == \"HALF\":”. Every test would still pass, but price_after(10, None) would give an error (AttributeError) instead of 10. The other calls are already tested or give the same answer either way.",
      "pool": "conditions",
      "review": true,
      "moral": "No code at all is a code too: test None."
@@ -12634,7 +12634,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-04-04",
    "level": "capstone",
    "serial": 133,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0134",
@@ -12703,11 +12703,11 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “if score > 80:” on line 4, every test still passes, but grade(80) gives 'C' instead of 'B'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 4 had a likely bug: “if score > 80:” instead of “if score >= 80:”. Every test would still pass, but grade(80) would give 'C' instead of 'B'. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "moral": "Every cutoff needs a test right on it.",
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-d-0135",
@@ -13187,12 +13187,64 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "test_yes_or_no passed against every bug we planted (“return has_ticket”, “return age < 12 and has_ticket”, “return age >= 12”), so it proves nothing about the answer. In the same runs, test_both catches “return age < 12 and has_ticket”; test_no_ticket catches “return age >= 12”.",
+     "explanation": "test_yes_or_no passed against every bug we planted (“return has_ticket”, “return age < 12 and has_ticket”, “return age >= 12”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
      "pool": "conditions",
      "review": true
     },
     {
      "id": "tf-d-0140b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "can_enter(age, has_ticket) lets someone in only if they are 12 or older and have a ticket.",
+      "code": [
+       "def can_enter(age, has_ticket):",
+       "    return age >= 12 and has_ticket"
+      ],
+      "tests": [
+       {
+        "name": "test_both",
+        "lines": [
+         "def test_both():",
+         "    assert can_enter(30, True) is True"
+        ]
+       },
+       {
+        "name": "test_no_ticket",
+        "lines": [
+         "def test_no_ticket():",
+         "    assert can_enter(30, False) is False"
+        ]
+       },
+       {
+        "name": "test_yes_or_no",
+        "lines": [
+         "def test_yes_or_no():",
+         "    assert isinstance(can_enter(20, True), bool)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 2: return age >= 12"
+      },
+      {
+       "label": "Line 2: return has_ticket"
+      },
+      {
+       "label": "Line 2: return age < 12 and has_ticket"
+      }
+     ],
+     "answer": 1,
+     "explanation": "With “return has_ticket”, every test still passes. Run against the others: “return age < 12 and has_ticket” fails test_both; “return age >= 12” fails test_no_ticket.",
+     "pool": "conditions",
+     "review": true
+    },
+    {
+     "id": "tf-d-0140c",
      "maxAttempts": 2,
      "kind": "gap",
      "label": "Gap",
@@ -13242,59 +13294,7 @@ window.TESTFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "With the bug “return has_ticket” on line 2, every test still passes, but can_enter(8, True) gives True instead of False. The other calls are already tested or give the same answer either way.",
-     "pool": "conditions",
-     "review": true
-    },
-    {
-     "id": "tf-d-0140c",
-     "maxAttempts": 2,
-     "kind": "escapes",
-     "label": "Escape",
-     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
-     "context": {
-      "title": "can_enter(age, has_ticket) lets someone in only if they are 12 or older and have a ticket.",
-      "code": [
-       "def can_enter(age, has_ticket):",
-       "    return age >= 12 and has_ticket"
-      ],
-      "tests": [
-       {
-        "name": "test_both",
-        "lines": [
-         "def test_both():",
-         "    assert can_enter(30, True) is True"
-        ]
-       },
-       {
-        "name": "test_no_ticket",
-        "lines": [
-         "def test_no_ticket():",
-         "    assert can_enter(30, False) is False"
-        ]
-       },
-       {
-        "name": "test_yes_or_no",
-        "lines": [
-         "def test_yes_or_no():",
-         "    assert isinstance(can_enter(20, True), bool)"
-        ]
-       }
-      ]
-     },
-     "choices": [
-      {
-       "label": "Line 2: return age >= 12"
-      },
-      {
-       "label": "Line 2: return has_ticket"
-      },
-      {
-       "label": "Line 2: return age < 12 and has_ticket"
-      }
-     ],
-     "answer": 1,
-     "explanation": "With “return has_ticket”, every test still passes. Run against the others: “return age < 12 and has_ticket” fails test_both; “return age >= 12” fails test_no_ticket.",
+     "explanation": "Suppose line 2 had a likely bug: “return has_ticket” instead of “return age >= 12 and has_ticket”. Every test would still pass, but can_enter(8, True) would give True instead of False. The other calls are already tested or give the same answer either way.",
      "pool": "conditions",
      "review": true,
      "moral": "An \"and\" needs a test where each side fails on its own."
@@ -13312,7 +13312,7 @@ window.TESTFABLES_BANK = {
    "date": "2027-04-11",
    "level": "capstone",
    "serial": 140,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   }
  ],
  "unlimited": [
@@ -13821,13 +13821,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “if values is None:” on line 2, every test still passes, but average([]) gives error:ZeroDivisionError instead of 0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if values is None:” instead of “if not values:”. Every test would still pass, but average([]) would give an error (ZeroDivisionError) instead of 0. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
    "serial": 9,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0010",
@@ -13880,13 +13880,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return age > 25” on line 2, every test still passes, but can_rent_car(25) gives False instead of True. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return age > 25” instead of “return age >= 25”. Every test would still pass, but can_rent_car(25) would give False instead of True. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "The exact boundary is the case most likely to be wrong and least likely to be tested.",
    "serial": 10,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0011",
@@ -13934,13 +13934,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “if b is None:” on line 2, every test still passes, but share(5, 0) gives error:ZeroDivisionError instead of None. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if b is None:” instead of “if b == 0:”. Every test would still pass, but share(5, 0) would give an error (ZeroDivisionError) instead of None. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
    "serial": 11,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0012",
@@ -13995,13 +13995,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “if values is None:” on line 2, every test still passes, but avg_score([]) gives error:ZeroDivisionError instead of 0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if values is None:” instead of “if not values:”. Every test would still pass, but avg_score([]) would give an error (ZeroDivisionError) instead of 0. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
    "serial": 12,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0013",
@@ -14049,13 +14049,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “if b is None:” on line 2, every test still passes, but safe_divide(5, 0) gives error:ZeroDivisionError instead of None. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if b is None:” instead of “if b == 0:”. Every test would still pass, but safe_divide(5, 0) would give an error (ZeroDivisionError) instead of None. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
    "serial": 13,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0014",
@@ -14110,13 +14110,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “if values is None:” on line 2, every test still passes, but mean([]) gives error:ZeroDivisionError instead of 0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if values is None:” instead of “if not values:”. Every test would still pass, but mean([]) would give an error (ZeroDivisionError) instead of 0. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "Ask what the empty case does before anyone else has to.",
    "serial": 14,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0015",
@@ -14164,13 +14164,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “if b is None:” on line 2, every test still passes, but ratio(5, 0) gives error:ZeroDivisionError instead of None. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “if b is None:” instead of “if b == 0:”. Every test would still pass, but ratio(5, 0) would give an error (ZeroDivisionError) instead of None. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 1,
    "difficulty": 1,
    "moral": "If the code promises to handle zero, a test should hand it zero.",
    "serial": 15,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0016",
@@ -14741,13 +14741,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “best = 0” on line 2, every test still passes, but largest([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but largest([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
    "serial": 25,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0026",
@@ -14804,13 +14804,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “best = 0” on line 2, every test still passes, but top_value([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but top_value([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
    "serial": 26,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0027",
@@ -14867,13 +14867,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “best = 0” on line 2, every test still passes, but max_of([-4, -2]) gives 0 instead of -2. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “best = 0” instead of “best = values[0]”. Every test would still pass, but max_of([-4, -2]) would give 0 instead of -2. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 2,
    "difficulty": 2,
    "moral": "Negative numbers are where \"start at zero\" quietly breaks.",
    "serial": 27,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0028",
@@ -15163,13 +15163,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"SAM@X.org\") gives 'SAM@X.org' instead of 'sam@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but normalize_email(\"SAM@X.org\") would give 'SAM@X.org' instead of 'sam@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 32,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0033",
@@ -15215,13 +15215,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but tidy_address(\"ANN@X.org\") gives 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but tidy_address(\"ANN@X.org\") would give 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 33,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0034",
@@ -15267,13 +15267,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but clean_email(\"ANN@X.org\") gives 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but clean_email(\"ANN@X.org\") would give 'ANN@X.org' instead of 'ann@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 34,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0035",
@@ -15319,13 +15319,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"LI@X.org\") gives 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but normalize_email(\"LI@X.org\") would give 'LI@X.org' instead of 'li@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 35,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0036",
@@ -15371,13 +15371,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but normalize_email(\"RAJ@X.org\") gives 'RAJ@X.org' instead of 'raj@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but normalize_email(\"RAJ@X.org\") would give 'RAJ@X.org' instead of 'raj@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 36,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0037",
@@ -15423,13 +15423,13 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "With the bug “return email.strip()” on line 2, every test still passes, but tidy_address(\"RAJ@X.org\") gives 'RAJ@X.org' instead of 'raj@x.org'. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return email.strip()” instead of “return email.strip().lower()”. Every test would still pass, but tidy_address(\"RAJ@X.org\") would give 'RAJ@X.org' instead of 'raj@x.org'. The other calls are already tested or give the same answer either way.",
    "concept": "edges",
    "level": 3,
    "difficulty": 3,
    "moral": "Test the input people actually type, capitals and all.",
    "serial": 37,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0038",
@@ -17038,7 +17038,7 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "With the bug “return (a * a + b * abs(b)) ** 0.5” on line 2, every test still passes, but hypotenuse(6, -8) gives (3.2401108744351644e-16+5.291502622129181j) instead of 10.0. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return (a * a + b * abs(b)) ** 0.5” instead of “return (a * a + b * b) ** 0.5”. Every test would still pass, but hypotenuse(6, -8) would give (3.2401108744351644e-16+5.291502622129181j) instead of 10.0. The other calls are already tested or give the same answer either way.",
    "pool": "numerical",
    "review": true,
    "concept": "numerical",
@@ -17046,7 +17046,7 @@ window.TESTFABLES_BANK = {
    "difficulty": 2,
    "moral": "A tolerance wider than the mistake will never see it.",
    "serial": 64,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0065",
@@ -20105,7 +20105,7 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “k = min(k, len(xs))” on line 4, every test still passes, but rotate([1, 2, 3], 4) gives [1, 2, 3] instead of [3, 1, 2]. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 4 had a likely bug: “k = min(k, len(xs))” instead of “k = k % len(xs)”. Every test would still pass, but rotate([1, 2, 3], 4) would give [1, 2, 3] instead of [3, 1, 2]. The other calls are already tested or give the same answer either way.",
    "pool": "lists-text",
    "review": true,
    "concept": "lists-text",
@@ -20113,7 +20113,7 @@ window.TESTFABLES_BANK = {
    "difficulty": 3,
    "moral": "Wrapping around is the part of a rotation that needs a test.",
    "serial": 110,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0111",
@@ -20357,7 +20357,7 @@ window.TESTFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "With the bug “return person[\"age\"]” on line 2, every test still passes, but age_of({\"name\": \"Ana\"}) gives error:KeyError instead of None. The other calls are already tested or give the same answer either way.",
+   "explanation": "Suppose line 2 had a likely bug: “return person[\"age\"]” instead of “return person.get(\"age\")”. Every test would still pass, but age_of({\"name\": \"Ana\"}) would give an error (KeyError) instead of None. The other calls are already tested or give the same answer either way.",
    "pool": "conditions",
    "review": true,
    "concept": "conditions",
@@ -20365,7 +20365,7 @@ window.TESTFABLES_BANK = {
    "difficulty": 1,
    "moral": "A missing key is the case to try first.",
    "serial": 114,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "tf-u-0115",

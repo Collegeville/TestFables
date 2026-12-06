@@ -67,6 +67,8 @@ const mutate = (spec, m) => spec.impl.map((l, i) => (i === m.line ? m.text : l))
 const asTests = (tests) => tests.map((t) => ({ name: t.name, code: code(t.lines) }));
 const passesAll = (res) => Object.values(res).every((v) => v === 'pass');
 const failed = (res) => Object.entries(res).filter(([, v]) => v !== 'pass').map(([k]) => k);
+// A call's result as a reader would say it: the runner reports a crash as "error:Name".
+const said = (v) => (String(v).startsWith('error:') ? `an error (${String(v).slice(6)})` : v);
 const shownLine = (spec, m) => `Line ${m.line + 1}: ${m.text.trim()}`;
 
 // Everything one scenario needs measured: the suite on the correct code, on each mutant, each
@@ -112,7 +114,7 @@ const Q = {
     return {
       kind: 'gap', label: 'Gap', prompt: 'These tests pass. Which call, added as a test, would catch a bug they miss?', context: context(spec),
       choices: order.map((i) => ({ label: calls[i] })), answer: order.indexOf(a),
-      explanation: `With the bug \`${m.text.trim()}\` on line ${m.line + 1}, every test still passes, but ${calls[a]} gives ${res['gap:mutant'][a]} instead of ${res['gap:correct'][a]}. The other calls are already tested or give the same answer either way.`,
+      explanation: `Suppose line ${m.line + 1} had a likely bug: \`${m.text.trim()}\` instead of \`${spec.impl[m.line].trim()}\`. Every test would still pass, but ${calls[a]} would give ${said(res['gap:mutant'][a])} instead of ${said(res['gap:correct'][a])}. The other calls are already tested or give the same answer either way.`,
     };
   },
 
@@ -231,6 +233,7 @@ function drawQuestions(key, label, kinds, seen) {
 
 // What each weekday asks. The ramp: one obvious weakness on Monday, toward reasoning about the
 // whole suite by Saturday; Sunday's capstone finds three weaknesses in one suite.
+// (Sunday's draw stays in this order; build() then asks Escape before Gap.)
 const DAY_KINDS = { 1: ['gap'], 2: ['useless'], 3: ['escapes'], 4: ['strongest'], 5: ['trust'], 6: ['alone'], 7: ['useless', 'gap', 'escapes'] };
 const has = (spec, kind) => (kind === 'trust' ? !!spec.trust : spec[kind] != null);
 const LEVEL_SCORE = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 8 };
@@ -360,6 +363,18 @@ function build() {
     daily.push(...days);
     poolUnlimiteds.push(...poolUnlimited(pool, asked));
     week += pool.weeks;
+  }
+  // Sunday asks Escape before Gap: the Gap explanation names the bug, so asked first it would give
+  // away the Escape answer. This way the player finds the bug that slips through, then the test
+  // that catches it. Reordered after drawing, so every scenario and choice stays as it was.
+  for (const d of daily) {
+    if (!d.capstone || d.parts.map((p) => p.kind).join() !== 'useless,gap,escapes') continue;
+    const { moral, ...last } = d.parts[2];
+    const { moral: _, ...gap } = d.parts[1];
+    // Proof's explanation says which test catches which bug, which would show the one none catch.
+    const [proof, rest] = d.parts[0].explanation.split(' In the same runs, ');
+    if (!rest) throw new Error(`${d.date}: Proof explanation changed shape`);
+    d.parts = [{ ...d.parts[0], explanation: `${proof} Each of the other tests catches at least one of them.` }, last, { ...gap, moral }];
   }
   const numberedDaily = Fables.assignSerials(daily).map((d) => {
     const id = `tf-d-${String(d.serial).padStart(4, '0')}`;
