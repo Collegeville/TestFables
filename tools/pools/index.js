@@ -6,5 +6,6 @@ const POOLS = [
   require('./acceptance.js'),
   require('./lists-text.js'),
   require('./conditions.js'),
+  require('./errors.js'),
 ];
 module.exports = { POOLS };

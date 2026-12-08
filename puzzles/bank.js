@@ -13313,6 +13313,1428 @@ window.TESTFABLES_BANK = {
    "level": "capstone",
    "serial": 140,
    "puzzleVersion": 2
+  },
+  {
+   "id": "tf-d-0141",
+   "difficulty": 1.33,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-12",
+   "level": 1,
+   "serial": 141,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "price_of(menu, item) returns the price of item, and raises KeyError with the item's name when it isn't on the menu.",
+    "code": [
+     "def price_of(menu, item):",
+     "    if item not in menu:",
+     "        raise KeyError(item)",
+     "    return menu[item]"
+    ],
+    "tests": [
+     {
+      "name": "test_tea",
+      "lines": [
+       "def test_tea():",
+       "    assert price_of({\"tea\": 3, \"jam\": 5}, \"tea\") == 3"
+      ]
+     },
+     {
+      "name": "test_missing",
+      "lines": [
+       "def test_missing():",
+       "    try:",
+       "        price_of({\"tea\": 3}, \"cake\")",
+       "    except KeyError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_found",
+      "lines": [
+       "def test_found():",
+       "    assert price_of({\"jam\": 5}, \"jam\") is not None"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "price_of({\"jam\": 5}, \"jam\")"
+    },
+    {
+     "label": "price_of({\"tea\": 3, \"jam\": 5}, \"tea\")"
+    },
+    {
+     "label": "price_of({\"tea\": 3, \"jam\": 5}, \"jam\")"
+    },
+    {
+     "label": "price_of({\"tea\": 3}, \"tea\")"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Suppose line 4 had a likely bug: “return list(menu.values())[0]” instead of “return menu[item]”. Every test would still pass, but price_of({\"tea\": 3, \"jam\": 5}, \"jam\") would give 3 instead of 5. The other calls are already tested or give the same answer either way.",
+   "pool": "errors",
+   "review": true,
+   "moral": "When the item you test is first on the list, \"take the first one\" looks right.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0142",
+   "difficulty": 2.39,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 7
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-13",
+   "level": 2,
+   "serial": 142,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "read_scores(lines) turns lines of text into whole numbers, skips blank lines, and raises ValueError on a line that isn't a number.",
+    "code": [
+     "def read_scores(lines):",
+     "    scores = []",
+     "    for line in lines:",
+     "        if line.strip() == \"\":",
+     "            continue",
+     "        scores.append(int(line))",
+     "    return scores"
+    ],
+    "tests": [
+     {
+      "name": "test_two",
+      "lines": [
+       "def test_two():",
+       "    assert read_scores([\"3\\n\", \"5\\n\"]) == [3, 5]"
+      ]
+     },
+     {
+      "name": "test_blank",
+      "lines": [
+       "def test_blank():",
+       "    assert read_scores([\"4\\n\", \"\\n\", \"6\\n\"]) == [4, 6]"
+      ]
+     },
+     {
+      "name": "test_gives_list",
+      "lines": [
+       "def test_gives_list():",
+       "    assert isinstance(read_scores([\"1\\n\"]), list)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_two",
+     "label": "test_two"
+    },
+    {
+     "test": "test_gives_list",
+     "label": "test_gives_list"
+    },
+    {
+     "test": "test_blank",
+     "label": "test_blank"
+    }
+   ],
+   "answer": 1,
+   "explanation": "test_gives_list passed against every bug we planted (“scores.append(int(line) if line.strip().isdigit() else 0)”, “if False:”, “for line in lines[:-1]:”), so it proves nothing about the answer. In the same runs, test_two catches “for line in lines[:-1]:”; test_blank catches “if False:” and “for line in lines[:-1]:”.",
+   "pool": "errors",
+   "review": true,
+   "moral": "Bad data should be loud: test that it raises.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0143",
+   "difficulty": 3.37,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-14",
+   "level": 3,
+   "serial": 143,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "withdraw(balance, amount) returns the new balance, and raises ValueError if amount isn't positive or is more than the balance.",
+    "code": [
+     "def withdraw(balance, amount):",
+     "    if amount <= 0:",
+     "        raise ValueError(\"amount must be positive\")",
+     "    if amount > balance:",
+     "        raise ValueError(\"not enough money\")",
+     "    return balance - amount"
+    ],
+    "tests": [
+     {
+      "name": "test_normal",
+      "lines": [
+       "def test_normal():",
+       "    assert withdraw(50, 20) == 30"
+      ]
+     },
+     {
+      "name": "test_too_much",
+      "lines": [
+       "def test_too_much():",
+       "    try:",
+       "        withdraw(50, 80)",
+       "    except ValueError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_number",
+      "lines": [
+       "def test_number():",
+       "    assert isinstance(withdraw(50, 10), int)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: if amount < 0:"
+    },
+    {
+     "label": "Line 4: if amount > balance + 100:"
+    },
+    {
+     "label": "Line 6: return balance + amount"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “if amount < 0:”, every test still passes. Run against the others: “if amount > balance + 100:” fails test_too_much; “return balance + amount” fails test_normal.",
+   "pool": "errors",
+   "review": true,
+   "moral": "Zero sits between allowed and refused: test it.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0144",
+   "difficulty": 4.25,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 5
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-15",
+   "level": 4,
+   "serial": 144,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in parse_qty?",
+   "context": {
+    "title": "parse_qty(text) returns a whole number of items, at least 1, and raises ValueError for anything else.",
+    "code": [
+     "def parse_qty(text):",
+     "    n = int(text)",
+     "    if n < 1:",
+     "        raise ValueError(\"at least 1\")",
+     "    return n"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_zero",
+     "label": "test_zero",
+     "lines": [
+      "def test_zero():",
+      "    try:",
+      "        parse_qty(\"0\")",
+      "    except ValueError:",
+      "        return",
+      "    assert False, \"no error raised\""
+     ]
+    },
+    {
+     "test": "test_three",
+     "label": "test_three",
+     "lines": [
+      "def test_three():",
+      "    assert parse_qty(\"3\") == 3"
+     ]
+    },
+    {
+     "test": "test_decimal",
+     "label": "test_decimal",
+     "lines": [
+      "def test_decimal():",
+      "    try:",
+      "        parse_qty(\"2.5\")",
+      "    except ValueError:",
+      "        return",
+      "    assert False, \"no error raised\""
+     ]
+    }
+   ],
+   "answer": 0,
+   "explanation": "Run against 3 likely bugs (“if n < 0:”, “n = int(float(text))”, “if False:”): test_three catches 0, test_zero catches 2, test_decimal catches 1. test_zero catches the most.",
+   "pool": "errors",
+   "review": true,
+   "moral": "The smallest refused value catches the most mistakes.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0145",
+   "parts": [
+    {
+     "id": "tf-d-0145a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "parse_port(text) returns a port number from 1 to 65535, and raises ValueError for anything else.",
+      "code": [
+       "def parse_port(text):",
+       "    port = int(text)",
+       "    if not 1 <= port <= 65535:",
+       "        raise ValueError(\"not a port\")",
+       "    return port"
+      ],
+      "tests": [
+       {
+        "name": "test_web",
+        "lines": [
+         "def test_web():",
+         "    assert parse_port(\"8080\") == 8080"
+        ]
+       },
+       {
+        "name": "test_too_big",
+        "lines": [
+         "def test_too_big():",
+         "    try:",
+         "        parse_port(\"70000\")",
+         "    except ValueError:",
+         "        return",
+         "    assert False, \"no error raised\""
+        ]
+       },
+       {
+        "name": "test_positive",
+        "lines": [
+         "def test_positive():",
+         "    assert int(parse_port(\"443\")) > 0"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Not yet. A planted bug, “if not 0 <= port <= 65535:”, passes every test.",
+     "pool": "errors",
+     "review": true
+    },
+    {
+     "id": "tf-d-0145b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What is the main reason not to trust it?",
+     "context": {
+      "title": "parse_port(text) returns a port number from 1 to 65535, and raises ValueError for anything else.",
+      "code": [
+       "def parse_port(text):",
+       "    port = int(text)",
+       "    if not 1 <= port <= 65535:",
+       "        raise ValueError(\"not a port\")",
+       "    return port"
+      ],
+      "tests": [
+       {
+        "name": "test_web",
+        "lines": [
+         "def test_web():",
+         "    assert parse_port(\"8080\") == 8080"
+        ]
+       },
+       {
+        "name": "test_too_big",
+        "lines": [
+         "def test_too_big():",
+         "    try:",
+         "        parse_port(\"70000\")",
+         "    except ValueError:",
+         "        return",
+         "    assert False, \"no error raised\""
+        ]
+       },
+       {
+        "name": "test_positive",
+        "lines": [
+         "def test_positive():",
+         "    assert int(parse_port(\"443\")) > 0"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "A test depends on another test running first"
+      },
+      {
+       "label": "Nothing: the tests check real answers, including awkward cases"
+      },
+      {
+       "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+      },
+      {
+       "label": "A test only runs the code; it never checks the answer"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+     "pool": "errors",
+     "review": true,
+     "moral": "The lowest refused value is a test of its own."
+    }
+   ],
+   "difficulty": 5.45,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-16",
+   "level": 5,
+   "serial": 145,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0146",
+   "difficulty": 6.37,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-17",
+   "level": 6,
+   "serial": 146,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "record(text) returns text as a whole number, or None, adding text that isn't a number to a shared error log.",
+    "code": [
+     "def record(text):",
+     "    try:",
+     "        return int(text)",
+     "    except ValueError:",
+     "        errors.append(text)",
+     "        return None"
+    ],
+    "tests": [
+     {
+      "name": "test_good",
+      "lines": [
+       "def test_good():",
+       "    assert record(\"5\") == 5"
+      ]
+     },
+     {
+      "name": "test_bad",
+      "lines": [
+       "def test_bad():",
+       "    assert record(\"x\") is None"
+      ]
+     },
+     {
+      "name": "test_logged",
+      "lines": [
+       "def test_logged():",
+       "    assert errors == [\"x\"]"
+      ]
+     }
+    ],
+    "setup": [
+     "errors = []"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_bad",
+     "label": "test_bad"
+    },
+    {
+     "test": "test_logged",
+     "label": "test_logged"
+    },
+    {
+     "test": "test_good",
+     "label": "test_good"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The tests share errors. test_logged only passes because an earlier test already changed it; run on its own, with errors starting fresh, it fails (checked by running each test alone).",
+   "pool": "errors",
+   "review": true,
+   "moral": "A test that reads a log must write to it first.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0147",
+   "parts": [
+    {
+     "id": "tf-d-0147a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "safe_ratio(a, b) returns a / b, or None when b is 0, so a caller can tell \"no answer\" from a real one.",
+      "code": [
+       "def safe_ratio(a, b):",
+       "    if b == 0:",
+       "        return None",
+       "    return a / b"
+      ],
+      "tests": [
+       {
+        "name": "test_half",
+        "lines": [
+         "def test_half():",
+         "    assert safe_ratio(1, 2) == 0.5"
+        ]
+       },
+       {
+        "name": "test_zero_no_crash",
+        "lines": [
+         "def test_zero_no_crash():",
+         "    safe_ratio(5, 0)"
+        ]
+       },
+       {
+        "name": "test_runs",
+        "lines": [
+         "def test_runs():",
+         "    safe_ratio(4, 2)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_half",
+       "label": "test_half"
+      },
+      {
+       "test": "test_runs",
+       "label": "test_runs"
+      },
+      {
+       "test": "test_zero_no_crash",
+       "label": "test_zero_no_crash"
+      }
+     ],
+     "answer": 1,
+     "explanation": "test_runs passed against every bug we planted (“return 0”, “return a // b”, “if b is None:”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
+     "pool": "errors",
+     "review": true
+    },
+    {
+     "id": "tf-d-0147b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "safe_ratio(a, b) returns a / b, or None when b is 0, so a caller can tell \"no answer\" from a real one.",
+      "code": [
+       "def safe_ratio(a, b):",
+       "    if b == 0:",
+       "        return None",
+       "    return a / b"
+      ],
+      "tests": [
+       {
+        "name": "test_half",
+        "lines": [
+         "def test_half():",
+         "    assert safe_ratio(1, 2) == 0.5"
+        ]
+       },
+       {
+        "name": "test_zero_no_crash",
+        "lines": [
+         "def test_zero_no_crash():",
+         "    safe_ratio(5, 0)"
+        ]
+       },
+       {
+        "name": "test_runs",
+        "lines": [
+         "def test_runs():",
+         "    safe_ratio(4, 2)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 3: return 0"
+      },
+      {
+       "label": "Line 2: if b is None:"
+      },
+      {
+       "label": "Line 4: return a // b"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With “return 0”, every test still passes. Run against the others: “return a // b” fails test_half; “if b is None:” fails test_zero_no_crash.",
+     "pool": "errors",
+     "review": true
+    },
+    {
+     "id": "tf-d-0147c",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "safe_ratio(a, b) returns a / b, or None when b is 0, so a caller can tell \"no answer\" from a real one.",
+      "code": [
+       "def safe_ratio(a, b):",
+       "    if b == 0:",
+       "        return None",
+       "    return a / b"
+      ],
+      "tests": [
+       {
+        "name": "test_half",
+        "lines": [
+         "def test_half():",
+         "    assert safe_ratio(1, 2) == 0.5"
+        ]
+       },
+       {
+        "name": "test_zero_no_crash",
+        "lines": [
+         "def test_zero_no_crash():",
+         "    safe_ratio(5, 0)"
+        ]
+       },
+       {
+        "name": "test_runs",
+        "lines": [
+         "def test_runs():",
+         "    safe_ratio(4, 2)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "safe_ratio(3, 0)"
+      },
+      {
+       "label": "safe_ratio(4, 2)"
+      },
+      {
+       "label": "safe_ratio(9, 3)"
+      },
+      {
+       "label": "safe_ratio(1, 2)"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Suppose line 3 had a likely bug: “return 0” instead of “return None”. Every test would still pass, but safe_ratio(3, 0) would give 0 instead of None. The other calls are already tested or give the same answer either way.",
+     "pool": "errors",
+     "review": true,
+     "moral": "Checking that it doesn't crash isn't checking that it's right."
+    }
+   ],
+   "difficulty": 8.53,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "errors",
+   "capstone": true,
+   "date": "2027-04-18",
+   "level": "capstone",
+   "serial": 147,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0148",
+   "difficulty": 1.37,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 6
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-19",
+   "level": 1,
+   "serial": 148,
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "withdraw(balance, amount) returns the new balance, and raises ValueError if amount isn't positive or is more than the balance.",
+    "code": [
+     "def withdraw(balance, amount):",
+     "    if amount <= 0:",
+     "        raise ValueError(\"amount must be positive\")",
+     "    if amount > balance:",
+     "        raise ValueError(\"not enough money\")",
+     "    return balance - amount"
+    ],
+    "tests": [
+     {
+      "name": "test_normal",
+      "lines": [
+       "def test_normal():",
+       "    assert withdraw(50, 20) == 30"
+      ]
+     },
+     {
+      "name": "test_too_much",
+      "lines": [
+       "def test_too_much():",
+       "    try:",
+       "        withdraw(50, 80)",
+       "    except ValueError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_number",
+      "lines": [
+       "def test_number():",
+       "    assert isinstance(withdraw(50, 10), int)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "withdraw(50, 80)"
+    },
+    {
+     "label": "withdraw(50, 0)"
+    },
+    {
+     "label": "withdraw(50, 20)"
+    },
+    {
+     "label": "withdraw(30, 10)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Suppose line 2 had a likely bug: “if amount < 0:” instead of “if amount <= 0:”. Every test would still pass, but withdraw(50, 0) would give 50 instead of an error (ValueError). The other calls are already tested or give the same answer either way.",
+   "pool": "errors",
+   "review": true,
+   "moral": "Zero sits between allowed and refused: test it.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0149",
+   "difficulty": 2.33,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-20",
+   "level": 2,
+   "serial": 149,
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "price_of(menu, item) returns the price of item, and raises KeyError with the item's name when it isn't on the menu.",
+    "code": [
+     "def price_of(menu, item):",
+     "    if item not in menu:",
+     "        raise KeyError(item)",
+     "    return menu[item]"
+    ],
+    "tests": [
+     {
+      "name": "test_tea",
+      "lines": [
+       "def test_tea():",
+       "    assert price_of({\"tea\": 3, \"jam\": 5}, \"tea\") == 3"
+      ]
+     },
+     {
+      "name": "test_missing",
+      "lines": [
+       "def test_missing():",
+       "    try:",
+       "        price_of({\"tea\": 3}, \"cake\")",
+       "    except KeyError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_found",
+      "lines": [
+       "def test_found():",
+       "    assert price_of({\"jam\": 5}, \"jam\") is not None"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_found",
+     "label": "test_found"
+    },
+    {
+     "test": "test_tea",
+     "label": "test_tea"
+    },
+    {
+     "test": "test_missing",
+     "label": "test_missing"
+    }
+   ],
+   "answer": 0,
+   "explanation": "test_found passed against every bug we planted (“return None”, “return menu[item] * 2”, “return list(menu.values())[0]”), so it proves nothing about the answer. In the same runs, test_tea catches “return menu[item] * 2”; test_missing catches “return None”.",
+   "pool": "errors",
+   "review": true,
+   "moral": "When the item you test is first on the list, \"take the first one\" looks right.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0150",
+   "difficulty": 3.33,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 4
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-21",
+   "level": 3,
+   "serial": 150,
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "average(nums) returns the average, and raises ValueError (not ZeroDivisionError) for an empty list, with a clear message.",
+    "code": [
+     "def average(nums):",
+     "    if not nums:",
+     "        raise ValueError(\"no numbers to average\")",
+     "    return sum(nums) / len(nums)"
+    ],
+    "tests": [
+     {
+      "name": "test_halves",
+      "lines": [
+       "def test_halves():",
+       "    assert average([1, 2]) == 1.5"
+      ]
+     },
+     {
+      "name": "test_empty_raises",
+      "lines": [
+       "def test_empty_raises():",
+       "    try:",
+       "        average([])",
+       "    except Exception:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_a_number",
+      "lines": [
+       "def test_a_number():",
+       "    assert isinstance(average([2]), (int, float))"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 2: if nums is None:"
+    },
+    {
+     "label": "Line 3: return 0"
+    },
+    {
+     "label": "Line 4: return sum(nums) // len(nums)"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “if nums is None:”, every test still passes. Run against the others: “return 0” fails test_empty_raises; “return sum(nums) // len(nums)” fails test_halves.",
+   "pool": "errors",
+   "review": true,
+   "moral": "\"except Exception\" passes for the wrong error too: name the one you expect.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0151",
+   "difficulty": 4.27,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 1,
+    "tests": 1,
+    "codeLines": 6
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-22",
+   "level": 4,
+   "serial": 151,
+   "maxAttempts": 2,
+   "kind": "strongest",
+   "label": "Strongest",
+   "prompt": "Which one test would catch the most of the likely bugs in check_password?",
+   "context": {
+    "title": "check_password(pw) returns True, or raises ValueError if pw is shorter than 8 characters or has no digit.",
+    "code": [
+     "def check_password(pw):",
+     "    if len(pw) < 8:",
+     "        raise ValueError(\"too short\")",
+     "    if not any(c.isdigit() for c in pw):",
+     "        raise ValueError(\"needs a digit\")",
+     "    return True"
+    ],
+    "tests": []
+   },
+   "choices": [
+    {
+     "test": "test_no_digit",
+     "label": "test_no_digit",
+     "lines": [
+      "def test_no_digit():",
+      "    try:",
+      "        check_password(\"abcdefgh\")",
+      "    except ValueError:",
+      "        return",
+      "    assert False, \"no error raised\""
+     ]
+    },
+    {
+     "test": "test_good",
+     "label": "test_good",
+     "lines": [
+      "def test_good():",
+      "    assert check_password(\"abcdefg1\") is True"
+     ]
+    },
+    {
+     "test": "test_seven",
+     "label": "test_seven",
+     "lines": [
+      "def test_seven():",
+      "    try:",
+      "        check_password(\"abcdef1\")",
+      "    except ValueError:",
+      "        return",
+      "    assert False, \"no error raised\""
+     ]
+    }
+   ],
+   "answer": 0,
+   "explanation": "Run against 3 likely bugs (“if len(pw) < 7:”, “if False:”, “if not any(c.isalpha() for c in pw):”): test_good catches 0, test_no_digit catches 2, test_seven catches 1. test_no_digit catches the most.",
+   "pool": "errors",
+   "review": true,
+   "moral": "Test what should be refused: the happy case catches nothing.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0152",
+   "parts": [
+    {
+     "id": "tf-d-0152a",
+     "maxAttempts": 1,
+     "kind": "trust",
+     "label": "Trust",
+     "prompt": "All the tests pass. Would you trust this green checkmark?",
+     "context": {
+      "title": "read_scores(lines) turns lines of text into whole numbers, skips blank lines, and raises ValueError on a line that isn't a number.",
+      "code": [
+       "def read_scores(lines):",
+       "    scores = []",
+       "    for line in lines:",
+       "        if line.strip() == \"\":",
+       "            continue",
+       "        scores.append(int(line))",
+       "    return scores"
+      ],
+      "tests": [
+       {
+        "name": "test_two",
+        "lines": [
+         "def test_two():",
+         "    assert read_scores([\"3\\n\", \"5\\n\"]) == [3, 5]"
+        ]
+       },
+       {
+        "name": "test_blank",
+        "lines": [
+         "def test_blank():",
+         "    assert read_scores([\"4\\n\", \"\\n\", \"6\\n\"]) == [4, 6]"
+        ]
+       },
+       {
+        "name": "test_gives_list",
+        "lines": [
+         "def test_gives_list():",
+         "    assert isinstance(read_scores([\"1\\n\"]), list)"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "Trust it"
+      },
+      {
+       "label": "Don't trust it yet"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Not yet. A planted bug, “scores.append(int(line) if line.strip().isdigit() else 0)”, passes every test.",
+     "pool": "errors",
+     "review": true
+    },
+    {
+     "id": "tf-d-0152b",
+     "maxAttempts": 2,
+     "kind": "reason",
+     "label": "Why",
+     "prompt": "What is the main reason not to trust it?",
+     "context": {
+      "title": "read_scores(lines) turns lines of text into whole numbers, skips blank lines, and raises ValueError on a line that isn't a number.",
+      "code": [
+       "def read_scores(lines):",
+       "    scores = []",
+       "    for line in lines:",
+       "        if line.strip() == \"\":",
+       "            continue",
+       "        scores.append(int(line))",
+       "    return scores"
+      ],
+      "tests": [
+       {
+        "name": "test_two",
+        "lines": [
+         "def test_two():",
+         "    assert read_scores([\"3\\n\", \"5\\n\"]) == [3, 5]"
+        ]
+       },
+       {
+        "name": "test_blank",
+        "lines": [
+         "def test_blank():",
+         "    assert read_scores([\"4\\n\", \"\\n\", \"6\\n\"]) == [4, 6]"
+        ]
+       },
+       {
+        "name": "test_gives_list",
+        "lines": [
+         "def test_gives_list():",
+         "    assert isinstance(read_scores([\"1\\n\"]), list)"
+        ]
+       }
+      ],
+      "green": true
+     },
+     "choices": [
+      {
+       "label": "A test depends on another test running first"
+      },
+      {
+       "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+      },
+      {
+       "label": "A test compares the answer with itself, so it can never fail"
+      },
+      {
+       "label": "A test only runs the code; it never checks the answer"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+     "pool": "errors",
+     "review": true,
+     "moral": "Bad data should be loud: test that it raises."
+    }
+   ],
+   "difficulty": 5.49,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 2,
+    "tests": 3,
+    "codeLines": 7
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-23",
+   "level": 5,
+   "serial": 152,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0153",
+   "difficulty": 6.35,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 1,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "errors",
+   "capstone": false,
+   "date": "2027-04-24",
+   "level": 6,
+   "serial": 153,
+   "maxAttempts": 2,
+   "kind": "alone",
+   "label": "Order",
+   "prompt": "All these tests pass when run together, top to bottom. Which one fails when run on its own?",
+   "context": {
+    "title": "fetch(ok_after) simulates a flaky server: it counts every call in a shared counter and raises ConnectionError until call number ok_after.",
+    "code": [
+     "def fetch(ok_after):",
+     "    calls[0] += 1",
+     "    if calls[0] < ok_after:",
+     "        raise ConnectionError(\"try again\")",
+     "    return \"data\""
+    ],
+    "tests": [
+     {
+      "name": "test_first_fails",
+      "lines": [
+       "def test_first_fails():",
+       "    try:",
+       "        fetch(3)",
+       "    except ConnectionError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_second_fails",
+      "lines": [
+       "def test_second_fails():",
+       "    try:",
+       "        fetch(3)",
+       "    except ConnectionError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_third_works",
+      "lines": [
+       "def test_third_works():",
+       "    assert fetch(3) == \"data\""
+      ]
+     }
+    ],
+    "setup": [
+     "calls = [0]"
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_first_fails",
+     "label": "test_first_fails"
+    },
+    {
+     "test": "test_third_works",
+     "label": "test_third_works"
+    },
+    {
+     "test": "test_second_fails",
+     "label": "test_second_fails"
+    }
+   ],
+   "answer": 1,
+   "explanation": "The tests share calls. test_third_works only passes because an earlier test already changed it; run on its own, with calls starting fresh, it fails (checked by running each test alone).",
+   "pool": "errors",
+   "review": true,
+   "moral": "A retry test must make its own failed tries.",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-d-0154",
+   "parts": [
+    {
+     "id": "tf-d-0154a",
+     "maxAttempts": 2,
+     "kind": "useless",
+     "label": "Proof",
+     "prompt": "Which test would still pass even if the code were broken?",
+     "context": {
+      "title": "parse_age(text) turns text into an age from 0 to 130, and raises ValueError for anything else.",
+      "code": [
+       "def parse_age(text):",
+       "    age = int(text)",
+       "    if age < 0 or age > 130:",
+       "        raise ValueError(\"not an age\")",
+       "    return age"
+      ],
+      "tests": [
+       {
+        "name": "test_negative",
+        "lines": [
+         "def test_negative():",
+         "    try:",
+         "        parse_age(\"-5\")",
+         "    except ValueError:",
+         "        return",
+         "    assert False, \"no error raised\""
+        ]
+       },
+       {
+        "name": "test_decimal",
+        "lines": [
+         "def test_decimal():",
+         "    try:",
+         "        parse_age(\"3.5\")",
+         "    except ValueError:",
+         "        return",
+         "    assert False, \"no error raised\""
+        ]
+       },
+       {
+        "name": "test_whole_number",
+        "lines": [
+         "def test_whole_number():",
+         "    assert isinstance(parse_age(\"20\"), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "test": "test_decimal",
+       "label": "test_decimal"
+      },
+      {
+       "test": "test_whole_number",
+       "label": "test_whole_number"
+      },
+      {
+       "test": "test_negative",
+       "label": "test_negative"
+      }
+     ],
+     "answer": 1,
+     "explanation": "test_whole_number passed against every bug we planted (“if age < 0:”, “if False:”, “age = int(float(text))”), so it proves nothing about the answer. Each of the other tests catches at least one of them.",
+     "pool": "errors",
+     "review": true
+    },
+    {
+     "id": "tf-d-0154b",
+     "maxAttempts": 2,
+     "kind": "escapes",
+     "label": "Escape",
+     "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+     "context": {
+      "title": "parse_age(text) turns text into an age from 0 to 130, and raises ValueError for anything else.",
+      "code": [
+       "def parse_age(text):",
+       "    age = int(text)",
+       "    if age < 0 or age > 130:",
+       "        raise ValueError(\"not an age\")",
+       "    return age"
+      ],
+      "tests": [
+       {
+        "name": "test_negative",
+        "lines": [
+         "def test_negative():",
+         "    try:",
+         "        parse_age(\"-5\")",
+         "    except ValueError:",
+         "        return",
+         "    assert False, \"no error raised\""
+        ]
+       },
+       {
+        "name": "test_decimal",
+        "lines": [
+         "def test_decimal():",
+         "    try:",
+         "        parse_age(\"3.5\")",
+         "    except ValueError:",
+         "        return",
+         "    assert False, \"no error raised\""
+        ]
+       },
+       {
+        "name": "test_whole_number",
+        "lines": [
+         "def test_whole_number():",
+         "    assert isinstance(parse_age(\"20\"), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "Line 3: if False:"
+      },
+      {
+       "label": "Line 2: age = int(float(text))"
+      },
+      {
+       "label": "Line 3: if age < 0:"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With “if age < 0:”, every test still passes. Run against the others: “if False:” fails test_negative; “age = int(float(text))” fails test_decimal.",
+     "pool": "errors",
+     "review": true
+    },
+    {
+     "id": "tf-d-0154c",
+     "maxAttempts": 2,
+     "kind": "gap",
+     "label": "Gap",
+     "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+     "context": {
+      "title": "parse_age(text) turns text into an age from 0 to 130, and raises ValueError for anything else.",
+      "code": [
+       "def parse_age(text):",
+       "    age = int(text)",
+       "    if age < 0 or age > 130:",
+       "        raise ValueError(\"not an age\")",
+       "    return age"
+      ],
+      "tests": [
+       {
+        "name": "test_negative",
+        "lines": [
+         "def test_negative():",
+         "    try:",
+         "        parse_age(\"-5\")",
+         "    except ValueError:",
+         "        return",
+         "    assert False, \"no error raised\""
+        ]
+       },
+       {
+        "name": "test_decimal",
+        "lines": [
+         "def test_decimal():",
+         "    try:",
+         "        parse_age(\"3.5\")",
+         "    except ValueError:",
+         "        return",
+         "    assert False, \"no error raised\""
+        ]
+       },
+       {
+        "name": "test_whole_number",
+        "lines": [
+         "def test_whole_number():",
+         "    assert isinstance(parse_age(\"20\"), int)"
+        ]
+       }
+      ]
+     },
+     "choices": [
+      {
+       "label": "parse_age(\"200\")"
+      },
+      {
+       "label": "parse_age(\"-5\")"
+      },
+      {
+       "label": "parse_age(\"3.5\")"
+      },
+      {
+       "label": "parse_age(\"45\")"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Suppose line 3 had a likely bug: “if age < 0:” instead of “if age < 0 or age > 130:”. Every test would still pass, but parse_age(\"200\") would give 200 instead of an error (ValueError). The other calls are already tested or give the same answer either way.",
+     "pool": "errors",
+     "review": true,
+     "moral": "A range has two ends: test just past each one."
+    }
+   ],
+   "difficulty": 8.55,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "tests": 3,
+    "codeLines": 5
+   },
+   "concept": "errors",
+   "capstone": true,
+   "date": "2027-04-25",
+   "level": "capstone",
+   "serial": 154,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -21317,6 +22739,888 @@ window.TESTFABLES_BANK = {
    "difficulty": 3,
    "moral": "Each exception in a chain needs its own test, the last one too.",
    "serial": 129,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0130",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "parse_age(text) turns text into an age from 0 to 130, and raises ValueError for anything else.",
+    "code": [
+     "def parse_age(text):",
+     "    age = int(text)",
+     "    if age < 0 or age > 130:",
+     "        raise ValueError(\"not an age\")",
+     "    return age"
+    ],
+    "tests": [
+     {
+      "name": "test_negative",
+      "lines": [
+       "def test_negative():",
+       "    try:",
+       "        parse_age(\"-5\")",
+       "    except ValueError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_decimal",
+      "lines": [
+       "def test_decimal():",
+       "    try:",
+       "        parse_age(\"3.5\")",
+       "    except ValueError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_whole_number",
+      "lines": [
+       "def test_whole_number():",
+       "    assert isinstance(parse_age(\"20\"), int)"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "A range has two ends: test just past each one.",
+   "serial": 130,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0131",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "safe_ratio(a, b) returns a / b, or None when b is 0, so a caller can tell \"no answer\" from a real one.",
+    "code": [
+     "def safe_ratio(a, b):",
+     "    if b == 0:",
+     "        return None",
+     "    return a / b"
+    ],
+    "tests": [
+     {
+      "name": "test_half",
+      "lines": [
+       "def test_half():",
+       "    assert safe_ratio(1, 2) == 0.5"
+      ]
+     },
+     {
+      "name": "test_zero_no_crash",
+      "lines": [
+       "def test_zero_no_crash():",
+       "    safe_ratio(5, 0)"
+      ]
+     },
+     {
+      "name": "test_runs",
+      "lines": [
+       "def test_runs():",
+       "    safe_ratio(4, 2)"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    }
+   ],
+   "answer": 2,
+   "explanation": "A test that only calls the function passes whatever it returns.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "Checking that it doesn't crash isn't checking that it's right.",
+   "serial": 131,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0132",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "record(text) returns text as a whole number, or None, adding text that isn't a number to a shared error log.",
+    "code": [
+     "def record(text):",
+     "    try:",
+     "        return int(text)",
+     "    except ValueError:",
+     "        errors.append(text)",
+     "        return None"
+    ],
+    "tests": [
+     {
+      "name": "test_good",
+      "lines": [
+       "def test_good():",
+       "    assert record(\"5\") == 5"
+      ]
+     },
+     {
+      "name": "test_bad",
+      "lines": [
+       "def test_bad():",
+       "    assert record(\"x\") is None"
+      ]
+     },
+     {
+      "name": "test_logged",
+      "lines": [
+       "def test_logged():",
+       "    assert errors == [\"x\"]"
+      ]
+     }
+    ],
+    "setup": [
+     "errors = []"
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    }
+   ],
+   "answer": 0,
+   "explanation": "The tests share state, so one passes only because another ran before it.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 1,
+   "difficulty": 1,
+   "moral": "A test that reads a log must write to it first.",
+   "serial": 132,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0133",
+   "maxAttempts": 2,
+   "kind": "gap",
+   "label": "Gap",
+   "prompt": "These tests pass. Which call, added as a test, would catch a bug they miss?",
+   "context": {
+    "title": "read_scores(lines) turns lines of text into whole numbers, skips blank lines, and raises ValueError on a line that isn't a number.",
+    "code": [
+     "def read_scores(lines):",
+     "    scores = []",
+     "    for line in lines:",
+     "        if line.strip() == \"\":",
+     "            continue",
+     "        scores.append(int(line))",
+     "    return scores"
+    ],
+    "tests": [
+     {
+      "name": "test_two",
+      "lines": [
+       "def test_two():",
+       "    assert read_scores([\"3\\n\", \"5\\n\"]) == [3, 5]"
+      ]
+     },
+     {
+      "name": "test_blank",
+      "lines": [
+       "def test_blank():",
+       "    assert read_scores([\"4\\n\", \"\\n\", \"6\\n\"]) == [4, 6]"
+      ]
+     },
+     {
+      "name": "test_gives_list",
+      "lines": [
+       "def test_gives_list():",
+       "    assert isinstance(read_scores([\"1\\n\"]), list)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "read_scores([\"2\\n\", \"\\n\"])"
+    },
+    {
+     "label": "read_scores([\"7\\n\"])"
+    },
+    {
+     "label": "read_scores([\"3\\n\", \"5\\n\"])"
+    },
+    {
+     "label": "read_scores([\"x\\n\"])"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Suppose line 6 had a likely bug: “scores.append(int(line) if line.strip().isdigit() else 0)” instead of “scores.append(int(line))”. Every test would still pass, but read_scores([\"x\\n\"]) would give [0] instead of an error (ValueError). The other calls are already tested or give the same answer either way.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Bad data should be loud: test that it raises.",
+   "serial": 133,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0134",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "read_scores(lines) turns lines of text into whole numbers, skips blank lines, and raises ValueError on a line that isn't a number.",
+    "code": [
+     "def read_scores(lines):",
+     "    scores = []",
+     "    for line in lines:",
+     "        if line.strip() == \"\":",
+     "            continue",
+     "        scores.append(int(line))",
+     "    return scores"
+    ],
+    "tests": [
+     {
+      "name": "test_two",
+      "lines": [
+       "def test_two():",
+       "    assert read_scores([\"3\\n\", \"5\\n\"]) == [3, 5]"
+      ]
+     },
+     {
+      "name": "test_blank",
+      "lines": [
+       "def test_blank():",
+       "    assert read_scores([\"4\\n\", \"\\n\", \"6\\n\"]) == [4, 6]"
+      ]
+     },
+     {
+      "name": "test_gives_list",
+      "lines": [
+       "def test_gives_list():",
+       "    assert isinstance(read_scores([\"1\\n\"]), list)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 3: for line in lines[:-1]:"
+    },
+    {
+     "label": "Line 6: scores.append(int(line) if line.strip().isdigit() else 0)"
+    },
+    {
+     "label": "Line 4: if False:"
+    }
+   ],
+   "answer": 1,
+   "explanation": "With “scores.append(int(line) if line.strip().isdigit() else 0)”, every test still passes. Run against the others: “if False:” fails test_blank; “for line in lines[:-1]:” fails test_two and test_blank.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Bad data should be loud: test that it raises.",
+   "serial": 134,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0135",
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "withdraw(balance, amount) returns the new balance, and raises ValueError if amount isn't positive or is more than the balance.",
+    "code": [
+     "def withdraw(balance, amount):",
+     "    if amount <= 0:",
+     "        raise ValueError(\"amount must be positive\")",
+     "    if amount > balance:",
+     "        raise ValueError(\"not enough money\")",
+     "    return balance - amount"
+    ],
+    "tests": [
+     {
+      "name": "test_normal",
+      "lines": [
+       "def test_normal():",
+       "    assert withdraw(50, 20) == 30"
+      ]
+     },
+     {
+      "name": "test_too_much",
+      "lines": [
+       "def test_too_much():",
+       "    try:",
+       "        withdraw(50, 80)",
+       "    except ValueError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_number",
+      "lines": [
+       "def test_number():",
+       "    assert isinstance(withdraw(50, 10), int)"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_number",
+     "label": "test_number"
+    },
+    {
+     "test": "test_normal",
+     "label": "test_normal"
+    },
+    {
+     "test": "test_too_much",
+     "label": "test_too_much"
+    }
+   ],
+   "answer": 0,
+   "explanation": "test_number passed against every bug we planted (“if amount < 0:”, “if amount > balance + 100:”, “return balance + amount”), so it proves nothing about the answer. In the same runs, test_normal catches “return balance + amount”; test_too_much catches “if amount > balance + 100:”.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Zero sits between allowed and refused: test it.",
+   "serial": 135,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0136",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "withdraw(balance, amount) returns the new balance, and raises ValueError if amount isn't positive or is more than the balance.",
+    "code": [
+     "def withdraw(balance, amount):",
+     "    if amount <= 0:",
+     "        raise ValueError(\"amount must be positive\")",
+     "    if amount > balance:",
+     "        raise ValueError(\"not enough money\")",
+     "    return balance - amount"
+    ],
+    "tests": [
+     {
+      "name": "test_normal",
+      "lines": [
+       "def test_normal():",
+       "    assert withdraw(50, 20) == 30"
+      ]
+     },
+     {
+      "name": "test_too_much",
+      "lines": [
+       "def test_too_much():",
+       "    try:",
+       "        withdraw(50, 80)",
+       "    except ValueError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_number",
+      "lines": [
+       "def test_number():",
+       "    assert isinstance(withdraw(50, 10), int)"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "A test depends on another test running first"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Every test uses ordinary input, so a bug that only shows on the awkward input slips through.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "Zero sits between allowed and refused: test it.",
+   "serial": 136,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0137",
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "average(nums) returns the average, and raises ValueError (not ZeroDivisionError) for an empty list, with a clear message.",
+    "code": [
+     "def average(nums):",
+     "    if not nums:",
+     "        raise ValueError(\"no numbers to average\")",
+     "    return sum(nums) / len(nums)"
+    ],
+    "tests": [
+     {
+      "name": "test_halves",
+      "lines": [
+       "def test_halves():",
+       "    assert average([1, 2]) == 1.5"
+      ]
+     },
+     {
+      "name": "test_empty_raises",
+      "lines": [
+       "def test_empty_raises():",
+       "    try:",
+       "        average([])",
+       "    except Exception:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_a_number",
+      "lines": [
+       "def test_a_number():",
+       "    assert isinstance(average([2]), (int, float))"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_empty_raises",
+     "label": "test_empty_raises"
+    },
+    {
+     "test": "test_halves",
+     "label": "test_halves"
+    },
+    {
+     "test": "test_a_number",
+     "label": "test_a_number"
+    }
+   ],
+   "answer": 2,
+   "explanation": "test_a_number passed against every bug we planted (“return 0”, “if nums is None:”, “return sum(nums) // len(nums)”), so it proves nothing about the answer. In the same runs, test_halves catches “return sum(nums) // len(nums)”; test_empty_raises catches “return 0”.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "\"except Exception\" passes for the wrong error too: name the one you expect.",
+   "serial": 137,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0138",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "fetch(ok_after) simulates a flaky server: it counts every call in a shared counter and raises ConnectionError until call number ok_after.",
+    "code": [
+     "def fetch(ok_after):",
+     "    calls[0] += 1",
+     "    if calls[0] < ok_after:",
+     "        raise ConnectionError(\"try again\")",
+     "    return \"data\""
+    ],
+    "tests": [
+     {
+      "name": "test_first_fails",
+      "lines": [
+       "def test_first_fails():",
+       "    try:",
+       "        fetch(3)",
+       "    except ConnectionError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_second_fails",
+      "lines": [
+       "def test_second_fails():",
+       "    try:",
+       "        fetch(3)",
+       "    except ConnectionError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_third_works",
+      "lines": [
+       "def test_third_works():",
+       "    assert fetch(3) == \"data\""
+      ]
+     }
+    ],
+    "setup": [
+     "calls = [0]"
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "No test tries an edge case: empty, zero, a boundary, unusual input"
+    },
+    {
+     "label": "A test only runs the code; it never checks the answer"
+    },
+    {
+     "label": "A test depends on another test running first"
+    }
+   ],
+   "answer": 3,
+   "explanation": "The tests share state, so one passes only because another ran before it.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 2,
+   "difficulty": 2,
+   "moral": "A retry test must make its own failed tries.",
+   "serial": 138,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0139",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "price_of(menu, item) returns the price of item, and raises KeyError with the item's name when it isn't on the menu.",
+    "code": [
+     "def price_of(menu, item):",
+     "    if item not in menu:",
+     "        raise KeyError(item)",
+     "    return menu[item]"
+    ],
+    "tests": [
+     {
+      "name": "test_tea",
+      "lines": [
+       "def test_tea():",
+       "    assert price_of({\"tea\": 3, \"jam\": 5}, \"tea\") == 3"
+      ]
+     },
+     {
+      "name": "test_missing",
+      "lines": [
+       "def test_missing():",
+       "    try:",
+       "        price_of({\"tea\": 3}, \"cake\")",
+       "    except KeyError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_found",
+      "lines": [
+       "def test_found():",
+       "    assert price_of({\"jam\": 5}, \"jam\") is not None"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 4: return list(menu.values())[0]"
+    },
+    {
+     "label": "Line 3: return None"
+    },
+    {
+     "label": "Line 4: return menu[item] * 2"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “return list(menu.values())[0]”, every test still passes. Run against the others: “return None” fails test_missing; “return menu[item] * 2” fails test_tea.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "When the item you test is first on the list, \"take the first one\" looks right.",
+   "serial": 139,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0140",
+   "maxAttempts": 2,
+   "kind": "reason",
+   "label": "Why",
+   "prompt": "All the tests pass. What does this green checkmark hide, if anything?",
+   "context": {
+    "title": "price_of(menu, item) returns the price of item, and raises KeyError with the item's name when it isn't on the menu.",
+    "code": [
+     "def price_of(menu, item):",
+     "    if item not in menu:",
+     "        raise KeyError(item)",
+     "    return menu[item]"
+    ],
+    "tests": [
+     {
+      "name": "test_tea",
+      "lines": [
+       "def test_tea():",
+       "    assert price_of({\"tea\": 3, \"jam\": 5}, \"tea\") == 3"
+      ]
+     },
+     {
+      "name": "test_missing",
+      "lines": [
+       "def test_missing():",
+       "    try:",
+       "        price_of({\"tea\": 3}, \"cake\")",
+       "    except KeyError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_found",
+      "lines": [
+       "def test_found():",
+       "    assert price_of({\"jam\": 5}, \"jam\") is not None"
+      ]
+     }
+    ],
+    "green": true
+   },
+   "choices": [
+    {
+     "label": "Nothing: the tests check real answers, including awkward cases"
+    },
+    {
+     "label": "A test compares the answer with itself, so it can never fail"
+    },
+    {
+     "label": "The inputs are too convenient: a wrong formula gives the same answers"
+    },
+    {
+     "label": "A test depends on another test running first"
+    }
+   ],
+   "answer": 2,
+   "explanation": "The inputs make a wrong formula agree with the right one, so its mistake never shows.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "When the item you test is first on the list, \"take the first one\" looks right.",
+   "serial": 140,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0141",
+   "maxAttempts": 2,
+   "kind": "useless",
+   "label": "Proof",
+   "prompt": "Which test would still pass even if the code were broken?",
+   "context": {
+    "title": "parse_port(text) returns a port number from 1 to 65535, and raises ValueError for anything else.",
+    "code": [
+     "def parse_port(text):",
+     "    port = int(text)",
+     "    if not 1 <= port <= 65535:",
+     "        raise ValueError(\"not a port\")",
+     "    return port"
+    ],
+    "tests": [
+     {
+      "name": "test_web",
+      "lines": [
+       "def test_web():",
+       "    assert parse_port(\"8080\") == 8080"
+      ]
+     },
+     {
+      "name": "test_too_big",
+      "lines": [
+       "def test_too_big():",
+       "    try:",
+       "        parse_port(\"70000\")",
+       "    except ValueError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_positive",
+      "lines": [
+       "def test_positive():",
+       "    assert int(parse_port(\"443\")) > 0"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "test": "test_too_big",
+     "label": "test_too_big"
+    },
+    {
+     "test": "test_positive",
+     "label": "test_positive"
+    },
+    {
+     "test": "test_web",
+     "label": "test_web"
+    }
+   ],
+   "answer": 1,
+   "explanation": "test_positive passed against every bug we planted (“if not 0 <= port <= 65535:”, “return 65535”, “return text”), so it proves nothing about the answer. In the same runs, test_web catches “return text”; test_too_big catches “return 65535”.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "The lowest refused value is a test of its own.",
+   "serial": 141,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "tf-u-0142",
+   "maxAttempts": 2,
+   "kind": "escapes",
+   "label": "Escape",
+   "prompt": "Each choice is one bug someone might introduce. Which one would these tests miss?",
+   "context": {
+    "title": "parse_port(text) returns a port number from 1 to 65535, and raises ValueError for anything else.",
+    "code": [
+     "def parse_port(text):",
+     "    port = int(text)",
+     "    if not 1 <= port <= 65535:",
+     "        raise ValueError(\"not a port\")",
+     "    return port"
+    ],
+    "tests": [
+     {
+      "name": "test_web",
+      "lines": [
+       "def test_web():",
+       "    assert parse_port(\"8080\") == 8080"
+      ]
+     },
+     {
+      "name": "test_too_big",
+      "lines": [
+       "def test_too_big():",
+       "    try:",
+       "        parse_port(\"70000\")",
+       "    except ValueError:",
+       "        return",
+       "    assert False, \"no error raised\""
+      ]
+     },
+     {
+      "name": "test_positive",
+      "lines": [
+       "def test_positive():",
+       "    assert int(parse_port(\"443\")) > 0"
+      ]
+     }
+    ]
+   },
+   "choices": [
+    {
+     "label": "Line 3: if not 0 <= port <= 65535:"
+    },
+    {
+     "label": "Line 4: return 65535"
+    },
+    {
+     "label": "Line 5: return text"
+    }
+   ],
+   "answer": 0,
+   "explanation": "With “if not 0 <= port <= 65535:”, every test still passes. Run against the others: “return 65535” fails test_too_big; “return text” fails test_web.",
+   "pool": "errors",
+   "review": true,
+   "concept": "errors",
+   "level": 3,
+   "difficulty": 3,
+   "moral": "The lowest refused value is a test of its own.",
+   "serial": 142,
    "puzzleVersion": 1
   }
  ]

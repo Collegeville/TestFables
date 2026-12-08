@@ -43,6 +43,10 @@ test('adding pools never changes a puzzle that already exists', () => {
   const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
   assert.deepEqual(unversioned(committed.daily.slice(0, v1.daily.length)), v1.daily);
   assert.deepEqual(unversioned(committed.unlimited.slice(0, v1.unlimited.length)), v1.unlimited);
+  // bank-v2 pins every pool through conditions, before the errors and bad input pool was added.
+  const v2 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v2.json'), 'utf8'));
+  assert.deepEqual(unversioned(committed.daily.slice(0, v2.daily.length)), v2.daily);
+  assert.deepEqual(unversioned(committed.unlimited.slice(0, v2.unlimited.length)), v2.unlimited);
 });
 
 test('a pool asks each question once, in whole weeks, and is flagged if it needs review', () => {

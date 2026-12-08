@@ -42,6 +42,7 @@ Later material comes in **pools**, one file each in `tools/pools/`. A pool is dr
 2. **Acceptance:** does the suite test what the user asked for, all of it, and nothing else? Each request has a version of the code that breaks it and nothing else, so “no test checks this” is something the build runs. Marked for review.
 3. **Lists and text:** slices off by one, empty and exact-fit inputs, duplicates, order, ties, capitals and stray spaces. Marked for review.
 4. **Conditions and missing values:** cutoffs, branch order, “and” against “or”, zero and negative numbers, None, empty text and missing keys. Marked for review.
+5. **Errors and bad input** (two weeks, added 2026-12-08 from the Course Fables CS1 dry run): functions that should refuse bad input (an age, a quantity, a port, a password, a withdrawal, lines read from a file) and suites that never check that they do. The planted bugs accept bad input quietly, return 0 where a failure should look like a failure, or raise the wrong error under a test that catches any error at all; two order puzzles share an error log and a retry counter. A test that expects an error passes only if the call raises it. `test/fixtures/bank-v2.json` pins every puzzle before this pool. Marked for review.
 
 ## Phases
 
