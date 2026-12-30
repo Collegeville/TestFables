@@ -34,7 +34,7 @@ The checks caught two design errors while the bank was being built: a test I mea
 
 ## The bank
 
-`node tools/build-bank.js` (a few seconds) writes `puzzles/bank.js`: four weeks of daily puzzles (28 days, 40 questions) from 2026-11-23, and 60 Unlimited questions across four concepts: what a test checks, edge cases, tests that cannot fail, and order and shared state. No scenario appears twice in a week.
+`node tools/build-bank.js` (a few seconds) writes `puzzles/bank.js`. With every pool below, it now holds 154 days of daily puzzles, from 2026-11-23 through 2027-04-25, and 142 Unlimited questions. The first edition is four weeks of daily puzzles (28 days, 40 questions) and 60 Unlimited questions across four concepts: what a test checks, edge cases, tests that cannot fail, and order and shared state. No scenario appears twice in a week.
 
 Later material comes in **pools**, one file each in `tools/pools/`. A pool is drawn only from its own scenarios and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Open `review.html` from Finder to read the flagged ones with their answers. Pools so far:
 
@@ -46,8 +46,8 @@ Later material comes in **pools**, one file each in `tools/pools/`. A pool is dr
 
 ## Phases
 
-- **Phase 1 (this version):** unit tests of small functions: assertions, edge cases, tests that cannot fail, test independence.
-- **Later:** numerical tests (tolerances, and when comparing floats exactly is wrong) and acceptance tests (does the suite test what the user asked for). Those puzzles are flagged for Mike's review before they go live.
+- **Phase 1:** unit tests of small functions: assertions, edge cases, tests that cannot fail, test independence.
+- **Phase 2:** numerical tests (tolerances, and when comparing floats exactly is wrong) and acceptance tests (does the suite test what the user asked for), then lists and text, conditions and missing values, and errors and bad input. Added as pools (above).
 
 ## Preview
 
