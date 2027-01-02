@@ -27,7 +27,7 @@ The week climbs: Monday Gap, Tuesday Proof, Wednesday Escape, Thursday Strongest
 - **Proof:** the chosen test passes against every planted bug; every other test catches at least one.
 - **Escape:** exactly one planted bug passes the whole suite.
 - **Strongest:** the chosen test catches strictly more planted bugs than any other.
-- **Order:** the suite passes in order, and exactly the chosen test fails when run alone.
+- **Order:** the suite passes in order, and exactly the chosen test fails when run alone. The game draws these tests in the order they run.
 - **Trust:** "don't trust it yet" exactly when some planted bug passes the suite or some test fails alone.
 
 The checks caught two design errors while the bank was being built: a test I meant to pass alone did not, and a "useless test" did not make its suite untrustworthy, because the other tests caught every bug.

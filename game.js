@@ -28,6 +28,9 @@
     if (c.requests) parts.push(el('h3', { class: 'tf-head' }, 'What the user asked for'), el('ol', { class: 'tf-requests' }, c.requests.map((t) => el('li', {}, t))));
     if (c.code.length) parts.push(el('h3', { class: 'tf-head' }, 'The code'), codeBlock(c.code, 'The code under test'));
     if (c.setup && c.setup.length) parts.push(el('h3', { class: 'tf-head' }, 'Shared by the tests'), codeBlock(c.setup, 'State the tests share', 'tf-setup'));
+    if (puzzle.kind === 'alone') {
+      parts.push(el('p', { class: 'tf-note' }, 'Run together, each test picks up whatever the one before it left here. Run on its own, a test starts from exactly this.'));
+    }
     if (!testsAreChoices && c.tests.length) {
       parts.push(el('h3', { class: 'tf-head' }, 'The tests'), el('div', { class: 'tf-tests' }, c.tests.map((t) => codeBlock(t.lines, `Test ${t.name}`, 'tf-test'))));
     }
@@ -40,7 +43,13 @@
   function choicesFor(puzzle, play) {
     const tests = Object.fromEntries(puzzle.context.tests.map((t) => [t.name, t]));
     const mono = ['gap', 'escapes', 'build'].includes(puzzle.kind);
-    const items = puzzle.choices.map((c, i) => {
+    // Order questions depend on which test runs first, so their tests are drawn in the order they
+    // run, whatever order the bank stores them in. Each keeps its stored number, which is what
+    // `answer` and saved results use.
+    const runsAt = (c) => puzzle.context.tests.findIndex((t) => t.name === c.test);
+    const shown = puzzle.choices.map((c, i) => ({ c, i }));
+    if (puzzle.kind === 'alone') shown.sort((a, b) => runsAt(a.c) - runsAt(b.c));
+    const items = shown.map(({ c, i }) => {
       const tried = play.answers.includes(i);
       const reveal = play.done && i === puzzle.answer;
       const lines = c.lines ?? (c.test ? tests[c.test].lines : null);
