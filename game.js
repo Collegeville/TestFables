@@ -29,8 +29,7 @@
     if (c.code.length) parts.push(el('h3', { class: 'tf-head' }, 'The code'), codeBlock(c.code, 'The code under test'));
     if (c.setup && c.setup.length) parts.push(el('h3', { class: 'tf-head' }, 'Shared by the tests'), codeBlock(c.setup, 'State the tests share', 'tf-setup'));
     if (puzzle.kind === 'alone') {
-      parts.push(el('p', { class: 'tf-note' }, 'Run together, each test picks up whatever the one before it left here. Run on its own, a test starts from exactly this.'),
-        el('h3', { class: 'tf-head' }, 'The tests, in the order they run'));
+      parts.push(el('p', { class: 'tf-note' }, 'Run together, each test picks up whatever the one before it left here. Run on its own, a test starts from exactly this.'));
     }
     if (!testsAreChoices && c.tests.length) {
       parts.push(el('h3', { class: 'tf-head' }, 'The tests'), el('div', { class: 'tf-tests' }, c.tests.map((t) => codeBlock(t.lines, `Test ${t.name}`, 'tf-test'))));
